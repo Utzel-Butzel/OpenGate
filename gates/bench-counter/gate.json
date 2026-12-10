@@ -1,0 +1,10 @@
+{
+  "id": "bench-counter",
+  "name": "Bench Counter",
+  "category": "Workshop",
+  "summary": "Count foot-switch presses at a packing bench and read the running total from a browser.",
+  "hardware": "ESP32-S3 DevKitC-1 and a normally open foot switch",
+  "version": "0.1.0",
+  "instructions": "Connect a dry-contact foot switch between GPIO4 and GND. Join OpenGate-Counter with password count-local. Open http://192.168.4.1 to see the count. The count resets on power-up.",
+  "testPlan": "Press and release the pedal five times. Confirm the page shows five presses and holding the pedal down counts only once."
+}
