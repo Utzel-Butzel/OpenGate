@@ -1,0 +1,21 @@
+{
+  "name": "opengate",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/check-catalog.mjs && next build",
+    "start": "next start",
+    "check:gates": "node scripts/check-catalog.mjs",
+    "firmware": "python3 scripts/firmware.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "esp-web-tools": "^10.5.2",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  }
+}

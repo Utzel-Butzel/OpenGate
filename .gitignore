@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.pio/
+.build/
+*.log
+.DS_Store
+test-results/

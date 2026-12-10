@@ -1,0 +1,10 @@
+{
+  "id": "usb-print-bridge",
+  "name": "USB Print Bridge",
+  "category": "Printing",
+  "summary": "Send printer-ready jobs over Wi-Fi to a USB printer from a computer with its original driver.",
+  "hardware": "ESP32-S3 DevKitC-1 with a powered USB host port",
+  "version": "0.1.0",
+  "instructions": "Connect the powered printer to native USB in host mode. Join OpenGate-Print with password print-local. Add a raw TCP printer at 192.168.4.1:9100 using the original printer driver. Supports USB Printer Class with bulk OUT. AirPrint and vendor-specific USB printers require a separate driver.",
+  "testPlan": "Send a one-page job from the original driver. Check the paper output, then unplug and reconnect the printer and send another job."
+}
