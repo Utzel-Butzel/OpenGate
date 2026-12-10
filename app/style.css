@@ -1,11 +1,18 @@
+/* Sky blue and its accessible ink and surface shades follow the Home Assistant palette. */
 :root {
-  --ink: #172a27;
-  --muted: #53655e;
-  --line: #cbd2c8;
-  --green: #00694f;
-  --lime: #c8f589;
-  --paper: #f8f9f3;
-  --mono: "IBM Plex Mono", monospace;
+  --ink: #002e3e;
+  --muted: #465e68;
+  --line: #cbdce4;
+  --control-line: #718792;
+  --accent: #18bcf2;
+  --accent-ink: #006787;
+  --accent-soft: #dff3fc;
+  --accent-pale: #eff9fe;
+  --paper: #f8fbfd;
+  --surface: #ffffff;
+  --sans: "Figtree Variable", "Segoe UI", Arial, sans-serif;
+  --esp-tools-button-color: var(--accent);
+  --esp-tools-button-text-color: var(--ink);
 }
 * {
   box-sizing: border-box;
@@ -16,8 +23,8 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  font-family: "Manrope Variable", Arial, sans-serif;
-  font-weight: 550;
+  font-family: var(--sans);
+  font-weight: 450;
 }
 a {
   color: inherit;
@@ -42,10 +49,11 @@ button:disabled {
   cursor: default;
 }
 :focus-visible {
-  outline: 3px solid #148c66;
+  outline: 3px solid var(--accent-ink);
   outline-offset: 3px;
 }
 header {
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 nav,
@@ -68,12 +76,18 @@ nav {
   gap: 9px;
   font-size: 26px;
   font-weight: 800;
-  letter-spacing: -1.6px;
+  letter-spacing: -0.9px;
 }
 .brand svg {
   width: 34px;
   height: 34px;
-  color: var(--green);
+  color: var(--accent);
+}
+.sectionheading > a,
+.cardbottom a,
+.back,
+.links a:hover {
+  color: var(--accent-ink);
 }
 .links {
   display: flex;
@@ -85,7 +99,7 @@ nav {
 .cardbottom a,
 .back {
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 700;
 }
 .repo {
   margin-left: auto;
@@ -108,15 +122,16 @@ main {
 small,
 figcaption,
 .tag {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.55;
 }
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: var(--green);
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  color: var(--accent-ink);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -124,20 +139,20 @@ figcaption,
 .eyebrow i {
   width: 8px;
   height: 8px;
-  background: var(--green);
+  background: var(--accent);
   border-radius: 2px;
 }
 .hero h1,
 .pagehead h1 {
   font-size: clamp(48px, 5.7vw, 87px);
   line-height: 1.04;
-  letter-spacing: -0.07em;
-  font-weight: 750;
+  letter-spacing: -0.045em;
+  font-weight: 700;
   margin: 22px 0;
 }
 .hero em,
 .pagehead h1 span {
-  color: var(--green);
+  color: var(--accent-ink);
   font-style: normal;
 }
 .lead {
@@ -162,23 +177,23 @@ figcaption,
   padding: 12px 19px;
   border-radius: 8px;
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 700;
 }
 .btn:hover:not(:disabled) {
   filter: brightness(0.94);
   text-decoration: none;
 }
 .primary {
-  background: var(--green);
-  color: white;
-  border-color: var(--green);
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
 }
 figure {
   margin: 0;
   position: relative;
   overflow: hidden;
   border-radius: 16px;
-  background: #dacfbd;
+  background: var(--accent-pale);
   aspect-ratio: 1.18;
 }
 figure img {
@@ -190,10 +205,10 @@ figcaption {
   position: absolute;
   bottom: 15px;
   left: 16px;
-  background: rgba(248, 249, 243, 0.94);
+  background: rgb(255 255 255 / 94%);
   border-radius: 4px;
   padding: 4px 8px;
-  color: #33483c;
+  color: var(--ink);
 }
 .library {
   border-top: 1px solid var(--line);
@@ -212,7 +227,7 @@ footer {
 h2 {
   font-size: clamp(26px, 3vw, 42px);
   line-height: 1.12;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   font-weight: 730;
   margin: 8px 0 18px;
 }
@@ -231,7 +246,7 @@ h2 {
 .panel {
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fffefa;
+  background: var(--surface);
   padding: 25px;
 }
 .card {
@@ -243,8 +258,8 @@ h2 {
   height: 46px;
   padding: 8px;
   border-radius: 9px;
-  background: #deeedc;
-  color: var(--green);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 .tag {
   padding: 4px 9px;
@@ -282,7 +297,7 @@ li {
 .callout {
   margin-top: 32px;
   padding: 28px;
-  background: #daeed5;
+  background: var(--accent-soft);
   border-radius: 14px;
 }
 .callout h2 {
@@ -333,7 +348,7 @@ footer .brand svg {
 label {
   display: block;
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 700;
   margin: 8px 0;
 }
 input,
@@ -341,7 +356,7 @@ select,
 textarea {
   display: block;
   width: 100%;
-  border: 1px solid #aeb9af;
+  border: 1px solid var(--control-line);
   border-radius: 7px;
   background: white;
   padding: 11px;
@@ -358,7 +373,7 @@ textarea {
   align-items: start;
 }
 .side {
-  background: #e8eee4;
+  background: var(--accent-pale);
   border-radius: 13px;
   padding: 23px;
 }
@@ -376,8 +391,8 @@ textarea {
   font-size: 30px;
 }
 .note {
-  border-left: 3px solid var(--green);
-  background: #eff4ec;
+  border-left: 3px solid var(--accent-ink);
+  background: var(--accent-pale);
   padding: 12px 15px;
   font-size: 14px;
   line-height: 1.55;
@@ -394,15 +409,15 @@ textarea {
   padding: 15px 0;
 }
 .bubble strong {
-  font: 12px var(--mono);
-  color: var(--green);
+  font: 650 14px var(--sans);
+  color: var(--accent-ink);
 }
 .bubble p {
   white-space: pre-wrap;
   margin: 6px 0;
 }
 .error {
-  color: #8f2f25 !important;
+  color: #8a132c !important;
 }
 pre {
   white-space: pre-wrap;

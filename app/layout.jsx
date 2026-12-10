@@ -1,6 +1,5 @@
 import Link from "next/link";
-import "@fontsource-variable/manrope";
-import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource-variable/figtree";
 import "./style.css";
 export const metadata = {
   title: {
