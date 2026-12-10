@@ -188,27 +188,22 @@ figcaption,
   color: var(--ink);
   border-color: var(--accent);
 }
-figure {
+.hero figure {
   margin: 0;
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--accent-pale);
-  aspect-ratio: 1.18;
 }
-figure img {
+.hero figure img,
+.gate-photo {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  border-radius: 12px;
 }
-figcaption {
-  position: absolute;
-  bottom: 15px;
-  left: 16px;
-  background: rgb(255 255 255 / 94%);
-  border-radius: 4px;
-  padding: 4px 8px;
-  color: var(--ink);
+.hero figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.gate-photo {
+  margin-bottom: 18px;
 }
 .library {
   border-top: 1px solid var(--line);
@@ -458,10 +453,6 @@ summary {
   .hero {
     gap: 26px;
     padding: 32px 0;
-  }
-  .hero figure {
-    max-height: 370px;
-    aspect-ratio: 1.5;
   }
   .grid {
     grid-template-columns: 1fr;

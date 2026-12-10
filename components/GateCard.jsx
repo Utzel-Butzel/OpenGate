@@ -1,4 +1,16 @@
 import Link from "next/link";
+import Image from "next/image";
+
+const setupPhotos = {
+  "usb-print-bridge": {
+    src: "/images/printer-cabling.webp",
+    alt: "Two USB cables plugged into the short end of OpenGate, with a label printer in the background",
+  },
+  "bench-counter": {
+    src: "/images/foot-switch.webp",
+    alt: "A wired foot switch beside a USB-powered OpenGate on a workbench",
+  },
+};
 export function GateIcon({ category }) {
   return (
     <svg
@@ -24,8 +36,19 @@ export function GateIcon({ category }) {
   );
 }
 export default function GateCard({ gate }) {
+  const photo = setupPhotos[gate.id];
   return (
     <article className="card">
+      {photo && (
+        <Image
+          className="gate-photo"
+          src={photo.src}
+          alt={photo.alt + " (AI-generated example)"}
+          width={1440}
+          height={960}
+          sizes="(max-width: 750px) 88vw, (max-width: 1280px) 42vw, 530px"
+        />
+      )}
       <div className="cardtop">
         <GateIcon category={gate.category} />
         <span className="tag">{gate.category}</span>

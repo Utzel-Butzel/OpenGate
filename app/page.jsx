@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import GateCard from "../components/GateCard";
 import { getGates } from "../lib/catalog.mjs";
 export default function Home() {
@@ -28,11 +29,15 @@ export default function Home() {
           </div>
         </div>
         <figure>
-          <img
-            src="/images/opengate.webp"
-            alt="OpenGate adapter concept with a clear acrylic lid over its circuit board"
+          <Image
+            src="/images/label-station.webp"
+            alt="OpenGate with two USB cables plugged in beside a Brother label printer at a packing station"
+            width={1440}
+            height={960}
+            sizes="(max-width: 750px) 90vw, (max-width: 1280px) 43vw, 550px"
+            preload
           />
-          <figcaption>OpenGate enclosure concept</figcaption>
+          <figcaption>Brother label printer at a packing station · AI-generated setup</figcaption>
         </figure>
       </section>
       <section className="library">
