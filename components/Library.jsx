@@ -31,6 +31,7 @@ export default function Library({ gates }) {
         <label>
           Category
           <select
+            aria-label="Category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >

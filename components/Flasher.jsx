@@ -28,7 +28,11 @@ export default function Flasher({ gates, initial }) {
           <>
             <label>
               Gate
-              <select value={id} onChange={(e) => setId(e.target.value)}>
+              <select
+                aria-label="Gate"
+                value={id}
+                onChange={(e) => setId(e.target.value)}
+              >
                 {gates.map((g) => (
                   <option key={g.id} value={g.id}>
                     {g.name} · v{g.version}
