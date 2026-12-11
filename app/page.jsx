@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import LabelPrinter from "../components/LabelPrinter";
+import usbPrinter from "../public/images/usb-printer-cutout.webp";
+import qlPrinter from "../public/images/ql-printer-cutout.webp";
 
 const useCases = [
   {
     title: "Give a USB printer Wi-Fi",
-    image: "/images/usb-printer-cutout.webp",
+    image: usbPrinter,
     alt: "An OpenGate adapter beside a laser printer with a page in the output tray",
     description: "Plug the printer into the board’s powered USB host port. Add it as a network printer on your computer, then print over Wi-Fi with its usual driver.",
     href: "/gates/usb-print-bridge",
@@ -21,7 +23,7 @@ const useCases = [
   },
   {
     title: "Print labels at the packing station",
-    image: "/images/ql-printer-cutout.webp",
+    image: qlPrinter,
     alt: "A Brother label printer connected to OpenGate printing a barcode label",
     description: "Keep a Brother QL printer next to your parcels. Send a label from your desk over Wi-Fi and pick it up as you pack. Try a sample on a 62 mm roll first.",
     href: "/gates/brother-ql500",
