@@ -1,6 +1,7 @@
 export default {
   outputFileTracingIncludes: {
-    "/*": ["./gates/**/*.{json,ini,cpp}", "./public/firmware/**/*"],
+    "/api/pulls": ["./design/gate-cover-prompts.md"],
+    "/*": ["./gates/**/*.{json,ini,cpp}", "./gates/*/esphome.yaml", "./gates/*/requirements.txt", "./public/firmware/**/*", "./public/images/gates/**/*.{webp,json}"],
   },
   devIndicators: false,
 };

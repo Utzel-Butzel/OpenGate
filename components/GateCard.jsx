@@ -1,16 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import GateCover from "./GateCover";
 
-const setupPhotos = {
-  "usb-print-bridge": {
-    src: "/images/printer-cabling.webp",
-    alt: "Two USB cables plugged into the short end of OpenGate, with a label printer in the background",
-  },
-  "bench-counter": {
-    src: "/images/foot-switch.webp",
-    alt: "A wired foot switch beside a USB-powered OpenGate on a workbench",
-  },
-};
 export function GateIcon({ category }) {
   return (
     <svg
@@ -35,29 +25,24 @@ export function GateIcon({ category }) {
     </svg>
   );
 }
-export default function GateCard({ gate }) {
-  const photo = setupPhotos[gate.id];
+export default function GateCard({ gate, title = gate.name, cover = gate.cover }) {
   return (
     <article className="card">
-      {photo && (
-        <Image
-          className="gate-photo"
-          src={photo.src}
-          alt={photo.alt + " (AI-generated example)"}
-          width={1440}
-          height={960}
-          sizes="(max-width: 750px) 88vw, (max-width: 1280px) 42vw, 530px"
-        />
-      )}
+      <GateCover
+        cover={cover}
+        sizes="(max-width: 750px) 88vw, (max-width: 1023px) 42vw, (max-width: 1280px) 21vw, 245px"
+      />
       <div className="cardtop">
         <GateIcon category={gate.category} />
         <span className="tag">{gate.category}</span>
       </div>
-      <h3>{gate.name}</h3>
+      <h3>{title}</h3>
       <p>{gate.summary}</p>
       <div className="cardbottom">
         <small>ESP32-S3 · v{gate.version}</small>
-        <Link href={"/gates/" + gate.id}>View Gate ↗</Link>
+        <Link href={"/gates/" + gate.id} aria-label={title === gate.name ? `View ${gate.name}` : `View ${gate.name} for ${title}`}>
+          {title === gate.name ? "View Gate" : gate.name} ↗
+        </Link>
       </div>
     </article>
   );

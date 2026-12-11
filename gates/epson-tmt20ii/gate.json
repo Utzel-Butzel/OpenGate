@@ -1,0 +1,35 @@
+{
+  "id": "epson-tmt20ii",
+  "name": "Epson TM-T20II",
+  "category": "Printing",
+  "improv": true,
+  "version": "0.3.0",
+  "summary": "Print and cut a text receipt from the browser or forward ready-made ESC/POS jobs from a POS application.",
+  "hardware": "ESP32-S3 DevKitC-1 with powered native USB host (5 V VBUS), USB data cable and separately powered Epson TM-T20II in USB Printer Class mode (04b8:0e15) with thermal receipt paper.",
+  "instructions": "Connect the printer and join OpenGate-T20II with password opengate-local. Open http://192.168.4.1/ to check the USB connection. Select USB Printer Class in the Epson interface settings. Enter plain ASCII text in the browser to feed and cut a receipt, or send ESC/POS bytes to RAW TCP port 9100. To use an existing 2.4 GHz Wi-Fi network, open http://192.168.4.1/network while connected to the Gate. Enter the network name and password. Rejoin that network and use the .local name shown on the setup page or the assigned IP address. Bonjour advertises the RAW printer on port 9100. The original Gate access point stays available.",
+  "testPlan": "OpenGate hardware test pending. Download the sample before joining the Gate network. Print a two-line receipt using the form and send the sample separately. Check the line breaks, paper feed and cut after each receipt. Reconnect the printer and repeat the job. After Wi-Fi setup, restart the Gate and repeat the print from the home network. Check the device page for USB status and the IEEE 1284 identity where the printer supplies them.",
+  "examples": [
+    {
+      "label": "ESC/POS receipt with feed and cut",
+      "file": "epson-tmt20ii.escpos"
+    }
+  ],
+  "sources": [
+    {
+      "label": "itelmex — ESC/POS printing on an ESP32-S3 and TM-T20II",
+      "url": "https://github.com/itelmex/USB_PRINTING_WITH_ESP32S3"
+    },
+    {
+      "label": "Epson — TM-T20II Technical Reference Guide",
+      "url": "https://download4.epson.biz/sec_pubs/bs/pdf/TM-T20II_trg_en_revG.pdf"
+    },
+    {
+      "label": "USB-IF — USB Printer Class identity and port status",
+      "url": "https://www.usb.org/sites/default/files/usbprint11a021811.pdf"
+    },
+    {
+      "label": "OpenPrinting CUPS — Bonjour discovery and network printing",
+      "url": "https://www.cups.org/doc/network"
+    }
+  ]
+}

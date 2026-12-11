@@ -1,41 +1,91 @@
 # OpenGate
 
-OpenGate gives existing hardware a network interface through installable ESP32-S3 firmware called **Gates**. This repository contains the English Next.js website, the Gate library, the firmware sources and the versioned images served by the browser flasher.
+**Give a USB printer Wi-Fi, read a parcel scale from a browser, or turn a foot switch into a packing counter.** OpenGate runs on an ESP32-S3. Each device gets its own firmware, called a *Gate*, which you can install directly from your browser.
 
-## Run locally
+[**Website**](https://opengate.polyxo.de) · [**Find your device**](https://opengate.polyxo.de/gates) · [**Flash a board**](https://opengate.polyxo.de/flash) · [Setup guides](docs/devices.md) · [Contributing](#contribute-a-gate)
 
-Use Node.js 22 or 24, then run `npm ci` and `npm run dev`. Open http://localhost:3000. Use `npm run build` and `npm start` for the production server. The library and flasher work without accounts or API keys. Deploy to a Node-capable Next.js host with HTTPS for remote browser flashing. The Studio API requires a server runtime.
+<p align="center">
+  <a href="https://opengate.polyxo.de/gates/usb-print-bridge"><img src="public/images/usb-printer-cutout.webp" width="31%" alt="Share a USB printer over Wi-Fi"></a>
+  <a href="https://opengate.polyxo.de/gates/bench-counter"><img src="public/images/foot-switch-cutout.webp" width="31%" alt="Count packed boxes with a foot switch"></a>
+  <a href="https://opengate.polyxo.de/gates/brother-ql500"><img src="public/images/ql-printer-cutout.webp" width="31%" alt="Print shipping labels on a Brother QL"></a>
+</p>
 
-| Route | Purpose |
+## Try it with just the board
+
+You need an **ESP32-S3-DevKitC-1**, a USB data cable and desktop Chrome or Edge. The library and flasher work without an account, API key or local build.
+
+1. Connect your computer to the board’s **UART** port. Leave the native **USB** port free for a peripheral.
+2. Open [OpenGate Base in the flasher](https://opengate.polyxo.de/flash?gate=opengate-base). Click **Connect & flash**, choose the serial port and confirm **Install**. This replaces the firmware on the board.
+3. Join the board’s Wi-Fi network `OpenGate-Base` with password `opengate-local`. Open [192.168.4.1](http://192.168.4.1/) and look for **Board ready**. The [status endpoint](http://192.168.4.1/status) returns the Gate name, chip and free memory as JSON.
+4. Reconnect to your usual network and [choose a Gate](https://opengate.polyxo.de/gates). Check its hardware requirements before wiring anything. You can flash any Gate directly, including on a fresh board.
+
+If the board is missing from the port picker, close any serial monitor and check the cable. If installation stalls, hold **BOOT**, tap **RESET**, release **BOOT** and retry.
+
+## Find a Gate
+
+The library includes 24 firmware profiles. Several profiles cover multiple models. Each guide lists the required hardware, setup steps and a test you can run on your bench.
+
+| What you want to do | Device guides |
 | --- | --- |
-| `/` | Product introduction |
-| `/gates` | Searchable catalog with hardware, wiring, usage and acceptance checks |
-| `/flash` | Pick a packaged Gate and flash over Web Serial |
-| `/studio` | AI conversation, editable requirements and explicit GitHub submission |
+| Share an office printer | [USB Print Bridge](https://opengate.polyxo.de/gates/usb-print-bridge) · [HP LaserJet P2015](https://opengate.polyxo.de/gates/hp-laserjet-p2015) · [Brother HL-1110](https://opengate.polyxo.de/gates/brother-hl1110) |
+| Print labels or receipts | [Brother QL](https://opengate.polyxo.de/gates/brother-ql500) · [P-touch CUBE](https://opengate.polyxo.de/gates/brother-ptouch-cube) · [Zebra ZP450](https://opengate.polyxo.de/gates/zebra-zp450) · [TSC TTP-244 Pro](https://opengate.polyxo.de/gates/tsc-ttp244-pro) · [Epson TM-T20II](https://opengate.polyxo.de/gates/epson-tmt20ii) |
+| Count, weigh or identify items | [Bench Counter](https://opengate.polyxo.de/gates/bench-counter) · [Parcel scale](https://opengate.polyxo.de/gates/usb-parcel-scale) · [Tera barcode scanner](https://opengate.polyxo.de/gates/tera-d5100y) · [RFID & NFC](https://opengate.polyxo.de/gates/usb-rfid-nfc) |
+| Capture images, documents or coordinates | [Webcam](https://opengate.polyxo.de/gates/usb-webcam) · [AirUSB scanner](https://opengate.polyxo.de/gates/airusb-scanner) · [GPS / GNSS](https://opengate.polyxo.de/gates/usb-gnss) |
+| Connect workshop equipment | [Silhouette Cameo](https://opengate.polyxo.de/gates/silhouette-cameo) · [3D printer](https://opengate.polyxo.de/gates/esp3d-3d-printer) · [CNC](https://opengate.polyxo.de/gates/esp3d-cnc) · [Sand table](https://opengate.polyxo.de/gates/esp3d-sand-table) |
+| Monitor power or energy | [APC Back-UPS](https://opengate.polyxo.de/gates/apc-br1000g) · [SML meter](https://opengate.polyxo.de/gates/sml-meter) · [Victron SmartSolar](https://opengate.polyxo.de/gates/victron-smartsolar) |
+| Send MIDI over Bluetooth or Wi-Fi | [Roland F-20](https://opengate.polyxo.de/gates/roland-f20) |
 
-## Starter hardware
+> **Hardware status** — Many builds still need testing on the physical device. A downloadable image means the firmware has been packaged. Check the model, board memory and power requirements, then follow the Gate’s **Test on your bench** instructions.
 
-Both starter builds target **ESP32-S3 DevKitC-1**. The product photo depicts the enclosure concept. The starter firmware runs its own local Wi-Fi access point. SSIDs and shared demo passwords are documented in the Gate details. Use on a bench, or change the credentials and rebuild before wider deployment.
+### Wi-Fi and peripherals
 
-- **USB Print Bridge** sends RAW TCP jobs on port 9100 to a USB Printer Class bulk-OUT endpoint. Supply a powered host connector on native USB and use a host-side driver that emits printer-ready bytes. It does not implement IPP, AirPrint, scanner support, or printer status backchannels.
-- **Bench Counter** counts normally open dry-contact closures between GPIO4 and GND and serves the count over HTTP. The counter resets on reboot.
+Use **Set up Wi-Fi** in the flasher to send 2.4 GHz credentials directly to the board over USB or Bluetooth LE. See [Improv setup](docs/devices.md#set-up-wi-fi-with-improv) for pairing steps and exceptions. Several Gates keep an access point with a shared password. Use a trusted network and keep device services off the public internet.
 
-Connect the UART bridge to a desktop browser with Web Serial support (Chrome or Edge), select the Gate and choose **Connect & flash**. Confirm the board and installation in the dialog. If the board cannot sync, hold BOOT, tap RESET and release BOOT, then retry. Installing firmware replaces the previous Gate. Check the Gate’s manual test plan on the physical hardware.
+USB peripherals generally need a **powered host adapter** on native USB. A computer may still need the printer’s driver. See the [device notes](docs/devices.md) for Windows LPR, macOS printing, test labels, network protocols and model-specific limits.
 
-## Configure Gate Studio
+### Optional enclosure
 
-Copy `.env.example` to `.env.local` and restart the server. Set:
+The [OpenGate enclosure](ESP32-S3-Gehaeuse/OpenGate/) includes a [printable base](ESP32-S3-Gehaeuse/OpenGate/Unterschale.stl), [2 mm acrylic lid](ESP32-S3-Gehaeuse/OpenGate/OpenGate-Acryldeckel-2mm.dxf), [STEP model](ESP32-S3-Gehaeuse/OpenGate/OpenGate.step) and [Fusion design](ESP32-S3-Gehaeuse/OpenGate/OpenGate.f3d). Check your board dimensions and pin length against the [assembly notes in German](ESP32-S3-Gehaeuse/OpenGate/Montage.txt) before fabrication.
 
-- `OPENAI_API_KEY` for the OpenAI Responses API and optionally `OPENAI_MODEL`. User messages, draft sources and requested behavior are sent to this API. Responses use `store: false`.
-- `OPENGATE_STUDIO_KEY` to a long random access key, for example generated by `openssl rand -hex 32`. Authorized collaborators enter this in the Studio. The starter is designed for a trusted team.
-- `GITHUB_TOKEN` to a fine-grained token restricted to the target repository with **Contents: read/write**, **Pull requests: read/write**, and metadata read access. `GITHUB_REPOSITORY` defaults to `Utzel-Butzel/OpenGate`. Keep credentials server-side. Local Git or CLI login alone does not configure the website.
+## Run the website locally
 
-The assistant asks for missing device details before proposing code. The user reviews the source, wiring and manual test plan, requests changes in chat, then selects **Submit pull request**. The server creates a deterministic branch based on the proposal and commits only `gate.json`, `src/main.cpp` and the fixed PlatformIO configuration. Repeating the same submission returns the existing pull request. The web server never compiles or runs proposed source. A maintainer reviews the PR before any firmware is packaged.
+Use Node.js 22.9+ or 24 and npm. The repository includes the prebuilt firmware.
 
-## Add or release a Gate
+```sh
+git clone https://github.com/Utzel-Butzel/OpenGate.git
+cd OpenGate
+npm ci
+npm run dev
+```
 
-1. Place the metadata in `gates/<id>/gate.json`, Arduino source in `src/main.cpp` and the target configuration in `platformio.ini`. The two starter directories are working examples. Run `npm run check:gates`.
-2. After reviewing the source, install PlatformIO Core and run `npm run firmware -- <id>` to compile and package the ESP32-S3 build. With no ID, it builds all Gates. The packager expects the pinned Arduino platform and the standard S3 flash layout used by the examples.
-3. Exercise the hardware test plan, increment the version for changed firmware, commit the source and `public/firmware/<id>/<version>/` assets together, and rebuild the website. Source-only Gates appear in the catalog. Only packaged versions appear in the flasher.
+Open [localhost:3000](http://localhost:3000). For production, run `npm run build` followed by `npm start` on a Next.js host with a Node.js runtime. Serve remote installations over HTTPS so the browser can access the serial port.
 
-Firmware review and testing are separate from AI generation. New PRs do not get automatically merged, deployed or flashed.
+| Command | What it checks or builds |
+| --- | --- |
+| `npm run check:gates` | Catalog metadata, source paths, covers, examples and firmware manifest files |
+| `node --test tests/gate-cover.test.mjs` | Cover generation and Studio submissions with mocked API calls |
+| `npm run build` | Catalog validation and the production website |
+| `npm run firmware -- opengate-base` | One board image and its source archive, using Python 3 and PlatformIO Core |
+
+The [protocol tests](tests/) run on a host with a C++17 compiler. For example, run `sh tests/gnss/run.sh`. The P2015 suite also needs Python 3 and libcups. Build the parcel scale Gate before running its tests.
+
+## Contribute a Gate
+
+1. Start with [OpenGate Base](gates/opengate-base/) and the [catalog schema](lib/catalog.mjs). Create `gates/<id>/gate.json` with the exact hardware, wiring, first-use instructions and a repeatable test. Add `platformio.ini` and `src/main.cpp`, or follow the [AirUSB ESPHome layout](gates/airusb-scanner/). Shared drivers live in [firmware/](firmware/).
+2. Include a cover in the same change. Run `npm run cover -- <id> [photo-url]` with `OPENAI_API_KEY` configured. Use a direct HTTPS product photo and the [shared prompt](design/gate-cover-prompts.md). Check the device details and angle. Commit the 1024 × 1024 WebP and `reference.json` with `product` and `referenceUrl` under `public/images/gates/<id>/`.
+3. Run `npm run check:gates` and open a pull request. Include the model, board variant, what you tested and any remaining hardware checks. A source-only Gate can appear in the library.
+4. To release reviewed firmware, increment the version for changed builds and run `npm run firmware -- <id>`. ESPHome builds require the Gate’s `requirements.txt` in an active Python virtual environment. Omitting the ID builds all Gates. Test the hardware and commit the source with `public/firmware/<id>/<version>/`. The flasher lists versions with a matching manifest.
+
+### Optional Gate Studio
+
+[Gate Studio](https://opengate.polyxo.de/studio) helps a trusted team draft firmware and propose a pull request. To enable it locally, copy [`.env.example`](.env.example) to `.env.local`, configure the following server variables and restart the app.
+
+| Variable | Purpose |
+| --- | --- |
+| `OPENGATE_STUDIO_KEY` | Shared collaborator access key. Generate one with `openssl rand -hex 32`. |
+| `OPENAI_API_KEY` | Assistant, product photo search and cover generation. Messages and draft sources are sent to OpenAI. |
+| `OPENAI_MODEL` | Optional model override for chat and photo search. |
+| `GITHUB_TOKEN` | Fine-grained token limited to the target repo with read/write access to contents and pull requests, plus metadata read access. |
+| `GITHUB_REPOSITORY` | Target repository. Defaults to `Utzel-Butzel/OpenGate`. Set this to your fork when applicable. |
+
+Review the proposed code, wiring and test plan before choosing **Submit pull request**. Studio includes the cover and reference with the source. It never compiles or runs proposed firmware. Maintainers review and package releases separately.

@@ -1,0 +1,65 @@
+# Victron parser by KinDR007 and contributors. See README.md and LICENSE.
+esphome:
+  name: opengate-solar
+  name_add_mac_suffix: true
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+logger:
+  hardware_uart: UART0
+wifi:
+  ap:
+    ssid: OpenGate-Solar
+    password: opengate-local
+  reboot_timeout: 0s
+binary_sensor:
+  - platform: gpio
+    id: improv_authorize
+    internal: true
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLUP
+      inverted: true
+improv_serial:
+  next_url: "http://{{ip_address}}/"
+esp32_improv:
+  authorizer: improv_authorize
+  next_url: "http://{{ip_address}}/"
+captive_portal:
+api:
+  reboot_timeout: 0s
+web_server:
+  port: 80
+  local: true
+external_components:
+  - source: components
+    components: [victron]
+uart:
+  id: ve_direct
+  rx_pin: GPIO4
+  baud_rate: 19200
+  rx_buffer_size: 512
+victron:
+  id: charger
+  uart_id: ve_direct
+  validate_checksum: true
+sensor:
+  - platform: victron
+    victron_id: charger
+    panel_power:
+      name: Panel power
+    panel_voltage:
+      name: Panel voltage
+    battery_voltage:
+      name: Battery voltage
+    battery_current:
+      name: Battery current
+    yield_today:
+      name: Yield today
+text_sensor:
+  - platform: victron
+    victron_id: charger
+    charging_mode:
+      name: Charging mode

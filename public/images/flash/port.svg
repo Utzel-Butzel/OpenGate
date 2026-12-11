@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="216" viewBox="0 0 380 216">
+  <title>Serial port picker with USB Serial selected and the pointer on Connect</title>
+  <defs>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#174868" flood-opacity=".15"/>
+    </filter>
+  </defs>
+  <g font-family="Arial, sans-serif" fill="#002e3e" font-weight="bold">
+    <rect x="57" y="27" width="266" height="158" rx="14" fill="white" filter="url(#shadow)"/>
+    <rect x="57" y="27" width="266" height="158" rx="14" fill="none" stroke="#b3cdd9"/>
+    <text x="77" y="60" font-size="17">Select a serial port</text>
+    <path d="m291 48 10 10m0-10-10 10" stroke="#718792" stroke-linecap="round" stroke-width="2"/>
+    <rect x="76" y="76" width="228" height="41" rx="6" fill="#def5ff" stroke="#18bcf2" stroke-width="1.5"/>
+    <g fill="none" stroke="#006787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M92 93h12v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4zm3 0v-5m6 5v-5m-3 15v4"/>
+      <path d="m272 96 5 5 10-11" stroke-width="2.6"/>
+    </g>
+    <text x="117" y="102" font-size="16">USB Serial</text>
+    <rect x="201" y="132" width="103" height="35" rx="17.5" fill="#007aa2"/>
+    <text x="252.5" y="155" font-size="15" text-anchor="middle" fill="white">Connect</text>
+    <path d="m280 154 33 21-14 3 8 15-8 4-8-16-10 11z" fill="#142d3e" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

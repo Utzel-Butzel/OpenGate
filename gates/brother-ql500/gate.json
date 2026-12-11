@@ -1,0 +1,67 @@
+{
+  "id": "brother-ql500",
+  "name": "Brother QL USB",
+  "devices": [
+    "Brother QL-500",
+    { "name": "Brother QL-550", "cover": "ql-550" },
+    { "name": "Brother QL-560", "cover": "ql-560" },
+    { "name": "Brother QL-570", "cover": "ql-570" },
+    { "name": "Brother QL-700", "cover": "ql-700" },
+    { "name": "Brother QL-800", "cover": "ql-800" }
+  ],
+  "category": "Printing",
+  "summary": "Print DK labels over Wi-Fi using the Brother driver for your model or send raster data prepared with brother_ql.",
+  "hardware": "ESP32-S3 DevKitC-1, powered native USB host with 5 V VBUS, USB data cable and a supported Brother QL printer with DK media.",
+  "improv": true,
+  "version": "0.5.0",
+  "instructions": "Connect the powered printer to native USB with 5 V on VBUS. Use the UART port for flashing. Turn off Editor Lite if present. Join OpenGate-QL500 with password opengate-local and open http://192.168.4.1/ to check the detected model. Use Set up Wi-Fi or the /network page to join a 2.4 GHz network. Rejoin that network on your computer. On macOS, install the Brother driver for your model. Add an IP printer using the Gate hostname from /network, HP Jetdirect – Socket (port 9100), and the matching Brother CUPS driver. For the QL-700, turn off bidirectional communication and select the loaded DK roll in the print dialog. For the supplied DK-22205 test, select 62 mm continuous. Alternatively, generate raster data with brother_ql for the exact model and roll, and send one job per TCP connection on port 9100.",
+  "testPlan": "Bench result: a QL-700 (USB 04f9:2042) printed a raster sample and a PDF from the macOS Brother QL-700 driver on DK-22205 tape over Wi-Fi. Both labels were checked on paper. This test used the USB Print Bridge firmware that shares the QL Gate’s USB transport. Hardware validation of this QL Gate release is pending. To test your model, load 62 mm continuous black-on-white DK tape and send the matching sample below. Check the printed label and cut (manual on the QL-500). Reconnect the printer, verify its model on the device page, then print from the Brother driver over the LAN. Restart the Gate and repeat.",
+  "sources": [
+    {
+      "label": "pklaus/brother_ql — host encoder, model support and Editor Lite setup",
+      "url": "https://github.com/pklaus/brother_ql"
+    },
+    {
+      "label": "USB ID Repository — Brother printer identifiers",
+      "url": "https://github.com/usbids/usbids/blob/master/usb.ids"
+    },
+    {
+      "label": "USB-IF — USB Printer Class identity and port status",
+      "url": "https://www.usb.org/sites/default/files/usbprint11a021811.pdf"
+    },
+    {
+      "label": "OpenPrinting CUPS — Bonjour discovery and network printing",
+      "url": "https://www.cups.org/doc/network"
+    },
+    {
+      "label": "Brother QL command reference — USB product IDs and printer class",
+      "url": "https://www.manualslib.com/manual/4381951/Brother-Ql-700.html?page=90"
+    }
+  ],
+  "examples": [
+    {
+      "label": "QL-500 test on 62 mm continuous tape",
+      "file": "ql500-62mm.bin"
+    },
+    {
+      "label": "QL-550 test on 62 mm continuous tape",
+      "file": "ql550-62mm.bin"
+    },
+    {
+      "label": "QL-560 test on 62 mm continuous tape",
+      "file": "ql560-62mm.bin"
+    },
+    {
+      "label": "QL-570 test on 62 mm continuous tape",
+      "file": "ql570-62mm.bin"
+    },
+    {
+      "label": "QL-700 test on 62 mm continuous tape",
+      "file": "ql700-62mm.bin"
+    },
+    {
+      "label": "QL-800 test on 62 mm continuous tape",
+      "file": "ql800-62mm.bin"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 // Connect a normally open, voltage-free foot switch between GPIO4 and GND.
 #include <Arduino.h>
+#include <GateImprov.h>
 #include <WiFi.h>
 #include <WebServer.h>
 
@@ -19,9 +20,11 @@ void setup() {
   });
   web.on("/count", [] { web.send(200, "application/json", String("{\"count\":") + count + "}"); });
   web.begin();
+  GateImprov::begin();
 }
 
 void loop() {
+  GateImprov::poll();
   web.handleClient();
   int level = digitalRead(switchPin);
   if (level != observed) {

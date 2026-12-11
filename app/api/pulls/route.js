@@ -1,5 +1,6 @@
 import { requireStudio, failure, readBody } from "../../../lib/studio.mjs";
 import { submitGate } from "../../../lib/pulls.mjs";
+export const maxDuration = 360;
 export async function POST(request) {
   try {
     requireStudio(request);

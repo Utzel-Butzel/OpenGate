@@ -1,0 +1,21 @@
+{
+  "id": "esp3d-sand-table",
+  "name": "ESP3D Sand Table",
+  "category": "Kinetic art",
+  "summary": "Connect a Grbl-driven kinetic sand table to Wi-Fi. Use the sand-table edition of ESP3D WebUI to communicate with its motion controller.",
+  "hardware": "ESP32-S3 DevKitC-1 and a sand table running classic Grbl 1.1 with an accessible TTL UART. Check the controller pinout and logic voltage. Cover example: V1 Engineering ZenXY V2.",
+  "improv": true,
+  "version": "0.2.0",
+  "instructions": "Power down both boards. Connect ESP GPIO18 (TX) to controller RX, GPIO17 (RX) to controller TX, and GND to GND. Use a level shifter for a 5 V UART. Power each board separately and disconnect other serial hosts. Flash the ESP32-S3 via its USB-to-UART port. On a fresh install, join ESP3D with password 12345678 and open http://192.168.0.1/. In ESP3D settings, select Grbl and match the controller baud rate (default 115200). Change the access point password before regular use.",
+  "testPlan": "With the machine idle, open the WebUI terminal and send ?. Look for a Grbl status frame from the table controller. Repeat after restarting the bridge. This check requires no movement. Physical compatibility testing is pending.",
+  "sources": [
+    {
+      "label": "ESP3D 3.1.3 firmware · Luc Lebosse (luc-github) and contributors",
+      "url": "https://github.com/luc-github/ESP3D/tree/v3.1.3"
+    },
+    {
+      "label": "ESP3D WebUI 3.1.0 · luc-github and contributors",
+      "url": "https://github.com/luc-github/ESP3D-WEBUI/tree/v3.1.0"
+    }
+  ]
+}

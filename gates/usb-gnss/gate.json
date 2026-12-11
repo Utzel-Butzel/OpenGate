@@ -1,0 +1,15 @@
+{
+  "id": "usb-gnss",
+  "name": "USB GPS / GNSS Receiver to Wi-Fi",
+  "category": "Positioning",
+  "version": "0.1.0",
+  "improv": true,
+  "summary": "View a USB GNSS receiver’s position, UTC fix time and satellite fix status over Wi-Fi. Poll the local JSON endpoint for coordinates in decimal degrees.",
+  "hardware": "ESP32-S3-DevKitC-1, USB-to-UART data cable, powered native USB host adapter and a native USB CDC-ACM GNSS receiver with NMEA output. Representative device: SparkFun NEO-M9N GPS-15733 with chip antenna and USB-C.",
+  "instructions": "Flash via USB-to-UART. Choose Set up Wi-Fi in the flasher and join a trusted 2.4 GHz LAN. Connect one receiver to the powered native USB host port (D− GPIO19, D+ GPIO20, common ground and 5 V VBUS). For GPS-15733 use a USB data cable to its USB-C port. Position the antenna with a clear view of the sky. Open the URL returned by Improv. GET /position provides fix, latitude, longitude, UTC time of day and status. Coordinates are signed decimal degrees. A void fix, USB disconnect or five seconds without a validly formatted position sentence clears the coordinates. The page and JSON expose the current position to devices on the LAN without a login. The Gate keeps only the latest reading in RAM. It accepts checksummed NMEA GGA and RMC from a native CDC-ACM port; configure the receiver to send at least one such sentence per second. USB-to-UART bridges such as FTDI, CP210x and PL2303, as well as binary-only outputs, require a different driver or receiver configuration.",
+  "testPlan": "Hardware verification pending. With the receiver absent, check that /position shows fix false and null coordinates. Plug in the receiver under open sky. Compare latitude, longitude and UTC with the same receiver on a computer. Cover the antenna until a void fix arrives and check that coordinates disappear. Restore reception. Disable both GGA and RMC output and check that old coordinates expire after five seconds. Unplug during a fix, reconnect and compare again. Repeat with a second native CDC-ACM receiver.",
+  "sources": [
+    {"label": "SparkFun · NEO-M9N breakout hardware and connectors", "url": "https://learn.sparkfun.com/tutorials/sparkfun-gps-neo-m9n-hookup-guide/hardware-overview"},
+    {"label": "u-blox · NEO-M9N integration manual and default USB output", "url": "https://content.u-blox.com/sites/default/files/NEO-M9N_Integrationmanual_UBX-19014286.pdf"}
+  ]
+}

@@ -83,7 +83,6 @@ nav {
   height: 34px;
   color: var(--accent);
 }
-.sectionheading > a,
 .cardbottom a,
 .back,
 .links a:hover {
@@ -92,20 +91,25 @@ nav {
 .links {
   display: flex;
   gap: 28px;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 700;
 }
-.links,
-.repo,
-.sectionheading > a,
 .cardbottom a,
 .back {
   font-size: 14px;
   font-weight: 700;
 }
 .repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  height: 44px;
   margin-left: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 8px 14px;
 }
 main {
   min-height: 72vh;
@@ -120,7 +124,6 @@ main {
 }
 .eyebrow,
 small,
-figcaption,
 .tag {
   font-family: var(--sans);
   font-size: 13px;
@@ -135,12 +138,6 @@ figcaption,
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.eyebrow i {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 2px;
 }
 .hero h1,
 .pagehead h1 {
@@ -198,18 +195,131 @@ figcaption,
   height: auto;
   border-radius: 12px;
 }
-.hero figcaption {
-  margin-top: 6px;
-  color: var(--muted);
-}
 .gate-photo {
   margin-bottom: 18px;
 }
-.library {
-  border-top: 1px solid var(--line);
-  padding-top: 32px;
+.explore-gates {
+  background: #00779e;
+  border-color: #00779e;
+  color: white;
+  gap: 10px;
 }
-.sectionheading,
+.link-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.arrow-shaft {
+  opacity: 0;
+}
+a:is(:hover, :focus-visible) .arrow-shaft {
+  opacity: 1;
+}
+a:is(:hover, :focus-visible) .arrow-tip {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-tip, .arrow-shaft {
+    transition: transform 150ms ease-out, opacity 150ms ease-out;
+  }
+}
+.use-cases {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 48px;
+}
+.use-case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.use-case-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.use-case-grid img {
+  display: block;
+  width: 82%;
+  align-self: center;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.use-case-grid h3,
+.setup-steps h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.use-case-grid p,
+.getting-started p {
+  margin: 8px 0 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.use-case-grid a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.getting-started {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+  background: var(--accent-pale);
+  border-radius: 14px;
+  padding: clamp(22px, 4vw, 44px);
+}
+.setup-board h2 {
+  margin: 0 0 14px;
+}
+.setup-board strong {
+  color: var(--ink);
+}
+.setup-board img {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  mix-blend-mode: multiply;
+  margin: 0 auto;
+}
+.setup-steps {
+  margin: 0;
+  padding-left: 1.65em;
+}
+.setup-steps li {
+  padding-left: 6px;
+}
+.setup-steps li::marker {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.setup-steps li + li {
+  margin-top: 22px;
+}
+.setup-steps p {
+  margin: 6px 0 0;
+}
+.setup-steps a {
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .cardtop,
 .cardbottom,
 .callout,
@@ -226,16 +336,30 @@ h2 {
   font-weight: 730;
   margin: 8px 0 18px;
 }
-.sectionheading {
-  margin-bottom: 20px;
-}
-.sectionheading h2 {
-  margin-bottom: 0;
-}
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+.gate-library-grid .card {
+  position: relative;
+}
+.gate-library-grid .cardbottom a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (min-width: 1024px) {
+  .gate-library-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gate-library-grid .card {
+    padding: 16px;
+  }
+  .gate-library-grid .cardbottom {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
 }
 .card,
 .panel {
@@ -316,6 +440,9 @@ footer {
 footer .brand {
   color: var(--ink);
   font-size: 20px;
+}
+main:has(.hero) + footer .footer-tagline {
+  display: none;
 }
 footer .brand svg {
   width: 25px;
@@ -399,6 +526,12 @@ textarea {
 .detail p {
   margin: 0;
 }
+.gate-guide p + p {
+  margin-top: 0.75em;
+}
+.gate-guide a {
+  text-decoration: underline;
+}
 .bubble {
   border-top: 1px solid var(--line);
   padding: 15px 0;
@@ -443,12 +576,17 @@ summary {
   .brand {
     font-size: 22px;
   }
-  .repo {
-    display: none;
-  }
   .hero,
+  .getting-started,
+  .use-case-grid,
   .split {
     grid-template-columns: 1fr;
+  }
+  .use-case-grid {
+    gap: 32px;
+  }
+  .setup-board img {
+    width: min(100%, 175px);
   }
   .hero {
     gap: 26px;
@@ -468,20 +606,27 @@ summary {
     display: none;
   }
 }
-@media (max-width: 470px) {
+@media (max-width: 620px) {
   nav {
-    gap: 8px 16px;
+    gap: 8px;
   }
   .links {
+    order: 1;
     width: 100%;
     justify-content: space-between;
   }
-  .sectionheading {
-    align-items: end;
+  .repo {
+    font-size: 14px;
+    padding: 0 8px;
+    gap: 5px;
   }
-  .sectionheading > a {
-    white-space: nowrap;
+}
+@media (max-width: 350px) {
+  nav {
+    padding-inline: 10px;
   }
+}
+@media (max-width: 470px) {
   .card,
   .panel,
   .side {
@@ -498,5 +643,30 @@ summary {
   }
   .actions .btn {
     padding: 10px 14px;
+  }
+}
+
+.gate-heading:has(.gate-detail-cover) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 32%);
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+.gate-detail-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+  border-radius: 12px;
+}
+@media (max-width: 750px) {
+  .gate-heading:has(.gate-detail-cover) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .gate-detail-cover {
+    max-width: 400px;
+    margin: 0 auto;
   }
 }

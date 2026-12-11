@@ -1,0 +1,9 @@
+MobilePrint.h, IppCodec.h, PwgRaster.h and the associated host tests are adapted from
+WARMW00D/ESP32-S3-PrintServer, copyright 2026 eduardgrigas, under the MIT license.
+https://github.com/WARMW00D/ESP32-S3-PrintServer/tree/a08ae8471f544674274d60ccd842d775896b04a0
+The accompanying LICENSE applies to this code and the derivative tests in tests/p2015.
+
+OpenGate adds USB transport ownership, class status reporting and monochrome Apple
+Raster input, and limits the P2015 profile to simplex. The Apple Raster header
+layout is documented in OpenPrinting's CUPS raster reader and writer.
+https://github.com/OpenPrinting/cups/blob/master/cups/raster-stream.c

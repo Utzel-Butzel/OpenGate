@@ -1,0 +1,79 @@
+.printer {
+  position: relative;
+}
+.overlay {
+  /* Keep the artwork aligned at the top and let the label fall into the gap below. */
+  --fall-space: min(40%, 64px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--fall-space));
+  mask-image: linear-gradient(black calc(100% - var(--fall-space)), transparent);
+  pointer-events: none;
+  color: #063554;
+  font: bold 100px "Courier New", monospace;
+}
+.feed {
+  transform-origin: 571px 531px;
+  filter: drop-shadow(12px 14px 0 rgb(0 47 76 / 28%));
+}
+.led {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .feed, .led, .slot, .frame, .eyes {
+    animation-duration: 7.5s;
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+  .feed {
+    animation-name: print-label;
+  }
+  .led {
+    animation-name: blink;
+  }
+  .slot {
+    --rest: path("M100 525 Q571 537 1042 525 V1600 H100");
+    --grin: path("M100 505 Q571 587 1042 505 V1600 H100");
+  }
+  .frame {
+    --rest: path("M170 485 Q571 493 972 485 Q988 485 988 500 V554 Q988 569 972 569 Q571 577 170 569 Q154 569 154 554 V500 Q154 485 170 485Z");
+    --grin: path("M170 474 Q571 534 972 474 Q988 472 988 488 V542 Q988 556 972 558 Q571 618 170 558 Q154 556 154 542 V488 Q154 472 170 474Z");
+  }
+  .eyes {
+    transform-origin: 571px 418px;
+    animation-name: squint;
+  }
+  .slot, .frame {
+    animation-name: smile;
+  }
+  .printer[data-printing="true"] :is(.feed, .led, .slot, .frame, .eyes) {
+    animation-play-state: running;
+  }
+}
+@keyframes print-label {
+  0%, 8% {
+    transform: translateY(-420px);
+    animation-timing-function: cubic-bezier(.36, .12, .58, .98);
+  }
+  50%, 80% {
+    transform: translateY(0);
+    animation-timing-function: ease-in;
+  }
+  98%, 100% {
+    transform: translate(-65px, 980px) rotate(14deg);
+  }
+}
+@keyframes blink {
+  0%, 3%, 10%, 100% { opacity: 0; }
+  4%, 9% { opacity: 1; }
+}
+@keyframes smile {
+  0%, 50%, 100% { d: var(--rest); }
+  59%, 92% { d: var(--grin); }
+}
+@keyframes squint {
+  0%, 50%, 100% { transform: scaleY(1); }
+  59%, 92% { transform: scaleY(.8); }
+}

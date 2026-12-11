@@ -1,0 +1,6 @@
+SIZE 50 mm,25 mm
+GAP 3 mm,0 mm
+DIRECTION 1
+CLS
+TEXT 24,32,"2",0,1,1,"OpenGate TTP-244 Pro"
+PRINT 1,1

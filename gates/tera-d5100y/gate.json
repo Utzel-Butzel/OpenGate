@@ -1,0 +1,11 @@
+{
+  "id": "tera-d5100y",
+  "name": "Tera D5100Y Scan Bridge",
+  "category": "Scanning",
+  "summary": "Read the latest scan over Wi-Fi and type completed scans into a paired computer, phone or tablet over Bluetooth LE. Both outputs can run at the same time.",
+  "hardware": "ESP32-S3 DevKitC-1, Tera D5100Y wired scanner, native USB host adapter providing 5 V VBUS and sufficient current for the scanner.",
+  "improv": true,
+  "version": "0.2.0",
+  "instructions": "Flash via USB-to-UART. Plug the scanner into powered native USB. In the D5100Y manual select USB Keyboard (PC), United States keyboard layout and Carriage Return terminator. The reader matches the standard HID boot keyboard interface. Other USB keyboard-wedge scanners using these settings are candidates for the same firmware; only D5100Y is the target of this build. Join OpenGate-Tera with password opengate-local and open http://192.168.4.1/ or /latest for JSON. For Bluetooth, pair OpenGate Tera as a keyboard, select a US hardware keyboard layout with Caps Lock off and focus a text field. Each completed scan types once followed by Enter. Use either output alone or both together. Supports printable US ASCII up to 3072 characters. Wi-Fi keeps the latest scan in RAM with a sequence number; scans while Bluetooth is offline are not replayed.",
+  "testPlan": "Hardware verification pending. Scan a numeric barcode twice and confirm two sequence increments. Scan a QR with mixed case, punctuation and a URL, compare both outputs including the final Enter. Disconnect Bluetooth and confirm Wi-Fi keeps updating. Pair again and check only new scans arrive. Disconnect USB halfway through a scan, reconnect and verify the next scan is clean. A malformed or oversized scan should increment Rejected. Check BLE missed after a burst of long scans."
+}

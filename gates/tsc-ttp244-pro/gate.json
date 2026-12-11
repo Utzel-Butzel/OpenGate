@@ -1,0 +1,35 @@
+{
+  "id": "tsc-ttp244-pro",
+  "name": "TSC TTP-244 Pro",
+  "category": "Printing",
+  "improv": true,
+  "version": "0.3.0",
+  "summary": "Print a text label from the browser or send TSPL warehouse labels over the shared USB bridge.",
+  "hardware": "ESP32-S3 DevKitC-1 with powered native USB host (5 V VBUS), USB data cable and separately powered TSC TTP-244 Pro (1203:0172), suitable ribbon or direct thermal stock.",
+  "instructions": "Connect the printer and join OpenGate-TTP244 with password opengate-local. Open http://192.168.4.1/ to check the USB connection. Use 50 × 25 mm labels with a 3 mm gap for the browser text form. For other stock, prepare a matching TSPL job on the computer and send it to 192.168.4.1:9100. This profile targets USB interface 0 on the documented TTP-244 Pro. To use an existing 2.4 GHz Wi-Fi network, open http://192.168.4.1/network while connected to the Gate. Enter the network name and password. Rejoin that network and use the .local name shown on the setup page or the assigned IP address. Bonjour advertises the RAW printer on port 9100. The original Gate access point stays available.",
+  "testPlan": "OpenGate hardware test pending. Download the sample before joining the Gate network. Calibrate the loaded stock. Send the TSPL sample and print one label from the browser. Check alignment and one label per job. Reconnect the printer and repeat the job. After Wi-Fi setup, restart the Gate and repeat the print from the home network. Check the device page for USB status and the IEEE 1284 identity where the printer supplies them.",
+  "examples": [
+    {
+      "label": "TSPL test for one 50 × 25 mm label with a 3 mm gap",
+      "file": "tsc-ttp244-pro.tspl"
+    }
+  ],
+  "sources": [
+    {
+      "label": "arslansadiq87 — ESP32-S3 print server for the TTP-244 Pro",
+      "url": "https://github.com/arslansadiq87/print-server-esp32-s3"
+    },
+    {
+      "label": "TSC — TTP-244 Pro user manual",
+      "url": "https://fs.tscprinters.com/system/files/31-0570003-00_ttp-244-pro-user_manual_en_b.pdf"
+    },
+    {
+      "label": "USB-IF — USB Printer Class identity and port status",
+      "url": "https://www.usb.org/sites/default/files/usbprint11a021811.pdf"
+    },
+    {
+      "label": "OpenPrinting CUPS — Bonjour discovery and network printing",
+      "url": "https://www.cups.org/doc/network"
+    }
+  ]
+}

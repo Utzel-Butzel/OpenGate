@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="216" viewBox="0 0 380 216">
+  <title>ESP32-S3-DevKitC-1 with a USB data cable pointing to UART</title>
+  <defs>
+    <linearGradient id="pcb" x2="0" y2="1">
+      <stop stop-color="#324453"/>
+      <stop offset="1" stop-color="#14222d"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#88949c"/>
+      <stop offset=".08" stop-color="#e0e5e9"/>
+      <stop offset=".32" stop-color="#fafafa"/>
+      <stop offset=".78" stop-color="#adb8c2"/>
+      <stop offset=".93" stop-color="#d8dee4"/>
+      <stop offset="1" stop-color="#87929e"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2="0" y2="1">
+      <stop stop-color="#172432"/>
+      <stop offset=".22" stop-color="#435365"/>
+      <stop offset=".6" stop-color="#273646"/>
+      <stop offset="1" stop-color="#101c29"/>
+    </linearGradient>
+    <pattern id="pins" width="17" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="8.5" cy="9" r="6.3" fill="#121c26" stroke="#be995a"/>
+      <circle cx="8.5" cy="9" r="4.6" fill="url(#metal)"/>
+      <path d="M6 7h5v5H6z" fill="#677482"/>
+    </pattern>
+    <g id="switch">
+      <rect x="-15" y="-15" width="30" height="30" rx="3" fill="#101c29"/>
+      <rect x="-13" y="-13" width="26" height="26" rx="3" fill="url(#metal)"/>
+      <circle r="9" fill="#0d141b"/>
+      <circle r="7" fill="#45515a"/>
+    </g>
+    <g id="socket">
+      <path d="M154-21h41v42h-41z" fill="#0d141c"/>
+      <path d="M153-13h12m-12 6h12m-12 7h12m-12 7h12m-12 6h12" stroke="#d7bb80" stroke-width="3"/>
+      <rect x="162" y="-22" width="40" height="44" rx="3" fill="url(#metal)" stroke="#889498"/>
+      <path d="M158-23h47v5h-47zM158 18h47v5h-47z" fill="url(#metal)"/>
+      <path d="M183-16v7m0 18v7" stroke="#4d5966" stroke-width="4" stroke-linecap="round"/>
+      <path d="M201-18v36" stroke="#f8fafc" stroke-width="3"/>
+    </g>
+    <g id="part">
+      <rect width="8" height="15" rx="1" fill="url(#metal)"/>
+      <path d="M0 3h8v9H0z" fill="#b09a78"/>
+    </g>
+  </defs>
+
+  <!-- Port layout follows Espressif's DevKitC-1 v1.1, component side up. -->
+  <rect x="-12" y="22" width="209" height="182" rx="7" fill="#18384b" opacity=".14"/>
+  <rect x="-12" y="17" width="207" height="182" rx="6" fill="url(#pcb)" stroke="#101c29" stroke-width="2"/>
+  <path d="M0 36h153v143H0z" fill="none" stroke="#82929c" stroke-width="1"/>
+  <path d="M0 18h136v18H0zM0 180h136v18H0z" fill="url(#pins)"/>
+  <g fill="none" stroke="#506371" stroke-width="1.5">
+    <path d="M0 48h51l14 14h25M0 52h49l14 14h27M0 162h37l31-31h20l17-17h49l15-15M0 168h39l32-32h19l17-17h42l18 18M0 72h26l14 14h33l21 21h63l7-7"/>
+  </g>
+  <path d="M24 82h41v50H24z" fill="#b4c0c6" stroke="#c1cbd2" stroke-width="8" stroke-dasharray="2 4"/>
+  <rect x="23" y="82" width="43" height="50" rx="2" fill="#101822"/>
+  <circle cx="30" cy="89" r="2" fill="#52616d"/>
+  <use href="#part" x="9" y="57"/><use href="#part" x="22" y="57"/>
+  <use href="#part" x="78" y="100"/><use href="#part" x="91" y="100"/>
+  <use href="#part" x="9" y="141"/><use href="#part" x="22" y="141"/>
+  <use href="#switch" x="96" y="64"/>
+  <use href="#switch" x="96" y="152"/>
+  <use href="#socket" y="64"/>
+  <use href="#socket" y="152"/>
+  <g font-family="Arial, sans-serif" font-weight="bold">
+    <g fill="#c7d4da" font-size="9" text-anchor="middle">
+      <text x="96" y="46">RESET</text>
+      <text x="96" y="134">BOOT</text>
+    </g>
+    <text x="118" y="69" fill="#e0e9ed" font-size="15">USB</text>
+    <rect x="111" y="123" width="101" height="58" rx="8" fill="#18bcf2" fill-opacity=".12" stroke="#18bcf2" stroke-width="4"/>
+    <text x="118" y="157" fill="#fff" font-size="13">UART</text>
+    <text x="284" y="76" font-size="22" text-anchor="middle" fill="#006787">UART</text>
+  </g>
+  <path d="M284 86v8q0 8-8 8h-46q-8 0-15 7l-14 14" stroke="#008cb8" stroke-width="2" fill="none"/>
+  <circle cx="201" cy="123" r="4" fill="#18bcf2"/>
+  <path d="M247 152h-22m10-10-10 10 10 10" stroke="#008cb8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M261 136h33v32h-33z" fill="url(#metal)" stroke="#99aab7"/>
+  <path d="M268 140h8v3h-8zM268 161h8v3h-8z" fill="#616f7a"/>
+  <path d="M348 144h35v16h-35z" fill="url(#rubber)"/>
+  <rect x="331" y="138" width="28" height="28" rx="5" fill="url(#rubber)"/>
+  <path d="M344 140v24m6-24v24" stroke="#142231" stroke-width="3"/>
+  <rect x="284" y="128" width="56" height="48" rx="6" fill="url(#rubber)"/>
+  <path d="M325 152h-25m17 0-6-7h-5m14 7-6 7h-5" fill="none" stroke="#9eafbf" stroke-width="1.8"/>
+  <path d="m295 152 7-4v8zm12 4h6v6h-6z" fill="#9eafbf"/>
+  <circle cx="306" cy="145" r="3" fill="#9eafbf"/>
+  <circle cx="325" cy="152" r="3" fill="#9eafbf"/>
+</svg>

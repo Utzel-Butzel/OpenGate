@@ -1,0 +1,55 @@
+{
+  "id": "hp-laserjet-p2015",
+  "name": "HP LaserJet P2015",
+  "category": "Printing",
+  "improv": true,
+  "version": "0.4.0",
+  "summary": "Print from the iPhone print dialog with AirPrint, from an IPP Everywhere client, or from a desktop driver over RAW TCP.",
+  "hardware": "ESP32-S3 DevKitC-1 with powered native USB host (5 V VBUS), USB data cable and separately powered HP LaserJet P2015 (03f0:3817) and A4 paper.",
+  "instructions": "Join OpenGate-P2015 with password opengate-local. Add ipp://192.168.4.1:631/ipp/print or select the advertised IPP service on your home Wi-Fi. Select A4, monochrome, one copy, one-sided, at 300 or 600 dpi. The client renders the document as PWG Raster or W8 Apple Raster and the Gate streams PCL to the printer. For the downloadable PCL sample or a generic PCL 5e/PostScript desktop driver, use RAW TCP port 9100. To use an existing 2.4 GHz Wi-Fi network, open http://192.168.4.1/network while connected to the Gate. Enter the network name and password. Rejoin that network and use the .local name shown on the setup page or the assigned IP address. Bonjour advertises the RAW printer on port 9100. The original Gate access point stays available. With the powered HP LaserJet P2015 (USB 03f0:3817) attached, join the same local Wi-Fi on your iPhone or iPad. Open a document, choose Share > Print > Printer and select HP LaserJet P2015. The Gate announces AirPrint and IPP Everywhere automatically. Driverless jobs use A4 monochrome, one-sided, at 300 or 600 dpi.",
+  "testPlan": "OpenGate bench test pending. Load A4 paper. Send the PCL sample on port 9100, then print a two-page A4 document through an IPP client and check the page count, orientation and margins. Cancel a separate IPP job and verify a new job can start. Unplug USB during a print, reconnect and submit a fresh job. Check macOS and Android discovery on the same LAN. With no Apple printer profile installed, find HP LaserJet P2015 in the iPhone print dialog and print two A4 pages. Browse _ipp._tcp,_universal and _ipp._tcp,_print on the LAN. Disconnect the printer, verify withdrawal, reconnect and print again. After Wi-Fi setup, restart and repeat from the home LAN.",
+  "examples": [
+    {
+      "label": "PCL test for one A4 page",
+      "file": "hp-laserjet-p2015.pcl"
+    }
+  ],
+  "sources": [
+    {
+      "label": "WARMW00D / eduardgrigas — upstream IPP server and PWG-to-PCL decoder (MIT, pinned revision)",
+      "url": "https://github.com/WARMW00D/ESP32-S3-PrintServer/tree/a08ae8471f544674274d60ccd842d775896b04a0"
+    },
+    {
+      "label": "HP — LaserJet P2015 print languages and specifications",
+      "url": "https://support.hp.com/gb-en/product/product-specs/hp/model/1845552"
+    },
+    {
+      "label": "Printer Working Group — IPP operations, formats and testing",
+      "url": "https://www.pwg.org/ipp/ippguide.html"
+    },
+    {
+      "label": "OpenPrinting CUPS — Apple Raster file format and row encoding",
+      "url": "https://github.com/OpenPrinting/cups/blob/master/cups/raster-stream.c"
+    },
+    {
+      "label": "USB-IF — USB Printer Class identity and port status",
+      "url": "https://www.usb.org/sites/default/files/usbprint11a021811.pdf"
+    },
+    {
+      "label": "OpenPrinting CUPS — Bonjour discovery and network printing",
+      "url": "https://www.cups.org/doc/network"
+    },
+    {
+      "label": "Apple — AirPrint configuration profile payload",
+      "url": "https://github.com/apple/device-management/blob/release/mdm/profiles/com.apple.airprint.yaml"
+    },
+    {
+      "label": "Apple — AirPrint discovery over Bonjour",
+      "url": "https://support.apple.com/guide/deployment/dep3b4cf515/web"
+    },
+    {
+      "label": "Printer Working Group — IPP Everywhere",
+      "url": "https://www.pwg.org/ipp/everywhere.html"
+    }
+  ]
+}

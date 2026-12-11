@@ -1,0 +1,29 @@
+{
+  "id": "victron-smartsolar",
+  "name": "Victron SmartSolar MPPT 75/15",
+  "category": "Energy",
+  "summary": "Read solar power, battery voltage and charging mode over VE.Direct in a browser or Home Assistant.",
+  "hardware": "ESP32-S3 DevKitC-1 with at least 8 MB flash, separately powered, SmartSolar MPPT 75/15 and a 3.3 V-compatible VE.Direct receive interface",
+  "improv": true,
+  "version": "0.2.0",
+  "instructions": "Use the VE.Direct pinout in the linked wiring guide. Connect charger TX through a suitable level converter to GPIO4 (RX) for a 5 V signal, or directly for verified 3.3 V TTL. Connect signal ground for a non-isolated interface. Leave charger RX and VE.Direct power disconnected. Power the ESP from USB. Join OpenGate-Solar with password opengate-local and enter the home Wi-Fi in the captive portal at http://192.168.4.1. On the LAN, open the board’s DHCP address in a browser or add the ESPHome integration to Home Assistant on port 6053.",
+  "testPlan": "Compare battery voltage, panel watts and charging mode with VictronConnect. Change the panel illumination and observe a new power reading. Disconnect VE.Direct and verify that updates stop. Reconnect and confirm that readings follow the charger again. Physical validation of the OpenGate build is pending.",
+  "sources": [
+    {
+      "label": "KinDR007 and contributors · bundled VE.Direct parser · MIT",
+      "url": "https://github.com/syssi/esphome-victron-vedirect/tree/06ba004fefeda253fe646aa303e407e29d5b88fb/components/victron"
+    },
+    {
+      "label": "Upstream tested devices and model-dependent signal levels",
+      "url": "https://github.com/syssi/esphome-victron-vedirect/blob/06ba004fefeda253fe646aa303e407e29d5b88fb/README.md"
+    },
+    {
+      "label": "Victron Energy · VE.Direct pinout and electrical FAQ",
+      "url": "https://www.victronenergy.com/live/vedirect_protocol:faq"
+    },
+    {
+      "label": "ESPHome · Wi-Fi provisioning with the captive portal",
+      "url": "https://esphome.io/components/captive_portal/"
+    }
+  ]
+}

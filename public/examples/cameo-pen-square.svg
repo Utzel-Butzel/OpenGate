@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 40 40">
+  <title>10 mm pen test square</title>
+  <path d="M 15,15 h 10 v 10 h -10 Z" fill="none" stroke="black" stroke-width="0.2"/>
+</svg>

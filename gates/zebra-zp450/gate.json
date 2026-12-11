@@ -1,0 +1,35 @@
+{
+  "id": "zebra-zp450",
+  "name": "Zebra ZP450",
+  "category": "Printing",
+  "improv": true,
+  "version": "0.3.0",
+  "summary": "Print ZPL shipping labels over Wi-Fi or type a short label in the browser.",
+  "hardware": "ESP32-S3 DevKitC-1 with powered native USB host (5 V VBUS), USB data cable and separately powered Zebra ZP450 (USB ID 0a5f:008c), 203 dpi, with 4 × 6 inch labels.",
+  "instructions": "Connect the printer and join OpenGate-ZP450 with password opengate-local. Open http://192.168.4.1/ to check the USB connection. Load 4 × 6 inch stock for the browser text form. For shipping software, select the UPS Zebra driver on a RAW TCP port at 192.168.4.1:9100, or send a ready-made ZPL job there. To use an existing 2.4 GHz Wi-Fi network, open http://192.168.4.1/network while connected to the Gate. Enter the network name and password. Rejoin that network and use the .local name shown on the setup page or the assigned IP address. Bonjour advertises the RAW printer on port 9100. The original Gate access point stays available.",
+  "testPlan": "OpenGate hardware test pending. Download the sample before joining the Gate network. Send the ZPL file to port 9100, then print a short label from the browser. Check for one legible label per job. Reconnect the printer and repeat the job. After Wi-Fi setup, restart the Gate and repeat the print from the home network. Check the device page for USB status and the IEEE 1284 identity where the printer supplies them.",
+  "examples": [
+    {
+      "label": "ZPL test for one 4 × 6 inch label",
+      "file": "zebra-zp450.zpl"
+    }
+  ],
+  "sources": [
+    {
+      "label": "mckinlk — ESP32-S3 and ZP450 hardware setup",
+      "url": "https://github.com/mckinlk/esp32-zp450-print-server"
+    },
+    {
+      "label": "Zebra — ZP450 support and UPS drivers",
+      "url": "https://www.zebra.com/us/en/support-downloads/printers/desktop/zp450.html"
+    },
+    {
+      "label": "USB-IF — USB Printer Class identity and port status",
+      "url": "https://www.usb.org/sites/default/files/usbprint11a021811.pdf"
+    },
+    {
+      "label": "OpenPrinting CUPS — Bonjour discovery and network printing",
+      "url": "https://www.cups.org/doc/network"
+    }
+  ]
+}

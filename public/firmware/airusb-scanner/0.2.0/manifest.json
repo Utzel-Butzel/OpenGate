@@ -1,0 +1,16 @@
+{
+  "name": "AirUSB Document Scanner",
+  "version": "0.2.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware.factory.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ],
+  "new_install_improv_wait_time": 20
+}

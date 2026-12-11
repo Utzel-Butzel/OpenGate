@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "id": "44ca0721-c3d6-4add-aef3-af663d032ab5",
+  "author": "Codex",
+  "description": {"": "Baut Unterschale und Acryldeckel für das ESP32-S3 Dual-USB-C-Board."},
+  "version": "1.0.0",
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

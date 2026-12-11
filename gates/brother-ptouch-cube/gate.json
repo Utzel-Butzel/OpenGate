@@ -1,0 +1,26 @@
+{
+  "id": "brother-ptouch-cube",
+  "name": "Brother P-touch CUBE USB Bridge",
+  "devices": [
+    "Brother PT-P710BT (P-touch CUBE Plus)",
+    { "name": "Brother PT-P710BTH (CUBE Plus, USB ID 04f9:20af only)", "cover": "pt-p710bth" },
+    { "name": "Brother PT-P910BT (P-touch CUBE Pro / XP)", "cover": "pt-p910bt" }
+  ],
+  "category": "Printing",
+  "summary": "Print TZe labels over Wi-Fi using the raster format for your P-touch CUBE and tape width.",
+  "hardware": "ESP32-S3 DevKitC-1 with powered native USB host, USB data cable, charged P-touch CUBE and matching TZe tape.",
+  "improv": true,
+  "version": "0.3.0",
+  "instructions": "Flash via USB-to-UART. Connect the powered printer to native USB using Micro-USB for the Plus or USB-C for the Pro. Join OpenGate-CUBE with password opengate-local and open http://192.168.4.1/ to confirm the model. Send one job per TCP connection to 192.168.4.1:9100. Generate Brother raster data for the exact printer and tape width on the computer. The bridge forwards print data in one direction; check the printer for media details and physical completion. The PT-P710BTH variant can use the Plus profile if it reports the same USB ID (04f9:20af). The PT-P300BT and PT-P320BT accept print jobs over Bluetooth only. The USB-C socket on the PT-P320BT is for charging. To use an existing 2.4 GHz Wi-Fi network, open http://192.168.4.1/network while connected to the Gate. Enter the network name and password. Rejoin that network and use the .local name shown on the setup page or the assigned IP address. Bonjour advertises the RAW printer on port 9100. The original Gate access point stays available.",
+  "testPlan": "Hardware verification pending. With a 12 mm laminated cassette, download the sample for the connected model before joining its Wi-Fi. Send it once and verify one label with two outlined squares. Unplug USB during a separate test, check the device page returns to waiting, then reconnect and send a fresh job. Repeat with the other model and its own raster sample. After Wi-Fi setup, restart the Gate and repeat the print from the home network. Check the device page for USB status and the IEEE 1284 identity where the printer supplies them.",
+  "sources": [
+    {
+      "label": "USB-IF — USB Printer Class identity and port status",
+      "url": "https://www.usb.org/sites/default/files/usbprint11a021811.pdf"
+    },
+    {
+      "label": "OpenPrinting CUPS — Bonjour discovery and network printing",
+      "url": "https://www.cups.org/doc/network"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ export default function Studio({ aiReady, prReady }) {
     [turns, setTurns] = useState([]),
     [input, setInput] = useState(""),
     [proposal, setProposal] = useState(null),
+    [photo, setPhoto] = useState(""),
     [url, setUrl] = useState(""),
     [busy, setBusy] = useState(""),
     [error, setError] = useState("");
@@ -40,6 +41,7 @@ export default function Studio({ aiReady, prReady }) {
         message,
         { role: "assistant", content: result.reply, proposal: result.proposal },
       ]);
+      if (result.proposal?.gate.id !== proposal?.gate.id) setPhoto("");
       setProposal(result.proposal);
       setUrl("");
       setInput("");
@@ -50,10 +52,10 @@ export default function Studio({ aiReady, prReady }) {
     }
   }
   async function publish() {
-    setBusy("Submitting…");
+    setBusy("Preparing the product cover and pull request…");
     setError("");
     try {
-      setUrl((await post("/api/pulls", proposal)).url);
+      setUrl((await post("/api/pulls", { ...proposal, referenceImageUrl: photo.trim() || undefined })).url);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -146,10 +148,15 @@ export default function Studio({ aiReady, prReady }) {
               <pre>{JSON.stringify(proposal.gate, null, 2)}</pre>
               <pre>{proposal.source}</pre>
             </details>
-            <p>
-              Submitting creates a branch and a pull request for maintainer
-              review.
-            </p>
+            {!url && (
+              <label>
+                Product photo URL (optional)
+                <input type="url" placeholder="https://…" value={photo}
+                  maxLength={4000} disabled={Boolean(busy)} onChange={(e) => setPhoto(e.target.value)} />
+              </label>
+            )}
+            <p>Studio uses your photo or finds a matching product photo online.
+              It generates a square cover and includes it with the firmware in the pull request.</p>
             {url ? (
               <a href={url} className="btn primary">
                 View pull request ↗

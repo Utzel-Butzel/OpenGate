@@ -1,0 +1,7 @@
+# SML electricity meter
+
+Lars Wessels’ ESP32-SML-Multi-Reader is the design reference for the optical SML to MQTT path and OBIS selection. OpenGate implements its own single-meter hardware UART, broker setup, CRC-gated publication and JSON format. The binary includes Olliiiver’s unmodified SML Parser, copied at ef973bd, distributed under LGPL-2.1-only. The parser source, its license, the application and the PlatformIO configuration accompany the binary so that the reader can be rebuilt with a modified parser. [Reference design by Lars Wessels](https://github.com/lrswss/esp32-sml-multi-reader/tree/f7d1959c4fff424bfd75a27d07f9ed0e54a3a0e9) · [SML Parser](https://github.com/olliiiver/sml_parser/tree/ef973bd979042c3a35ea8755604be23c8fa93949)
+
+WiFiManager 2.0.17 by tzapu provides local setup. PubSubClient 2.8 by Nick O’Leary publishes readings. Both are MIT licensed and their notices are in the licenses directory. EMH metering’s eHZ Generation K is the representative meter for the cover. The exposed OBIS values depend on meter configuration and INFO mode. [WiFiManager](https://github.com/tzapu/WiFiManager/tree/v2.0.17) · [PubSubClient](https://github.com/knolleary/pubsubclient/tree/v2.8) · [EMH data sheet](https://emh-metering.com/wp-content/uploads/2021/08/eHZ-K-DAB-D-1.10.pdf)
+
+Build with PlatformIO using the supplied platformio.ini. The setup and hardware test plan are in gate.json.

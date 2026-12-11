@@ -1,0 +1,9 @@
+.env*
+.playwright-cli/
+output/
+**/.pio/
+**/.esphome/
+**/__pycache__/
+**/secrets.yaml
+ESP32-S3-Gehaeuse/
+tests/

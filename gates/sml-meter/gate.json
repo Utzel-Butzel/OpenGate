@@ -1,0 +1,33 @@
+{
+  "id": "sml-meter",
+  "name": "SML Electricity Meter",
+  "category": "Energy",
+  "summary": "Publish imported energy, exported energy and active power from a meter’s optical SML output to a local MQTT broker.",
+  "hardware": "ESP32-S3 DevKitC-1, 3.3 V-compatible TTL infrared reading head and a 9600 baud SML meter. Representative meter: EMH eHZ Generation K.",
+  "improv": true,
+  "version": "0.2.0",
+  "instructions": "Place the receiver on the meter’s optical INFO port. Use a head with non-inverted 3.3 V UART output. Connect head TX to GPIO4, connect GND and power the head to its specification. Enable detailed INFO output using the meter instructions if needed. Join OpenGate-SML with password opengate-local and open http://192.168.4.1. In Configure WiFi enter the Wi-Fi and local MQTT broker details (plain MQTT, port 1883). Tap BOOT after startup to reopen setup. Subscribe to the topic printed on UART (opengate-sml-<MAC>/readings), or use the MQTT filter +/readings. Each valid telegram publishes JSON. Missing measurements appear as null.",
+  "testPlan": "Subscribe with mosquitto_sub -h BROKER -t \"+/readings\" -v. Compare import_kwh with OBIS 1.8.0 and active_w with 16.7.0. Export_kwh uses 2.8.0 when the meter provides it. Remove the optical head and confirm new publications stop. Reattach it and verify readings resume. Power-cycle the board and check MQTT reconnects using the saved settings. Physical validation of the OpenGate build is pending.",
+  "sources": [
+    {
+      "label": "Olliiiver · bundled SML Parser and CRC · LGPL-2.1-only",
+      "url": "https://github.com/olliiiver/sml_parser/tree/ef973bd979042c3a35ea8755604be23c8fa93949"
+    },
+    {
+      "label": "Lars Wessels · ESP32 optical SML-to-MQTT reference design · Apache-2.0",
+      "url": "https://github.com/lrswss/esp32-sml-multi-reader/tree/f7d1959c4fff424bfd75a27d07f9ed0e54a3a0e9"
+    },
+    {
+      "label": "Nick O’Leary · PubSubClient 2.8 · MIT",
+      "url": "https://github.com/knolleary/pubsubclient/tree/v2.8"
+    },
+    {
+      "label": "tzapu · WiFiManager 2.0.17 · MIT",
+      "url": "https://github.com/tzapu/WiFiManager/tree/v2.0.17"
+    },
+    {
+      "label": "EMH metering · eHZ Generation K data sheet",
+      "url": "https://emh-metering.com/wp-content/uploads/2021/08/eHZ-K-DAB-D-1.10.pdf"
+    }
+  ]
+}

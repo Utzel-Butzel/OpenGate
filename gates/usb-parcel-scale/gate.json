@@ -1,0 +1,16 @@
+{
+  "id": "usb-parcel-scale",
+  "name": "USB Parcel Scale to Wi-Fi",
+  "category": "Weighing",
+  "version": "0.1.0",
+  "improv": true,
+  "summary": "Read a USB postal or shipping scale in a browser. The JSON endpoint exposes a fresh, stable weight in the scale’s own unit and reports motion, overload and other scale states.",
+  "hardware": "ESP32-S3 DevKitC-1, USB-to-UART data cable, powered 5 V native USB host adapter and a USB HID POS scale with an interrupt-IN weight report. Representative device: DYMO M10 Digital Postal Scale.",
+  "instructions": "Flash via USB-to-UART and plug one scale into the powered native USB host connector (D− GPIO19, D+ GPIO20). Switch on the scale. Join OpenGate-Scale with password opengate-local and open http://192.168.4.1/. For use on your LAN, choose Set up Wi-Fi in the flasher and open the device URL returned by Improv. GET /weight returns JSON. Use value and unit only when stable is true. The value is null during motion, faults, overload, disconnect or after 10 seconds without a new weight report. For a scale that only reports changes, lift and replace the parcel to refresh. Use the scale’s physical tare and unit buttons. The Gate reads USB HID Weighing Devices (usage page 0x8D) with status, unit, decimal scaling and weight in one input report. It also consumes separate status reports. Vendor-specific, virtual COM and keyboard-output protocols require their own drivers.",
+  "testPlan": "Hardware verification pending. With the scale absent, check that /weight reports no value. Power up empty and confirm a stable zero. Weigh a known parcel and compare the value and unit to the display. Switch units and repeat. Move the parcel and check that motion invalidates the usable weight. Tare a container on the scale, then weigh its contents. Unplug during a stable reading and confirm that the value clears. Reconnect and repeat with a second manufacturer's HID POS scale. Attach a USB keyboard and confirm it is rejected. Test the same page and JSON endpoint on the provisioned LAN.",
+  "sources": [
+    {"label": "USB-IF · HID Point of Sale Usage Tables, Weighing Devices", "url": "https://www.usb.org/sites/default/files/pos1_03.pdf"},
+    {"label": "DYMO M10 Digital Postal Scale", "url": "https://www.dymo.com/scales/dymo-m5-m10-digital-postal-scales/SAP_1772057.html"},
+    {"label": "Istvan Pasztor · HID report descriptor parser · MIT", "url": "https://github.com/pasztorpisti/hid-report-parser/tree/2ec9b054decd44a7560d1554e56593e18b4df29b"}
+  ]
+}

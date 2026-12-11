@@ -1,0 +1,35 @@
+{
+  "id": "silhouette-cameo",
+  "name": "Silhouette Cameo LAN Plotter",
+  "category": "Plotting",
+  "summary": "Identify a USB Cameo by generation and send a small, model-specific pen or cut job over Wi-Fi from Inkscape via a RAW print queue.",
+  "hardware": "ESP32-S3 DevKitC-1, powered native USB host adapter, data cable and separately powered Cameo. Cover and pen sample: white Silhouette Cameo 3 (0b4d:112f). The Gate identifies 11 Cameo variants by their USB IDs.",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "Flash via USB-to-UART. Connect the powered plotter to native USB. Join OpenGate-Cameo (password opengate-local) and visit http://192.168.4.1/model to identify the generation and USB ID. Configure a trusted 2.4 GHz LAN at /network and note the Gate hostname. In Inkscape with inkscape-silhouette installed, open the test SVG and choose Extensions > Export > Send to Silhouette (menu location varies). Select the physical tool and mat. Under Log and Dump enable Dry Run, override the cutter model with the identified generation, choose a .cut transcript file and leave append and include queries off. With paper loaded and the matching tool fitted, send the file with the OpenPrinting socket backend or a CUPS RAW queue at socket://HOST:9100. On CUPS 2.x use lpadmin -p Cameo -E -v 'socket://HOST:9100/?waiteof=false' -m raw once, then lp -d Cameo -o raw job.cut. The Gate forwards prepared plotter bytes. This prototype targets small single-pass jobs. Optical registration, bidirectional status and paced streaming for large jobs require a live driver connection.",
+  "testPlan": "Hardware verification pending. With the cutter idle, check /model against the USB ID on a computer. Disconnect it and confirm /model returns 503. For USB 0b4d:112f, fit a pen in holder 1, load paper on a 12-inch mat and download the prepared Cameo 3 pen job. For another generation, export the SVG with that model, Pen, low pressure and registration marks off. Send one job and measure the 10 mm square. Check position, reconnect the Gate to the LAN and repeat. If a job is interrupted, inspect the material and reload it before resending.",
+  "examples": [
+    {
+      "label": "Cameo 3 only · 10 mm square, pen in holder 1",
+      "file": "cameo3-pen-square.cut"
+    },
+    {
+      "label": "10 mm pen test square (SVG for Inkscape)",
+      "file": "cameo-pen-square.svg"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Inkscape Silhouette extension and model-specific USB driver",
+      "url": "https://github.com/fablabnbg/inkscape-silhouette/tree/db2bb2496e73c016fe22b17896f50b51a226960a"
+    },
+    {
+      "label": "OpenPrinting CUPS network socket backend",
+      "url": "https://openprinting.github.io/cups/doc/network.html"
+    },
+    {
+      "label": "Inkcut Cameo 4 printer profile (GPGL)",
+      "url": "https://github.com/inkcut/inkcut/blob/master/inkcut/device/drivers/manifest.enaml"
+    }
+  ]
+}

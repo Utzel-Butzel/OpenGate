@@ -1,0 +1,15 @@
+ESP32-S3-Gehäuse · DUBEUYEW B0CRK47HXM
+
+Teile
+Unterschale.stl in Millimetern importieren und mit der flachen Unterseite auf dem Druckbett drucken. Der STEP enthält beide Teile in Einbaulage. Die DXF ist die geschlossene Schnittkontur für 2 mm klares Acryl (1:1, Millimeter). Eine Schnittfugenkompensation wird bei Bedarf im Laserprogramm eingestellt.
+
+Passmaße vor der Fertigung
+Angenommen sind 57,0 × 28,2 mm für die Hauptplatine, 6,6 mm zusätzlicher Antennenüberstand und 25,4 mm von Pinmitte zu Pinmitte zwischen den Reihen. Beide Reihen haben 22 Positionen im Raster 2,54 mm. Die Bodenöffnungen sind 57,5 × 4,3 mm groß. Die Platinenunterseite liegt 2,8 mm über der äußeren Bodenfläche. Gehäuse außen 69,1 × 35,4 × 12,15 mm, ohne Schraubenköpfe und überstehende Pins. Die Platinenmaße und Tasterpositionen wurden vom Händlerfoto mit dem Pinraster als Maßstab abgeleitet. Ein Abgleich am physischen Board steht aus.
+
+Montage
+1. Board von oben mit den Pins durch die Bodenschlitze einsetzen. Beide USB-C-Buchsen zeigen zu den zwei abgerundeten Öffnungen in der Stirnwand. Jede Öffnung misst 10,8 × 4,9 mm. Die Mitten liegen 12,1 mm auseinander und 6,0 mm über der äußeren Bodenfläche. Der 1,0 mm tiefe Rücksprung an der Außenseite schafft Platz für die Steckerkragen. Die Platine muss auf den vier Auflagen sitzen.
+2. Zur Sicherung gegen Abheben beim Aufstecken von Buchsenleisten zwei kleine, nachgiebige, elektrisch isolierende Schaumstoffpads an der Deckelunterseite vorsehen. Ein Pad über der Metallabschirmung und eines über dem Metallgehäuse einer USB-C-Buchse anordnen. Dicke am Board so wählen, dass der geschlossene Deckel die Pads leicht zusammendrückt. Taster und gedruckte Antenne frei lassen.
+3. USB-seitige Deckelkante schräg unter die beiden Laschen führen, hinten auf die Dome absenken und mit zwei gewindeformenden Kunststoffschrauben 2 × 6 mm mit flacher Kopfunterseite leicht anlegen. Durchgang im Acryl Ø 2,4 mm, gedrucktes Kernloch Ø 1,64 mm. Die zwei mittleren Löcher ermöglichen den Zugang zu BOOT und RST mit einem stumpfen Stift.
+
+Fusion 360
+Das Skript „ESP32S3Gehaeuse“ unter Dienstprogramme → Skripte und Zusatzmodule erzeugt das Modell in einem neuen Dokument mit editierbaren Skizzen und Extrusionen. Breite, Höhe, Mittenabstand und Mittenhöhe der USB-Fenster lassen sich im erzeugten Dokument unter „Parameter ändern“ einstellen. Die Ausgangsmaße stehen in Fusion/ESP32S3Gehaeuse/geometrie.py. Beim Ausführen schreibt das Skript neben diese Anleitung ein F3D-Archiv. Alternativ lässt sich ESP32-S3-Gehaeuse.step direkt in Fusion öffnen.
