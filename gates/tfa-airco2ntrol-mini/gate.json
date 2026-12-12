@@ -1,0 +1,16 @@
+{
+  "id": "tfa-airco2ntrol-mini",
+  "name": "TFA AIRCO2NTROL MINI",
+  "category": "Air quality",
+  "summary": "Read the CO₂ concentration in ppm and room temperature in °C from the USB monitor. See live readings in a browser or request them as JSON over Wi-Fi.",
+  "hardware": "ESP32-S3 DevKitC-1, TFA Dostmann AIRCO2NTROL MINI 31.5006.02 with USB ID 04d9:a052, powered native USB host adapter and a USB data cable.",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "Flash via USB-to-UART. Plug the monitor into powered native USB. Set up a trusted 2.4 GHz LAN with Improv and open the device URL. Allow the monitor to warm up. GET /readings returns co2_ppm and temperature_c. The two values arrive separately. Missing or expired values are null after 15 seconds. The driver accepts both plain reports and the older eight-byte format. Other USB IDs and charge-only cables are unsupported.",
+  "testPlan": "Hardware verification pending. Check /readings before attaching the monitor, then compare several CO₂ and temperature readings with its alternating display. Disconnect the data cable and verify both values become null. Reconnect and verify new readings. Repeat with both USB report revisions when available.",
+  "sources": [
+    {"label":"TFA Dostmann 31.5006.02","url":"https://www.tfa-dostmann.de/en/product/co2-monitor-airco2ntrol-mini-31-5006/"},
+    {"label":"CO2Meter · Michael Heinemann · MIT","url":"https://github.com/heinemml/CO2Meter/tree/85db5a6be043d4645801a010098bdea96e2a0ad1"},
+    {"label":"TFA USB revision 2 reference","url":"https://github.com/gsauthof/co2mon2pg/tree/57f9e2ca1f0340d35f971ec4d66494d3dbba4ade"}
+  ]
+}

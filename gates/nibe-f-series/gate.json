@@ -1,0 +1,16 @@
+{
+  "id": "nibe-f-series",
+  "name": "NIBE F-Series Heat Pump",
+  "category": "Heating",
+  "summary": "Read heating data from a compatible F-series heat pump in Home Assistant over NibeGW. A local page counts MODBUS40 data frames. Register writes are disabled.",
+  "hardware": "ESP32-S3 DevKitC-1 (8 MB or larger), isolated 3.3 V logic RS-485 transceiver with active-high direction control, independent USB supply and a NIBE F-series pump supporting MODBUS40. Reference model F1255.",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "Confirm the model and MODBUS40 support in the installer manual first. This profile emulates one MODBUS40 accessory and cannot share its address with another adapter. Flash and provision via Improv before installation. Have a qualified installer connect the isolated adapter to the accessory bus according to the exact pump manual. On the logic side use GPIO17 TX to DI, GPIO18 RX from RO, GPIO21 to DE and /RE, and logic GND. Use 9600 8N1. Keep the Gate powered continuously. Enable MODBUS40 only when the gateway is ready. Missing acknowledgments can put the pump into alarm. Disable the accessory before disconnecting or reflashing. On a trusted LAN, open the device page to check incoming data frames. Add Nibe Heat Pump in Home Assistant, choose NibeGW and the correct model, then enter the Gate IP and UDP read port 9999. The write port is closed. Limit network access to the intended client.",
+  "testPlan": "OpenGate hardware verification pending. First use an isolated bus simulator to check acknowledgments without Wi-Fi, valid register reads and rejection of writes on ports 9999 and 10000. During commissioning verify that the frame counter increases and compare temperatures with the pump display. Verify continued bus service during a Home Assistant restart. Disable MODBUS40 before taking the gateway offline.",
+  "sources": [
+    {"label":"Joakim Plate and contributors · ESPHome NibeGW · MIT and EPL-2.0","url":"https://github.com/elupus/esphome-nibe/tree/8990dfe4ebe27c18bcf5dd4e2c6bcdd969a140a1"},
+    {"label":"F1255 reference installation · beolink","url":"https://github.com/beolink/Nibe-F-series-ModbusAdapter/tree/01f8f22314367ec8005ea21d12f5b5075e6cbbf0"},
+    {"label":"Home Assistant Nibe Heat Pump integration","url":"https://www.home-assistant.io/integrations/nibe_heatpump/"}
+  ]
+}

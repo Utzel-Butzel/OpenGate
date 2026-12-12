@@ -8,17 +8,33 @@
     "start": "next start",
     "check:gates": "node scripts/check-catalog.mjs",
     "cover": "node --env-file-if-exists=.env.local scripts/gate-cover.mjs",
-    "firmware": "python3 scripts/firmware.py"
+    "firmware": "python3 scripts/firmware.py",
+    "mcp:build": "node scripts/build-mcp.mjs",
+    "predev": "npm run mcp:build && npm run social:build",
+    "prebuild": "npm run mcp:build && npm run social:build",
+    "mcp": "node public/studio/opengate.cjs",
+    "test": "npm run mcp:build && node --test tests/*.test.mjs",
+    "setup:submissions": "node scripts/setup-submissions.mjs",
+    "social:build": "node scripts/build-social.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
     "@improv-wifi/ble-sdk": "^2.0.0",
     "@improv-wifi/serial-sdk": "^3.1.1",
     "esp-web-tools": "^10.5.2",
+    "fflate": "^0.8.4",
     "markdown-to-jsx": "^9.11.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/figtree": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "esbuild": "^0.28.2",
+    "image-size": "^2.3.0",
+    "opentype.js": "^1.3.4"
   }
 }

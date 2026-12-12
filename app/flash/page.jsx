@@ -1,8 +1,15 @@
+import { cache } from "react";
+import { flasherMetadata } from "../../lib/metadata.mjs";
 import { getGates } from "../../lib/catalog.mjs";
 import Flasher from "../../components/Flasher";
 import styles from "../../components/Flasher.module.css";
 
-export const metadata = { title: "Browser flasher" };
+const flashableGates = cache(() => getGates().filter((g) => g.manifest));
+
+export async function generateMetadata({ searchParams }) {
+  const { gate } = await searchParams;
+  return flasherMetadata(gate && flashableGates().find((g) => g.id === gate));
+}
 
 export default async function Page({ searchParams }) {
   const { gate } = await searchParams;
@@ -23,7 +30,7 @@ export default async function Page({ searchParams }) {
           Use Chrome or Edge on desktop.
         </p>
       </div>
-      <Flasher gates={getGates().filter((g) => g.manifest)} initial={gate} />
+      <Flasher gates={flashableGates()} initial={gate} />
     </>
   );
 }

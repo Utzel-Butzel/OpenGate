@@ -1,0 +1,16 @@
+{
+  "id": "ftdi-friend",
+  "name": "Adafruit FTDI Friend USB Serial Bridge",
+  "category": "Serial",
+  "summary": "Connect a wired TTL serial device to one TCP client on your LAN. Set 9600 to 115200 baud and check traffic counters from the Gate’s local web page.",
+  "hardware": "ESP32-S3 DevKitC-1, powered native USB host adapter, micro USB data cable, Adafruit FTDI Friend v3 (FT232RL, USB 0403:6001) and a compatible TTL UART device.",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "Flash via USB-to-UART. Attach the FTDI Friend via powered native USB. Check the adapter logic level against the target before wiring. With power off, connect adapter TX to target RX, RX to TX and GND to GND. Leave VCC, CTS and RTS disconnected and power the target separately. Use TTL UART only. Provision a private LAN via Improv. Open the Gate URL and match the baud rate. The default is 9600 8N1 with no flow control. Connect one raw TCP client to the Gate IP on port 8880. A speed change disconnects the client. Speed resets on reboot. Anyone who can reach the TCP port can send bytes to the attached device. Intended for low-rate serial instruments.",
+  "testPlan": "Hardware verification pending. Disconnect the target. Link TX to RX on the adapter only. Connect to port 8880 and send a short binary sequence including 00 and ff. Verify an exact echo with no modem status bytes. Change to 115200 and reconnect, repeat, then unplug the adapter and verify TCP closes. Check that reboot restores 9600 and remove the loopback before attaching the instrument.",
+  "sources": [
+    {"label":"Adafruit FTDI Friend v3, pinout and logic levels","url":"https://www.adafruit.com/product/284"},
+    {"label":"FTDI FT232R baud rate calculation","url":"https://ftdichip.com/Support/Knowledgebase/an232b_05calc.htm"},
+    {"label":"USB host serial bridge reference · ESDN83","url":"https://github.com/ESDN83/esp-ha-usb-gateway/tree/bc0319cba92ae3c32c3cf1bcf71e90dd54c6acc5"}
+  ]
+}

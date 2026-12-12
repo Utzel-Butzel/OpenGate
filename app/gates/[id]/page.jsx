@@ -1,17 +1,29 @@
+import { cache } from "react";
+import { gateMetadata } from "../../../lib/metadata.mjs";
 import Link from "next/link";
 import { readFile } from "node:fs/promises";
 import Markdown from "markdown-to-jsx/react";
 import GateCover from "../../../components/GateCover";
 import { notFound } from "next/navigation";
+import { stages } from "../../../lib/draft.mjs";
 import { getGates } from "../../../lib/catalog.mjs";
 import { GateIcon } from "../../../components/GateCard";
 export function generateStaticParams() {
   return getGates().map(({ id }) => ({ id }));
 }
+const findGate = cache((id) => {
+  const gate = getGates().find((g) => g.id === id);
+  if (!gate) notFound();
+  return gate;
+});
+
+export async function generateMetadata({ params }) {
+  return gateMetadata(findGate((await params).id));
+}
+
 export default async function Page({ params }) {
   const { id } = await params;
-  const g = getGates().find((g) => g.id === id);
-  if (!g) notFound();
+  const g = findGate(id);
   const guide = id === "silhouette-cameo"
     ? await readFile("gates/silhouette-cameo/README.md", "utf8")
     : null;
@@ -30,6 +42,7 @@ export default async function Page({ params }) {
             <span>.</span>
           </h1>
           <p className="lead">{g.summary}</p>
+          {g.credit && <p>Contributed by <strong>{g.credit}</strong></p>}
           <div className="actions">
             {g.manifest ? (
               <Link href={"/flash?gate=" + g.id} className="btn primary">
@@ -80,6 +93,9 @@ export default async function Page({ params }) {
         <div>
           <h3>Test on your bench</h3>
           <p>{g.testPlan}</p>
+          {g.contributorStage && <p className="note">
+            Contributor report · {stages[g.contributorStage]}. This result is self-reported.
+          </p>}
         </div>
         {g.sources && (
           <div>

@@ -1,0 +1,19 @@
+{
+  "id": "usb-temper",
+  "name": "PCsensor TEMPer USB Monitor",
+  "devices": [
+    "PCsensor Gold TEMPer V1.4",
+    {"name": "PCsensor TEMPerHUM (SHT1x)", "cover": "temperhum"}
+  ],
+  "category": "Environment",
+  "summary": "Read temperature over Wi-Fi from a Gold TEMPer V1.4 or measure temperature and relative humidity with a compatible TEMPerHUM. The Gate provides a local display and JSON.",
+  "hardware": "ESP32-S3 DevKitC-1, powered native USB host adapter, PCsensor Gold TEMPer V1.4 (0c45:7401, FM75) or TEMPerHUM TEMPer1F_H1_V1.4 (0c45:7402, SHT1x).",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "Flash via USB-to-UART. Attach one sensor to powered native USB, preferably on an extension away from board heat. Join a trusted LAN with Improv and open the device IP. GET /readings returns temperature_c and humidity_pct. The Gate polls HID interface 1 every three seconds. Humidity is null on the Gold model. Check the revision printed on your unit. Other sensors with the same USB IDs may use different encodings, including Si7005 and NTC. This Gate targets only the two listed revisions.",
+  "testPlan": "Hardware verification pending. Compare the temperature with a separate thermometer after both stabilize. Check humidity on the SHT1x version and null on the Gold version. Remove the sensor and confirm the page and JSON clear. Plug in the other revision and confirm the model and readings change. Check that missing measurements expire after 15 seconds.",
+  "sources": [
+    {"label":"PCsensor model photos and report formats · shakemid","url":"https://github.com/shakemid/pcsensor-temper/tree/990a64b7fc6b3745267f80eff01703843220008b"},
+    {"label":"TEMPered device and sensor variants","url":"https://github.com/edorfaus/TEMPered/blob/e77ee06305e3252e58d9a35d0b06a99b3888c0df/DEVICES"}
+  ]
+}

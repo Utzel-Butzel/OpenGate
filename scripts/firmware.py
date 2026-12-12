@@ -40,7 +40,7 @@ def build_platformio(folder):
     sources.extend(folder / name for name in ("README.md", "LICENSE"))
     sources.extend((folder / "licenses").glob("*"))
     config = (folder / "platformio.ini").read_text()
-    for library in ("OpenGate", "ESP3D", "Improv", "P2015Print"):
+    for library in ("OpenGate", "ESP3D", "Improv", "P2015Print", "UsbInstrument"):
         if f"../../firmware/{library}" in config or (library == "Improv" and "../../firmware/ESP3D" in config):
             sources.extend((root / "firmware" / library).rglob("*"))
     return binaries, sources
@@ -53,7 +53,7 @@ def build_esphome(folder):
     storage = json.loads((folder / ".esphome/storage/esphome.yaml.json").read_text())
     factory = Path(storage["firmware_bin_path"]).with_suffix(".factory.bin")
     sources = [folder / file for file in ("esphome.yaml", "requirements.txt", "LICENSE", "README.md")]
-    for extension in ("*.py", "*.h", "*.cpp"):
+    for extension in ("*.py", "*.h", "*.c", "*.cpp"):
         sources.extend((folder / "components").rglob(extension))
     return [(0, factory)], sources
 

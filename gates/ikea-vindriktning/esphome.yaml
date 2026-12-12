@@ -1,0 +1,48 @@
+esphome:
+  name: opengate-pm25
+  name_add_mac_suffix: true
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+logger:
+  hardware_uart: UART0
+wifi:
+  ap:
+    ssid: OpenGate-PM25
+    password: opengate-local
+  reboot_timeout: 0s
+binary_sensor:
+  - platform: gpio
+    id: improv_authorize
+    internal: true
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLUP
+      inverted: true
+improv_serial:
+  next_url: "http://{{ip_address}}/"
+esp32_improv:
+  authorizer: improv_authorize
+  next_url: "http://{{ip_address}}/"
+captive_portal:
+api:
+  reboot_timeout: 0s
+web_server:
+  port: 80
+  local: true
+# The IKEA controller polls the PM1006. Only listen on the sensor TX line.
+uart:
+  rx_pin: GPIO4
+  baud_rate: 9600
+sensor:
+  - platform: pm1006
+    update_interval: never
+    pm_2_5:
+      name: PM2.5
+      filters:
+        - timeout: 90s
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s

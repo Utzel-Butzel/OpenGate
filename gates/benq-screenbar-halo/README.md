@@ -1,0 +1,5 @@
+# BenQ ScreenBar Halo, generation 1
+
+This port runs the Wi-Fi side on OpenGate's ESP32-S3 instead of the upstream C3. The second S3 handles the proprietary radio and cannot run Wi-Fi at the same time. See [gate.json](gate.json) for the wiring, commissioning and radio caveats. Use a trusted network. The local ESPHome page also exposes the REST endpoints `POST /button/pair_remote/press`, `POST /light/front/turn_on?brightness=128` and `POST /light/back/turn_off`.
+
+Install requirements.txt in a virtual environment and run `esphome compile esphome.yaml`. The external component in components/halo_bridge is from [ESPBoards v1.0.0](https://github.com/ESPBoards/screenbar-halo-bridge/tree/80d773a79d14ab28b53d4634f54a9ff757b49abf/esphome/components/halo_bridge), GPL-3.0-only. See LICENSE. The radio firmware is distributed separately by [ESPBoards](https://github.com/ESPBoards/screenbar-halo-bridge/releases/tag/v1.0.0). The SHA-256 of screenbar-halo-bridge-s3-v1.0.0.bin is `263ce042e3a7321a016cb196e079a9b5eac1a92c2934b104598228dd55eb7824`.

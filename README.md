@@ -23,7 +23,7 @@ If the board is missing from the port picker, close any serial monitor and check
 
 ## Find a Gate
 
-The library includes 24 firmware profiles. Several profiles cover multiple models. Each guide lists the required hardware, setup steps and a test you can run on your bench.
+The library includes 32 firmware profiles. Several profiles cover multiple models. Each guide lists the required hardware, setup steps and a test you can run on your bench.
 
 | What you want to do | Device guides |
 | --- | --- |
@@ -34,6 +34,11 @@ The library includes 24 firmware profiles. Several profiles cover multiple model
 | Connect workshop equipment | [Silhouette Cameo](https://opengate.polyxo.de/gates/silhouette-cameo) · [3D printer](https://opengate.polyxo.de/gates/esp3d-3d-printer) · [CNC](https://opengate.polyxo.de/gates/esp3d-cnc) · [Sand table](https://opengate.polyxo.de/gates/esp3d-sand-table) |
 | Monitor power or energy | [APC Back-UPS](https://opengate.polyxo.de/gates/apc-br1000g) · [SML meter](https://opengate.polyxo.de/gates/sml-meter) · [Victron SmartSolar](https://opengate.polyxo.de/gates/victron-smartsolar) |
 | Send MIDI over Bluetooth or Wi-Fi | [Roland F-20](https://opengate.polyxo.de/gates/roland-f20) |
+| Listen to a USB microphone | [RØDE NT-USB](https://opengate.polyxo.de/gates/usb-microphone) |
+| Control desk or studio lighting | [BenQ ScreenBar Halo](https://opengate.polyxo.de/gates/benq-screenbar-halo) · [NEEWER BASICS BP66](https://opengate.polyxo.de/gates/neewer-bp66) |
+| Monitor a heat pump | [NIBE F-series](https://opengate.polyxo.de/gates/nibe-f-series) |
+| Monitor indoor air and temperature | [IKEA VINDRIKTNING](https://opengate.polyxo.de/gates/ikea-vindriktning) · [TFA AIRCO2NTROL MINI](https://opengate.polyxo.de/gates/tfa-airco2ntrol-mini) · [PCsensor TEMPer and TEMPerHUM](https://opengate.polyxo.de/gates/usb-temper) |
+| Connect a wired serial instrument | [Adafruit FTDI Friend](https://opengate.polyxo.de/gates/ftdi-friend) |
 
 > **Hardware status** — Many builds still need testing on the physical device. A downloadable image means the firmware has been packaged. Check the model, board memory and power requirements, then follow the Gate’s **Test on your bench** instructions.
 
@@ -76,16 +81,20 @@ The [protocol tests](tests/) run on a host with a C++17 compiler. For example, r
 3. Run `npm run check:gates` and open a pull request. Include the model, board variant, what you tested and any remaining hardware checks. A source-only Gate can appear in the library.
 4. To release reviewed firmware, increment the version for changed builds and run `npm run firmware -- <id>`. ESPHome builds require the Gate’s `requirements.txt` in an active Python virtual environment. Omitting the ID builds all Gates. Test the hardware and commit the source with `public/firmware/<id>/<version>/`. The flasher lists versions with a matching manifest.
 
-### Optional Gate Studio
+### Gate Studio
 
-[Gate Studio](https://opengate.polyxo.de/studio) helps a trusted team draft firmware and propose a pull request. To enable it locally, copy [`.env.example`](.env.example) to `.env.local`, configure the following server variables and restart the app.
+[Gate Studio](https://opengate.polyxo.de/studio) works with [your own assistant](docs/local-studio.md). Keep your Gate private, submit through the OpenGate GitHub App without an account, or open a draft PR from your own GitHub fork. Both Studio and MCP support optional public credit and ask for confirmation before sharing. [Enable direct submissions](docs/submission-setup.md) with `npm run setup:submissions`.
+
+### Optional operator tools
+
+The cover command and the separate, access-controlled `POST /api/pulls` endpoint use [server configuration](.env.example). These settings are only needed for operator automation.
 
 | Variable | Purpose |
 | --- | --- |
-| `OPENGATE_STUDIO_KEY` | Shared collaborator access key. Generate one with `openssl rand -hex 32`. |
-| `OPENAI_API_KEY` | Assistant, product photo search and cover generation. Messages and draft sources are sent to OpenAI. |
-| `OPENAI_MODEL` | Optional model override for chat and photo search. |
+| `OPENGATE_STUDIO_KEY` | Protects the operator endpoint via `x-studio-key`. Generate one with `openssl rand -hex 32`. |
+| `OPENAI_API_KEY` | Product photo search and cover generation. |
+| `OPENAI_MODEL` | Optional model override for photo search. |
 | `GITHUB_TOKEN` | Fine-grained token limited to the target repo with read/write access to contents and pull requests, plus metadata read access. |
 | `GITHUB_REPOSITORY` | Target repository. Defaults to `Utzel-Butzel/OpenGate`. Set this to your fork when applicable. |
 
-Review the proposed code, wiring and test plan before choosing **Submit pull request**. Studio includes the cover and reference with the source. It never compiles or runs proposed firmware. Maintainers review and package releases separately.
+Review the code, wiring and test plan before submitting. The operator endpoint includes the cover and reference with the source. It never compiles or runs proposed firmware. Maintainers review and package releases separately.

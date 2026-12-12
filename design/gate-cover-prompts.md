@@ -153,3 +153,75 @@ Gate ID `silhouette-cameo`
 Preserve the front view from slightly above, the closed full-width white lid, centered pale turquoise SILHOUETTE CAMEO lettering, both rectangular side supports and the recessed feed slot and tray. Use a faint contact shadow in place of the glossy reflection.
 
 [Reference photograph](https://www.hobbyplotter.de/wp-content/uploads/Cameo_Refl_Euro-2.jpg)
+
+## BenQ ScreenBar Halo
+
+Gate ID `benq-screenbar-halo`
+
+Preserve the round wireless controller and its symbols below the diagonal lamp as part of the product.
+
+[Reference photograph](https://image.benq.com/is/image/benqco/together45?wid=1100&fmt=jpeg)
+
+## NEEWER BASICS BP66 LED Video Panel Light
+
+Gate ID `neewer-bp66`
+
+Only use the complete assembled light on the left with its black tripod, cable coil, three button inline controller and USB plug. Omit the inset pictures and separate filters to the right.
+
+[Reference photograph](https://cdn.shopify.com/s/files/1/0225/2960/5706/files/1_cb447b3e-fcfd-4530-937a-3619075d255e.jpg?v=1791945350)
+
+## RØDE NT-USB
+
+Gate ID `usb-microphone`
+
+Keep the pop filter, RØDE markings and original tabletop tripod.
+
+[Reference photograph](https://edge.rode.com//images/page/349/modules/1225/R%C3%98DE_NT-USB_3_QUARTER_FRONT_1080x1080.png)
+
+## NIBE F1255
+
+Gate ID `nibe-f-series`
+
+Retain the NIBE mark, panel, display, plinth and angle of the cabinet. Remove the mirror reflection below the base.
+
+[Reference photograph](https://multi-eko.pl/2722-thickbox_default/pompa-ciepla-nibe-f1255-e-6-kw-gruntowa-dwufunkcyjna.jpg)
+
+## IKEA VINDRIKTNING air quality sensor
+
+Gate ID `ikea-vindriktning`
+
+Keep the unlit vertical indicator, white rounded housing and subtle front seam. Keep the rear hidden.
+
+[Reference photograph](https://www.ikea.com.tw/dairyfarm/tw/images/236/1023686_PE833219_S4.jpg)
+
+## TFA Dostmann AIRCO2NTROL MINI 31.5006.02
+
+Gate ID `tfa-airco2ntrol-mini`
+
+Preserve the 509 PPM reading, green monitor logo, feet and three dots. Retain the short visible segment of white cable exactly as photographed.
+
+[Reference photograph](https://www.tfa-dostmann.de/wp-content/uploads/18008-600f24658d6ec.jpg)
+
+## Adafruit FTDI Friend v3 (284)
+
+Gate ID `ftdi-friend`
+
+Match the blue PCB with its six-position black header at upper left, micro USB connector at lower right and exact photographed components and pin labels.
+
+[Reference photograph](https://cdn-shop.adafruit.com/970x728/284-03.jpg)
+
+## PCsensor Gold TEMPer V1.4
+
+Gate ID `usb-temper`
+
+Keep the gold USB plug at lower left, the dark metal case and loop at upper right, and the original thermometer illustration and label. The second line of the label reads exactly “Caps Lock to Excel”. Follow the original slightly soft focus and flat viewing angle. Reproduce the tiny scale as indistinct markings, never invent individual numbers.
+
+[Reference photograph](https://raw.githubusercontent.com/shakemid/pcsensor-temper/990a64b7fc6b3745267f80eff01703843220008b/images/goldtemper.jpg)
+
+## PCsensor TEMPerHUM TEMPer1F_H1_V1.4
+
+Gate ID `usb-temper/temperhum`
+
+Match the white casing, exposed USB plug on the left, top ventilation slots, small perforations, blue TXT button and TEMPerHUM label.
+
+[Reference photograph](https://raw.githubusercontent.com/shakemid/pcsensor-temper/990a64b7fc6b3745267f80eff01703843220008b/images/temperhum.jpg)

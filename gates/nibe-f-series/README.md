@@ -1,0 +1,5 @@
+# NIBE F-series monitoring
+
+See [gate.json](gate.json) for requirements, installation and the MODBUS40 alarm precaution. This firmware actively acknowledges MODBUS40 traffic even when Wi-Fi is down. It accepts read requests from a trusted LAN on UDP 9999. The pump sends periodic register data according to its own configuration. Select the matching model in Home Assistant. Further register selection and decoding happen outside the Gate.
+
+Install requirements.txt in a virtual environment and run `esphome compile esphome.yaml`. The component in components/nibegw comes from [elupus/esphome-nibe](https://github.com/elupus/esphome-nibe/tree/8990dfe4ebe27c18bcf5dd4e2c6bcdd969a140a1). The ESPHome wrapper uses MIT. NibeGw.cpp and NibeGw.h carry openHAB EPL-2.0 notices. See LICENSE for both texts. OpenGate disables the write socket, validates the register read command before queueing it and bounds the number of active UDP destinations. The address and accessory version follow [beolink's F1255 example](https://github.com/beolink/Nibe-F-series-ModbusAdapter/tree/01f8f22314367ec8005ea21d12f5b5075e6cbbf0).

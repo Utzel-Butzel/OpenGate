@@ -111,7 +111,7 @@ export default function ImprovSetup({ gate }) {
   return (
     <div>
       <p>Use a 2.4 GHz network. For USB, keep UART connected and close the installer or serial monitor.</p>
-      {gate.id === "airusb-scanner" || gate.id === "victron-smartsolar" ? (
+      {gate.esphome ? (
         <p>For Bluetooth, wait until Wi-Fi is offline. Press BOOT when prompted.</p>
       ) : (
         <p>For Bluetooth, press BOOT on the running board before selecting it.</p>

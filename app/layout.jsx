@@ -1,14 +1,10 @@
 import Link from "next/link";
 import "@fontsource-variable/figtree";
 import "./style.css";
-export const metadata = {
-  title: {
-    default: "OpenGate — Give hardware a second life",
-    template: "%s · OpenGate",
-  },
-  description:
-    "Discover, flash and create firmware for a programmable hardware adapter.",
-};
+import { homeMetadata, site } from "../lib/metadata.mjs";
+
+export const metadata = { metadataBase: new URL(site), ...homeMetadata };
+
 export function Brand() {
   return (
     <span className="brand">

@@ -32,18 +32,15 @@ export default function GateCard({ gate, title = gate.name, cover = gate.cover }
         cover={cover}
         sizes="(max-width: 750px) 88vw, (max-width: 1023px) 42vw, (max-width: 1280px) 21vw, 245px"
       />
-      <div className="cardtop">
-        <GateIcon category={gate.category} />
-        <span className="tag">{gate.category}</span>
-      </div>
       <h3>{title}</h3>
       <p>{gate.summary}</p>
-      <div className="cardbottom">
-        <small>ESP32-S3 · v{gate.version}</small>
-        <Link href={"/gates/" + gate.id} aria-label={title === gate.name ? `View ${gate.name}` : `View ${gate.name} for ${title}`}>
-          {title === gate.name ? "View Gate" : gate.name} ↗
-        </Link>
-      </div>
+      <Link
+        className="gate-link"
+        href={"/gates/" + gate.id}
+        aria-label={title === gate.name ? `View ${gate.name}` : `View ${gate.name} for ${title}`}
+      >
+        {title === gate.name ? "View Gate" : gate.name} ↗
+      </Link>
     </article>
   );
 }

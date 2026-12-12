@@ -1,0 +1,74 @@
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          id(pump).add_listener(0x20, 0x68, [](const auto &) { ++id(frame_count); });
+  name: opengate-nibe-f-series
+  name_add_mac_suffix: true
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+logger:
+  level: WARN
+  hardware_uart: UART0
+wifi:
+  power_save_mode: none
+  ap:
+    ssid: OpenGate-NIBE
+    password: opengate-local
+  reboot_timeout: 0s
+binary_sensor:
+  - platform: gpio
+    id: improv_authorize
+    internal: true
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLUP
+      inverted: true
+improv_serial:
+  next_url: "http://{{ip_address}}/"
+esp32_improv:
+  authorizer: improv_authorize
+  next_url: "http://{{ip_address}}/"
+captive_portal:
+web_server:
+  port: 80
+  local: true
+external_components:
+  - source: components
+    components: [nibegw]
+uart:
+  id: nibe_bus
+  tx_pin: GPIO17
+  rx_pin: GPIO18
+  baud_rate: 9600
+nibegw:
+  id: pump
+  uart_id: nibe_bus
+  dir_pin: GPIO21
+  udp:
+    read_port: 9999
+    write_port: 0
+  acknowledge: [MODBUS40]
+  constants:
+    - address: MODBUS40
+      token: ACCESSORY
+      data: [0x0A, 0x00, 0x01]
+sensor:
+  - platform: uptime
+    name: Uptime
+  - platform: wifi_signal
+    name: Wi-Fi signal
+  - platform: template
+    name: MODBUS40 data frames
+    id: frames
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: return id(frame_count);
+globals:
+  - id: frame_count
+    type: uint32_t
+    initial_value: '0'

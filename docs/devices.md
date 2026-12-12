@@ -30,7 +30,7 @@ Connect the UART bridge to a desktop browser with Web Serial support (Chrome or 
 All packaged Gate profiles support Improv Wi-Fi. On the flasher page select the installed Gate, open **Set up Wi-Fi** and enter the name and password of a 2.4 GHz network. Leave the password empty for an open network. The browser sends the credentials directly to the board.
 
 - **USB** — Connect the board’s USB-to-UART port with a data cable, close the serial monitor or installer, then choose **Set up over USB**. The serial service runs at 115200 baud. Native USB stays available for the peripheral.
-- **Bluetooth LE** — On a running board, press BOOT and select **Set up over Bluetooth** within one minute. For AirUSB and Victron, wait for the offline ESPHome device to advertise, then press BOOT when prompted. On the Tera and Roland Gates, disconnect any active keyboard or MIDI host before opening the setup window.
+- **Bluetooth LE** — On a running board, press BOOT and select **Set up over Bluetooth** within one minute. For AirUSB, Victron, BenQ, NIBE and IKEA VINDRIKTNING, wait for the offline ESPHome device to advertise, then press BOOT when prompted. On the Tera and Roland Gates, disconnect any active keyboard or MIDI host before opening the setup window.
 
 Open the returned device URL on the same LAN if the Gate provides a web page. The printer setup portal and Improv share saved credentials. A printer configured by either method can forget its network at `http://192.168.4.1/network` through its access point. On ESP3D, configure Wi-Fi while the machine is idle. Its setup AP closes during association and the bridge restarts after saving. The ESP3D 3.1.3 settings reader supports up to 31 bytes for the network name and 63 for the password.
 
@@ -72,6 +72,52 @@ The Tera Gate uses the shared USB HID boot-keyboard reader and a US-layout scan 
 ## USB GPS and GNSS receivers
 
 **USB GPS / GNSS Receiver to Wi-Fi** reads NMEA GGA and RMC from a native USB CDC-ACM receiver. Flash the ESP32-S3 via USB-to-UART, connect the receiver to powered native USB and join a trusted 2.4 GHz LAN through the flasher. Open the returned address or poll `GET /position` for signed latitude, longitude and UTC fix time. A void fix, a disconnect or a five-second timeout clears the coordinates. The SparkFun NEO-M9N GPS-15733 is the representative receiver. Bench testing is pending. [Setup and test plan](../gates/usb-gnss/gate.json).
+
+## RØDE NT-USB microphone
+
+Connect the [original NT-USB](https://rode.com/en-int/products/nt-usb) to powered native USB on an N8R8 or N16R8 DevKitC-1. Set up a private LAN via Improv. Anyone with network access to this Gate can listen. Use headphones and obtain consent before streaming. Open the Gate IP to listen or download a ten-second WAV. Only one listener or download can run at a time. Connect GPIO4 to GND to mute network output. Release it and start a fresh session to resume.
+
+The Gate serves `/status` on port 80. Port 81 serves `/live.wav` and `/sample.wav` as 48 kHz, 16-bit PCM. The microphone determines the channel count. For a test with VLC, open `http://GATE-IP:81/live.wav`. Run `tests/usb-microphone/run.sh` to verify the WAV format. [Wiring and bench checks](../gates/usb-microphone/gate.json).
+
+## NEEWER BASICS BP66
+
+The [BP66](https://neewer.com/products/neewer-bp66-basic-2-pack-bi-color-video-light-panel-lighting-kit-66606117) takes power over USB. OpenGate operates its three inline buttons through an isolated adapter. Each panel keeps its own 5 V / 2 A supply. This requires access to the button contacts. Use a 3.3 V active-high driver with pull-downs and three independent normally open dry contacts per controller. Follow the [wiring and isolation checks](../gates/neewer-bp66/gate.json) before attaching either panel.
+
+| Button | Panel A GPIO | Panel B GPIO | API action |
+| --- | --- | --- | --- |
+| Power | 4 | 7 | `toggle` |
+| Brighter | 5 | 8 | `up` |
+| Dimmer | 6 | 9 | `down` |
+
+Use the local page or send one request per press. To brighten panel A, run `curl -X POST -H 'X-OpenGate: 1' http://GATE-IP/api/a/up`. Replace `a` with `b` for panel B. A successful response confirms one 150 ms contact pulse. The API has no feedback from the lamp. Check the panel before retrying. Use a trusted LAN since the header is public.
+
+## BenQ ScreenBar Halo
+
+This Gate replaces the Wi-Fi controller in the [ESPBoards bridge](https://github.com/ESPBoards/screenbar-halo-bridge/tree/v1.0.0). It requires a first-generation Halo and a second ESP32-S3 Super Mini with the separate v1.0.0 radio image. Review the upstream radio limitations before use. Follow the [two-board wiring guide](../gates/benq-screenbar-halo/gate.json), then open the ESPHome page, press **Pair remote** and turn the dial. Front and back share brightness and color temperature. Home Assistant can also discover the controller through ESPHome.
+
+## NIBE F-series
+
+Confirm MODBUS40 support for the exact pump and have the [isolated RS-485 gateway](../gates/nibe-f-series/gate.json) installed by a qualified professional. Keep the Gate powered whenever MODBUS40 is enabled. Disable that accessory before updating or disconnecting the board to avoid a pump alarm. Use the local frame counter to check traffic. In [Home Assistant](https://www.home-assistant.io/integrations/nibe_heatpump/) select NibeGW, the matching model and UDP read port 9999. The Gate acknowledges accessory telegrams but rejects register writes.
+
+## Air quality and temperature
+
+The [IKEA VINDRIKTNING Gate](../gates/ikea-vindriktning/gate.json) listens to the PM1006 inside the unit. It requires soldering and a level shifter. Keep the IKEA controller and fan connected. The Gate receives a 9600 baud signal on GPIO4 and displays PM2.5 in µg/m³ on its local ESPHome page and in Home Assistant. Values expire after 90 seconds of silence.
+
+The USB monitors below use a powered native host adapter. Flash through USB-to-UART, set up a private LAN via Improv and open the device IP. Poll `GET /readings` for JSON. Each measurement expires independently after 15 seconds. Missing fields are returned as `null`.
+
+| Model | USB ID | Measurements |
+| --- | --- | --- |
+| [TFA AIRCO2NTROL MINI 31.5006.02](../gates/tfa-airco2ntrol-mini/gate.json) | `04d9:a052` | `co2_ppm`, `temperature_c` |
+| [PCsensor Gold TEMPer V1.4](../gates/usb-temper/gate.json) | `0c45:7401` | `temperature_c` for the internal FM75 sensor |
+| [PCsensor TEMPerHUM](../gates/usb-temper/gate.json) | `0c45:7402` | `temperature_c`, `humidity_pct` for the SHT1x revision |
+
+Check the PCsensor revision before relying on the measurements. Several devices use the same USB IDs with different sensors. Keep the sensor away from the board's heat.
+
+## Wired serial instruments
+
+The [FTDI Friend Gate](../gates/ftdi-friend/gate.json) forwards raw bytes between the USB adapter and one TCP client on port 8880. Check the target's TTL logic voltage before connecting it. Use a private LAN. Any client with access to the port can send data. The Gate uses 8N1 with no flow control and defaults to 9600 baud at boot.
+
+Use the local page or run `curl -H 'X-OpenGate: 1' -d 'baud=115200' http://GATE-IP/baud`. Choose 9600, 19200, 38400, 57600 or 115200. A speed change closes the client connection. Check `GET /status` for the applied speed and byte counters. Run `tests/usb-instruments/run.sh` to check the USB descriptors, sensor decoders and FTDI rate settings on a computer.
 
 ## USB webcams
 

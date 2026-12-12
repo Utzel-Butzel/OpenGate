@@ -10,3 +10,12 @@ test-results/
 .vercel/
 .playwright-cli/
 output/
+
+/public/studio/
+/public/social/
+**/secrets.yaml
+**/secrets.yml
+*.pem
+*.p12
+*.pfx
+*.key

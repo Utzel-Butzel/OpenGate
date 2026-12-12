@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { buildInput } from "../lib/draft.mjs";
 import { readFile } from "node:fs/promises";
 import { submitGate } from "../lib/pulls.mjs";
 import { makeGateCover } from "../lib/gate-cover.mjs";
@@ -15,7 +17,9 @@ process.env.OPENAI_API_KEY = "test";
 process.env.GITHUB_TOKEN = "test";
 process.env.GITHUB_REPOSITORY = "example/repo";
 
-test("new Gate commit contains source, image bytes and the reference; retry reuses its PR", async () => {
+const compiled = { stage: "compiled", digest: createHash("sha256").update(buildInput({ gate, source })).digest("hex") };
+for (const report of [undefined, compiled])
+test(`new Gate commit includes source and cover ${report ? "with" : "without"} test report; retry reuses its PR`, async () => {
   let published = false;
   let edits = 0;
   let searches = 0;
@@ -49,16 +53,22 @@ test("new Gate commit contains source, image bytes and the reference; retry reus
     if (route === "/git/trees") {
       const byPath = Object.fromEntries(body.tree.map(entry => [entry.path, entry]));
       assert.equal(byPath["gates/new-label-gate/src/main.cpp"].content.trim(), source.trim());
+      const result = byPath["gates/new-label-gate/test-report.json"];
+      assert.deepEqual(result && JSON.parse(result.content), report);
       assert.equal(byPath["public/images/gates/new-label-gate/cover.webp"].sha, "image");
       assert.deepEqual(JSON.parse(byPath["public/images/gates/new-label-gate/reference.json"].content), reference);
       return Response.json({ sha: "tree" });
     }
     if (route === "/git/commits" || route === "/git/refs") return Response.json({ sha: "commit" });
-    if (route === "/pulls" && body) { published = true; return Response.json({ html_url: prUrl }); }
+    if (route === "/pulls" && body) {
+      assert.match(body.body, report ? /Compiled .*self-reported/ : /no test report/);
+      published = true;
+      return Response.json({ html_url: prUrl });
+    }
     assert.fail(route);
   }
-  assert.deepEqual(await submitGate({ gate, source }, fetcher), { url: prUrl });
-  assert.deepEqual(await submitGate({ gate, source }, fetcher), { url: prUrl });
+  assert.deepEqual(await submitGate({ gate, source, report }, fetcher), { url: prUrl });
+  assert.deepEqual(await submitGate({ gate, source, report }, fetcher), { url: prUrl });
   assert.equal(searches, 1);
   assert.equal(edits, 1);
 });

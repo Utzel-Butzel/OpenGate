@@ -1,0 +1,14 @@
+{
+  "id": "neewer-bp66",
+  "name": "NEEWER BASICS BP66",
+  "category": "Lighting",
+  "summary": "Control one or two BP66 video lights from a local web page or HTTP API. Toggle power and step brightness up or down through isolated contacts on the inline controls.",
+  "hardware": "ESP32-S3 DevKitC-1, one or two three-button BP66 panels with their own 5 V / 2 A supplies, three independent normally open isolated dry contacts per light with active-high 3.3 V inputs and pull-downs.",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "This requires modifying each inline controller. USB supplies power only. With everything unplugged, identify the two pads bridged by each momentary button with a continuity meter. Connect an isolated, normally open contact across each button. Keep the lamp circuit isolated from the ESP. Use a 3.3 V compatible relay driver with inputs held low at reset. On the driver side connect GND and assign GPIO4/5/6 to A toggle/brighter/dimmer and GPIO7/8/9 to B in the same order. Leave B disconnected for one panel. Flash over UART, provision a trusted LAN with Improv and open the device URL. The page and API trigger short presses, with no power or brightness feedback. Color is set by the physical filter. For automation POST /api/a/toggle, /api/a/up or /api/a/down with header X-OpenGate: 1. Substitute b for the second light. A 200 response confirms the pulse only. Do not retry a toggle automatically.",
+  "testPlan": "Hardware verification pending. With the lamps disconnected confirm that boot and Wi-Fi setup never close a contact. Measure each output separately, checking for a single 150 ms closure and an idle low state. Attach one controller, compare all three actions with manual presses and verify the original buttons still work. Add B and verify independence. Check that GET, missing headers and unknown actions cause no pulse.",
+  "sources": [
+    {"label":"NEEWER BP66 panel, USB power, filters and dimming","url":"https://neewer.com/products/neewer-bp66-basic-2-pack-bi-color-video-light-panel-lighting-kit-66606117"}
+  ]
+}

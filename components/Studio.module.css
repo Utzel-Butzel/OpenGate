@@ -1,0 +1,201 @@
+.heading {
+  padding: 34px 0 6px;
+}
+.heading p {
+  margin-bottom: 12px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 8px;
+}
+.choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 14px 5px;
+  color: var(--ink);
+  background: white;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.choices button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+}
+.builder h2,
+.importer h2 {
+  display: flex;
+  align-items: center;
+  font-size: 23px;
+  letter-spacing: -0.035em;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.builder h2 span,
+.importer h2 span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  border-radius: 50%;
+  color: white;
+  background: var(--accent-ink);
+}
+.builder h2:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 22px;
+}
+.choices button[aria-pressed="true"],
+.choices button:hover,
+.file:hover {
+  border-color: var(--accent-ink);
+  background: var(--accent-pale);
+  color: var(--accent-ink);
+}
+.setup,
+.importer details {
+  margin-top: 16px;
+}
+.builder summary,
+.importer summary,
+.builder p a {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.builder p a {
+  text-decoration: underline;
+}
+.builder textarea {
+  line-height: 1.5;
+}
+.builder pre {
+  background: var(--paper);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.row details[open] {
+  width: 100%;
+}
+.file {
+  display: grid;
+  position: relative;
+  place-items: center;
+  gap: 10px;
+  border: 1px dashed var(--control-line);
+  background: white;
+  padding: 28px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--accent-ink);
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.file:focus-within {
+  outline: 3px solid var(--accent-ink);
+}
+.review {
+  overflow-wrap: anywhere;
+}
+.review p {
+  white-space: pre-wrap;
+}
+.share {
+  background: white;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.share details {
+  margin-top: 14px;
+}
+.share summary {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.share a {
+  display: inline;
+}
+@media (max-width: 470px) {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choices button:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+}
+.routes {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0;
+}
+.routes button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: left;
+}
+.routes svg {
+  flex: none;
+}
+.routes small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.routes button[aria-pressed="true"] {
+  border-color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
+  color: var(--accent-ink);
+}
+.routes button:hover {
+  border-color: var(--accent-ink);
+}
+.share fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.share .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 18px 0;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--accent-ink);
+}
+.review {
+  min-width: 0;
+}

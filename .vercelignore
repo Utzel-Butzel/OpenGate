@@ -7,3 +7,10 @@ output/
 **/secrets.yaml
 ESP32-S3-Gehaeuse/
 tests/
+public/social/
+public/studio/
+**/secrets.yml
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx

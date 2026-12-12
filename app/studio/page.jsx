@@ -1,26 +1,26 @@
+import { studioMetadata } from "../../lib/metadata.mjs";
+import { sharedCoverPrompt } from "../../lib/gate-cover.mjs";
+import { submissionOptions } from "../../lib/submissions.mjs";
 import Studio from "../../components/Studio";
+import styles from "../../components/Studio.module.css";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Gate Studio" };
-export default function Page() {
+export const metadata = studioMetadata;
+export default async function Page() {
   return (
     <>
-      <div className="pagehead">
+      <div className={"pagehead " + styles.heading}>
         <div className="eyebrow">AI firmware workshop</div>
         <h1>
           Gate Studio<span>.</span>
         </h1>
         <p className="lead">
-          Describe the device on your bench. Work through the details with the
-          assistant, review the firmware, then propose it on GitHub.
+          Build an ESP32-S3 integration with your own AI assistant. Test it on
+          your bench and share it with the rest of us.
         </p>
       </div>
       <Studio
-        aiReady={Boolean(
-          process.env.OPENAI_API_KEY && process.env.OPENGATE_STUDIO_KEY,
-        )}
-        prReady={Boolean(
-          process.env.GITHUB_TOKEN && process.env.OPENGATE_STUDIO_KEY,
-        )}
+        options={submissionOptions()}
+        coverPrompt={await sharedCoverPrompt()}
       />
     </>
   );

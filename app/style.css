@@ -83,7 +83,7 @@ nav {
   height: 34px;
   color: var(--accent);
 }
-.cardbottom a,
+.gate-link,
 .back,
 .links a:hover {
   color: var(--accent-ink);
@@ -94,7 +94,7 @@ nav {
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
   font-weight: 700;
 }
-.cardbottom a,
+.gate-link,
 .back {
   font-size: 14px;
   font-weight: 700;
@@ -194,9 +194,6 @@ small,
   width: 100%;
   height: auto;
   border-radius: 12px;
-}
-.gate-photo {
-  margin-bottom: 18px;
 }
 .explore-gates {
   background: #00779e;
@@ -320,8 +317,6 @@ a:is(:hover, :focus-visible) .arrow-tip {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.cardtop,
-.cardbottom,
 .callout,
 footer {
   display: flex;
@@ -344,7 +339,7 @@ h2 {
 .gate-library-grid .card {
   position: relative;
 }
-.gate-library-grid .cardbottom a::after {
+.gate-link::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -355,10 +350,6 @@ h2 {
   }
   .gate-library-grid .card {
     padding: 16px;
-  }
-  .gate-library-grid .cardbottom {
-    flex-wrap: wrap;
-    gap: 6px 10px;
   }
 }
 .card,
@@ -405,13 +396,10 @@ li {
   margin: 0 0 20px;
   max-width: 51ch;
 }
-.cardbottom {
+.gate-link {
   margin-top: auto;
   border-top: 1px solid var(--line);
   padding-top: 13px;
-}
-.cardbottom small {
-  color: var(--muted);
 }
 .callout {
   margin-top: 32px;
@@ -466,6 +454,18 @@ footer .brand svg {
 }
 .filters label:first-child {
   width: min(420px, 65%);
+}
+.filters input,
+.filters select {
+  min-height: 44px;
+}
+.filters select {
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23002e3e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
 }
 label {
   display: block;
@@ -532,18 +532,6 @@ textarea {
 .gate-guide a {
   text-decoration: underline;
 }
-.bubble {
-  border-top: 1px solid var(--line);
-  padding: 15px 0;
-}
-.bubble strong {
-  font: 650 14px var(--sans);
-  color: var(--accent-ink);
-}
-.bubble p {
-  white-space: pre-wrap;
-  margin: 6px 0;
-}
 .error {
   color: #8a132c !important;
 }
@@ -558,9 +546,6 @@ pre {
 }
 summary {
   cursor: pointer;
-}
-.studio form {
-  margin-top: 20px;
 }
 @media (max-width: 750px) {
   nav {
