@@ -80,7 +80,7 @@ def package(folder):
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     # Keep the source link usable for builds that exist only in the local flasher.
     with zipfile.ZipFile(destination / "source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted([folder / "gate.json", *sources]):
+        for path in sorted([root / "LICENSE", root / "LICENSING.md", folder / "gate.json", *sources]):
             if path.is_file():
                 archive.write(path, path.relative_to(root))
 

@@ -20,6 +20,11 @@ Some builds still need testing on the physical device. Follow the test plan on t
 
 To check your ESP32-S3-DevKitC-1 before connecting a device, use a USB data cable and Chrome or Edge on a computer.
 
+<p align="center">
+  <img src="public/images/flash/uart.svg" width="46%" alt="Connect the cable to UART, next to the BOOT button">
+  <img src="public/images/flash/port.svg" width="46%" alt="Select USB Serial in the browser and click Connect">
+</p>
+
 1. Plug the cable into the board’s **UART** port. Leave the native **USB** port free for the device.
 2. Open [OpenGate Base in the flasher](https://opengate.polyxo.de/flash?gate=opengate-base). Click **Connect & flash**, choose the serial port and confirm **Install**. This replaces the firmware on the board.
 3. Join the Wi-Fi network `OpenGate-Base` with the password `opengate-local`. Open [192.168.4.1](http://192.168.4.1/) and look for **Board ready**. The [status endpoint](http://192.168.4.1/status) reports the chip and free memory as JSON.
@@ -32,6 +37,13 @@ If the board is missing from the port picker, close any serial monitor and check
 Most USB peripherals need a powered host adapter on the native USB port. The [device guides](docs/devices.md) cover wiring, printer drivers and tests for individual models.
 
 Use **Set up Wi-Fi** in the flasher to send your 2.4 GHz network credentials over [USB or Bluetooth LE](docs/devices.md#set-up-wi-fi-with-improv). Some Gates keep a Wi-Fi access point open with a shared password. Use a trusted network and keep device services off the public internet.
+
+## Enclosure
+
+<p align="center">
+  <a href="ESP32-S3-Gehaeuse/OpenGate/Renderings/01-Gesamtansicht.png"><img src="ESP32-S3-Gehaeuse/OpenGate/Renderings/01-Gesamtansicht.png" width="49%" alt="OpenGate enclosure with a clear acrylic lid and two USB ports"></a>
+  <a href="ESP32-S3-Gehaeuse/OpenGate/Renderings/02-Platine.png"><img src="ESP32-S3-Gehaeuse/OpenGate/Renderings/02-Platine.png" width="49%" alt="Top view of the ESP32-S3 inside the enclosure"></a>
+</p>
 
 The [enclosure files](ESP32-S3-Gehaeuse/OpenGate/) include a printable base, a drawing for a 2 mm acrylic lid and the CAD models. Check the board dimensions and pin length against the [assembly notes in German](ESP32-S3-Gehaeuse/OpenGate/Montage.txt) before printing.
 
@@ -51,3 +63,17 @@ Open [localhost:3000](http://localhost:3000). For production, run `npm run build
 ## Contribute a Gate
 
 Start with [Gate Studio](https://opengate.polyxo.de/studio) or follow the [contribution guide](CONTRIBUTING.md) to add a Gate in this repository. In your pull request, include the device model, board variant and what you tested on the hardware.
+
+## License
+
+OpenGate’s own software, including its firmware, is licensed under the [GNU GPL v3.0 or later](LICENSE). Third-party components retain their own licenses. See the [Gate licensing notes](LICENSING.md) before distributing firmware.
+
+## Powered by
+
+<p>
+  <a href="https://wirewire.de/"><img src="public/images/partners/wirewire.svg" width="148" alt="wirewire"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://polyxo.de/"><img src="public/images/partners/polyxo.svg" width="126" alt="Polyxo"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://paperlesspaper.de/"><img src="public/images/partners/paperlesspaper.svg" width="101" alt="paperlesspaper"></a>
+</p>

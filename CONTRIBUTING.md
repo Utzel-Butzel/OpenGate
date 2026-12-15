@@ -32,6 +32,8 @@ The [protocol tests](tests/) run on a host with a C++17 compiler. For example, r
 
 ## Release firmware
 
+Review the [licensing notes](LICENSING.md) for the Gate and its dependencies before publishing binaries. Include the corresponding source and preserve upstream notices.
+
 To release reviewed firmware, increment the version for changed builds and run `npm run firmware -- <id>`. ESPHome builds require the Gate’s `requirements.txt` in an active Python virtual environment. Omitting the ID builds all Gates. Test the hardware and commit the source with `public/firmware/<id>/<version>/`. The flasher lists versions with a matching manifest.
 
 ## Operator tools
