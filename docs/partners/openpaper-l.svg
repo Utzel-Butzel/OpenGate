@@ -100,35 +100,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.]]></metadata>
     .card { y: 33px; height: 198px }
     .frame { transform: translate(-12px,-12px) scale(.44) }
     .content { transform: translate(254px, 81px) }
-    .title { font-size: clamp(20px, 3.4vw, 31px); font-weight: 700 }
-    .body { font-size: clamp(16px, 2.55vw, 23px) }
-    .button { transform: translateY(88px) }
+    .title { font-size: clamp(19px, 3.1vw, 28px); font-weight: 700 }
+    .body { font-size: clamp(15px, 2.3vw, 21px) }
+    .button { transform: translateY(82px) }
     .small { display: none }
     @media (max-width: 720px) {
       .card { y: 38px; height: 188px }
       .frame { transform: translate(-15px,3px) scale(.395) }
       .content { transform: translate(212px, 85px) }
-      .button { transform: translateY(80px) scale(.91) }
+      .button { transform: translateY(75px) scale(.91) }
     }
     @media (max-width: 600px) {
       .card { y: 14px; height: 236px }
       .frame { transform: translate(-11px,8px) scale(.38) }
       .content { transform: translate(197px, 62px) }
-      .title { font-size: clamp(17px, 4.2vw, 23px) }
-      .body { font-size: clamp(14px, 3.5vw, 18px) }
+      .title { font-size: clamp(16px, 3.9vw, 21px) }
+      .body { font-size: clamp(13.5px, 3.2vw, 17px) }
       .wide { display: none }
       .small { display: inline }
-      .button { transform: translateY(132px) scale(.90) }
+      .button { transform: translateY(128px) scale(.90) }
     }
     @media (max-width: 428px) {
       .frame { transform: translate(-12px,48px) scale(.255) }
       .content { transform: translate(132px, 62px) }
-      .button { transform: translateY(130px) scale(.81) }
+      .button { transform: translateY(128px) scale(.81) }
     }
     @media (max-width: 340px) {
       .frame { transform: translate(-10px,69px) scale(.19) }
       .content { transform: translate(98px, 62px) }
-      .title { font-size: min(16px, 5vw) }
+      .title { font-size: min(15px, 5vw) }
       .body { font-size: min(13px, 4vw) }
       .button { transform: translateY(130px) scale(.76) }
     }
@@ -156,22 +156,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.]]></metadata>
   <g class="content">
     <g class="wide">
       <text class="title">Get a frame. Support Open Source.</text>
-      <text class="body" y="34">Meet OpenPaper, our open-source e-paper frame.
+      <text class="body" y="31">Meet OpenPaper, our open-source e-paper frame.
         <tspan x="0" dy="1.32em">Your purchase helps keep building and sharing.</tspan>
       </text>
     </g>
     <g class="small">
       <text class="title" y="-13">Get a frame.<tspan x="0" dy="23">Support Open Source.</tspan></text>
-      <text class="body" y="42">Meet OpenPaper, our
+      <text class="body" y="39">Meet OpenPaper, our
         <tspan x="0" dy="21">open-source e-paper frame.</tspan>
         <tspan x="0" dy="23">Your purchase helps keep</tspan>
         <tspan x="0" dy="21">building and sharing.</tspan>
       </text>
     </g>
     <g class="button">
-      <rect width="220" height="42" rx="5" fill="#48318a"/>
-      <text x="17" y="27" font-size="18" font-weight="700" fill="white">Explore OpenPaper</text>
-      <path d="M186 21h16m-6-6 6 6-6 6" stroke="white" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect width="220" height="48" rx="5" fill="#48318a"/>
+      <text x="22" y="30" font-size="17" font-weight="700" fill="white">Explore OpenPaper</text>
+      <path d="M182 24h16m-6-6 6 6-6 6" stroke="white" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
 </svg>
