@@ -40,12 +40,6 @@
   max-width: 62ch;
 }
 
-.promo small {
-  display: block;
-  margin-top: 14px;
-  color: var(--muted);
-}
-
 @media (750px < width <= 940px) {
   .promo {
     gap: 16px;

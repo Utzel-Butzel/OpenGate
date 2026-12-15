@@ -26,6 +26,7 @@ export default function OpenPaperPromo() {
         <p className={styles.description}>
           Meet OpenPaper, a wireless e‑paper frame for your photos and dashboards.
           Connect Home Assistant or build your own integration with our open API.
+          Every frame sold helps us build and share more open-source projects.
         </p>
         <a
           className="btn primary"
@@ -34,7 +35,6 @@ export default function OpenPaperPromo() {
         >
           Explore OpenPaper <Arrow />
         </a>
-        <small>Every frame sold helps us build and share more open-source projects.</small>
       </div>
     </aside>
   );
