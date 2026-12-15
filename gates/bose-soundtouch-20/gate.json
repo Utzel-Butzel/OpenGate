@@ -1,0 +1,22 @@
+{
+  "id": "bose-soundtouch-20",
+  "name": "Bose SoundTouch 20",
+  "category": "Audio",
+  "summary": "Display track or station information and control speaker volume from a browser or rotary encoder.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Bose SoundTouch 20\n- Optional rotary encoder",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Keep the speaker on the same private LAN. An optional 3.3 V rotary encoder uses GPIO4 for CLK, GPIO5 for DT and GND.\n3. Use a SoundTouch 20 Series III exposing the local API on port 8090. Hold BOOT when saving the speaker IP. Metadata depends on the selected source.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /host with ip while holding BOOT. POST /volume with value from 0 to 100. Read title, artist and volume in the last report.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Start at low volume, verify the displayed source, turn the dial and disconnect the speaker.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "Bose SoundTouch Web API (PDF)",
+      "url": "https://assets.bosecreative.com/m/496577402d128874/original/SoundTouch-Web-API.pdf#page=20"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/bose/comments/1tie903/bose_is_dead_long_live_bose/"
+    }
+  ]
+}

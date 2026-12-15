@@ -1,0 +1,22 @@
+{
+  "id": "nintendo-wii-nunchuk",
+  "name": "Nintendo Wii Nunchuk",
+  "category": "Controls",
+  "summary": "Browse photos in your browser with the joystick and C or Z buttons. Photos stay on your computer.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Nintendo Wii Nunchuk\n- Nunchuk breakout",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use a 3.3 V Nunchuk breakout with SDA on GPIO8, SCL on GPIO9 and shared GND. Pull both lines up to 3.3 V.\n3. Use the wired RVL-004. Select multiple local images. Flick right or press C for next, left or Z for back. Release between steps.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. The last report contains x, y, c, z and cumulative next and back counts.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Verify all four directions in the raw report. One held button should change the photo only once.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESP32-Treiber",
+      "url": "https://github.com/moefh/esp32-wii-nunchuk"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32/comments/1b95k5k"
+    }
+  ]
+}

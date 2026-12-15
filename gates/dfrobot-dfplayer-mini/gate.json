@@ -1,0 +1,22 @@
+{
+  "id": "dfrobot-dfplayer-mini",
+  "name": "DFRobot DFPlayer Mini",
+  "category": "Audio",
+  "summary": "Play numbered MP3 files from a microSD card for local doorbell sounds and automation events.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- DFRobot DFPlayer Mini\n- microSD card, speaker and 1 kΩ resistor",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use 9600 baud, GPIO5 TX through 1 kΩ to RX, GPIO4 RX from TX and GPIO6 from BUSY. Use 3.3 V logic and a shared ground.\n3. Power the module from a suitable supply and attach a speaker to SPK1 and SPK2. Store /mp3/0001.mp3 etc. on a FAT32 card. Wait for the player to start.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /play with track=1 through 2999. A busy player returns 409. POST /stop halts playback. The last report lists track.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Play track 1, send another request while BUSY is low and verify that it is rejected. Test stop.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESPHome · DFPlayer",
+      "url": "https://esphome.io/components/dfplayer/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/17tlq8o"
+    }
+  ]
+}

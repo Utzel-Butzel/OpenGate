@@ -1,0 +1,26 @@
+{
+  "id": "ams-as3935",
+  "name": "AMS AS3935",
+  "category": "Environment",
+  "summary": "Count lightning reports, electrical disturbances and high noise events separately on a hobby weather station.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- AMS AS3935",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use 3.3 V, GND, IRQ on GPIO4, CS on GPIO10, MOSI on GPIO11, SCK on GPIO12 and MISO on GPIO13.\n3. Use the SparkFun breakout in SPI mode. Set antenna capacitance to the measured trim for your module. Keep away from switching supplies. For observation only. Do not rely on this for personal safety.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /tune with pf from 0 to 120 in steps of 8. The report lists event, distance_km, strikes, noise and disturbers. An unavailable distance is null.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Check the oscillator calibration result. Use a compatible test source and compare noise counts at two locations.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESPHome · AS3935",
+      "url": "https://esphome.io/components/sensor/as3935/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/screekworkshop/comments/1jb1knj/lightning_sensor_fsl1as3935_a_reimagined/"
+    },
+    {
+      "label": "AS3935 data sheet",
+      "url": "https://cdn.sparkfun.com/assets/4/0/5/3/7/AS3935_Datasheet_EN_v2.pdf#page=14"
+    }
+  ]
+}

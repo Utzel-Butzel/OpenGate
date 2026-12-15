@@ -1,0 +1,22 @@
+{
+  "id": "ikea-fornuftig",
+  "name": "IKEA FÖRNUFTIG",
+  "category": "Air quality",
+  "summary": "Set fan speed and count filter usage only while the tachometer reports rotation.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- IKEA FÖRNUFTIG\n- Compatible fan driver, tach interface and pull-down on enable",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use an adapted low-voltage interface with active-high enable on GPIO4, 100–300 Hz pulses on GPIO5 and 3.3 V tach feedback on GPIO6.\n3. This requires a modified unit with a compatible isolated driver and two tach pulses per revolution. Never drive the motor directly from GPIO. The fan starts off. Runtime saves every 15 minutes and on manual stop.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /fan with percent=0 through 100. Hold BOOT and POST /filter to reset filter_hours. The report includes rpm and percent.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Verify the enable and pulse signals on the adapter first. Check that the runtime stops when no pulses arrive.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESP32-Umbau mit Drehzahlmessung",
+      "url": "https://github.com/dgalue/Ikea-Air-Purifier-ESP32-Homespan"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/ikeahacks/comments/1hh665i"
+    }
+  ]
+}

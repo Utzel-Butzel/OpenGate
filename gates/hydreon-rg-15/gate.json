@@ -1,0 +1,26 @@
+{
+  "id": "hydreon-rg-15",
+  "name": "Hydreon RG-15",
+  "category": "Environment",
+  "summary": "Track rain intensity and totals. Send a local watering pause request when a 24-hour period reaches 5 mm.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Hydreon RG-15",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use the 3.3 V serial interface at 9600 baud, GPIO4 RX, GPIO5 TX and a shared signal ground.\n3. Configure an RG-15 with a separate rated supply. The Gate requests metric polling mode. Each 24-hour interval starts at boot or the previous interval boundary. The first reading sets the baseline.\n4. To enable the webhook, enter a private HTTP address including its path. Hold BOOT to save. Leave it blank to disable. Avoid secrets in the URL.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. The report contains mm_24h, event_mm, total_mm, mm_per_hour and delivery. GET /history.csv exports five-minute totals. The optional webhook sends pause_irrigation.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field. GET /hook reads the URL. Hold BOOT and POST /hook with url=http://192.168.1.40/event or a blank url to clear. Delivery is the HTTP status, zero if disabled or a negative error code.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare the totals with the serial output. Simulate a gauge counter reset and verify one webhook per interval.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESPHome · Hydreon RG-15",
+      "url": "https://esphome.io/components/sensor/hydreon_rgxx/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/1hdjekr"
+    },
+    {
+      "label": "RG-15 manual",
+      "url": "https://shop.profec-ventus.com/images/Datasheets/Rain_Gauge_Sensor/hydreon_rg_15.pdf#page=2"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ember-mug-2",
+  "name": "Ember Mug 2",
+  "category": "Coffee",
+  "summary": "See drink temperature, the mug’s own setpoint and battery level. The page indicates when the drink is within 1 °C of the target.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Ember Mug 2",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use an Ember Mug 2 in Bluetooth pairing mode.\n3. Wake the device. Select its Bluetooth address or enter it manually. Hold BOOT while saving. The board restarts.\n4. Release any connection from the Ember app. This profile reads the current target and does not change it.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. The last report contains celsius, target_C, ready and battery.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field. Hold BOOT and POST /target with id=AA:BB:CC:DD:EE:FF or id=clear to reset. GET /nearby lists devices during setup.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare with the Ember app and test a cooled mug with the heater switched off.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "Ember-Bluetooth-Bibliothek",
+      "url": "https://github.com/sopelj/python-ember-mug"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Ember/comments/1qpuq4q/i_built_a_native_macos_menu_bar_app_to_control_my/"
+    }
+  ]
+}

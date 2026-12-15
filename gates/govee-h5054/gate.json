@@ -1,0 +1,22 @@
+{
+  "id": "govee-h5054",
+  "name": "Govee H5054",
+  "category": "Environment",
+  "summary": "Identify water alarms by radio ID, give them room names and distinguish test presses from leak reports.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Govee H5054\n- 433.92 MHz OOK receiver and antenna",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Connect a 433.92 MHz OOK receiver with 3.3 V data output to GPIO4 and common ground.\n3. Use the 48-bit H5054 variant. Check each test button and label it in this browser. Up to 16 sensors are kept in RAM. After drying, a button event clears the leak flag. Keep the original audible alarms in use.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. GET /sensors lists id, event, age_s, battery and leak. Battery -1 means unknown. The last report shows the most recently received event.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Test each unit and compare IDs. Verify that a heartbeat cannot clear a recorded leak and that a button event can.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "rtl_433 · Govee-Decoder",
+      "url": "https://github.com/merbanan/rtl_433/blob/master/src/devices/govee.c"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeautomation/comments/s3w8o3"
+    }
+  ]
+}

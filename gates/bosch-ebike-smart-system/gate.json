@@ -1,0 +1,26 @@
+{
+  "id": "bosch-ebike-smart-system",
+  "name": "Bosch eBike Smart System",
+  "category": "Fitness",
+  "summary": "Read the battery percentage and odometer when your eBike wakes up near the Gate.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Bosch eBike Smart System",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. The board advertises as an LDI accessory. Use a Smart System bike with Live Data Interface support and the eBike Flow app.\n3. Use system version 19 or newer with LDI enabled. Configure Wi-Fi via USB first. Restart and add Gate in Flow within five minutes. The Kiox 300 in the cover is illustrative. The bike supplies the data. Use a dedicated board for one bike.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. The last report has battery in percent and km for the odometer. Missing fields are null. A sleeping bike leaves a cached report until reboot.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Check both fields against Flow. Let the bike sleep, wake it, then check reconnection and the age of the last report.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "Bosch-LDI-Integration für ESPHome",
+      "url": "https://github.com/Xunil99/ha-bosch-ebike"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/1tgfbfi/esphome_bridge_for_bosch_ebike_smart_system_live/"
+    },
+    {
+      "label": "Bosch Live Data Interface",
+      "url": "https://www.bosch-ebike.com/fileadmin/EBC/Service/Downloads/LiveData/20260501_LiveDataInterface_V1_28042026.pdf?_=1777357728#page=4"
+    }
+  ]
+}

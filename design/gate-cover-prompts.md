@@ -639,3 +639,163 @@ Gate ID `game-boy-camera`
 Keep only the yellow camera cartridge, including the silver dome and black lens facing forward.
 
 [Reference 1](https://retromtl.com/cdn/shop/files/GB-PocketCameraPALYellowLoose1_1024x1024%402x.jpg?v=1749223401)
+
+## QiYi Smart Cube
+
+Gate ID `qiyi-smart-cube`
+
+Keep exactly three rows and three columns on each face, orange on top, white on left and blue on right. Remove the detached corner logo only.
+
+[Reference 1](https://www.atoutcubes.com/71773-thickbox_default/qiyi-smart-cube-3x3.jpg)
+
+## Bosch eBike Smart System – Bosch Kiox 300
+
+Gate ID `bosch-ebike-smart-system`
+
+Keep the front display, purple arc, numbers and black bezel intact.
+
+[Reference 1](https://www.centrumrowerowe.pl/photo/product/bosch-kiox-300-bhu3600-smart-system-2-263462-f-sk6-w1550-h1080.png)
+
+## Wahoo KICKR CORE 2
+
+Gate ID `wahoo-kickr-core-2`
+
+Keep the flywheel lettering, trainer mechanism and two long support tubes at the exact pictured angle.
+
+[Reference 1](https://adkbisiklet.com/image/catalog/descriptions/wahoo-fitness/kickr-core-2/wahoo-kickr-core-v2-WFBKTR125-1.png)
+
+## Nintendo Wii Nunchuk
+
+Gate ID `nintendo-wii-nunchuk`
+
+Preserve the white joystick, curved grip, attached cord and proprietary plug. Remove background and any price tag.
+
+[Reference 1](https://i.ebayimg.com/images/g/e7kAAOSwZ7VjWBxU/s-l1200.jpg)
+
+## Ember Mug 2
+
+Gate ID `ember-mug-2`
+
+Keep the black cylindrical mug, slim handle on the right, and subtle indicator. No additional saucer.
+
+[Reference 1](https://ember.com/cdn/shop/files/ember_CM1910_00-black.jpg?v=1762439501)
+
+## Blackmagic ATEM Mini Pro
+
+Gate ID `blackmagic-atem-mini-pro`
+
+Preserve the button array and all four input keys. Do not invent a display.
+
+[Reference 1](https://mitechdirect.com.na/cdn/shop/products/7b208ad299f67f92da5a1cb82286ae9d.jpg?v=1637437216&width=1200)
+
+## Bose SoundTouch 20 Series III
+
+Gate ID `bose-soundtouch-20`
+
+Preserve the dark grille, central display panel and top row of physical buttons.
+
+[Reference 1](https://img.ricardostatic.ch/images/6d62ae4f-dbbd-46e4-ba9c-2e64eb481906/t_1000x750/bose-soundtouch-20-series-iii-speaker-wlanbluetoothaux-in)
+
+## Chauvet DJ SlimPAR 56
+
+Gate ID `chauvet-slimpar-56`
+
+Keep the bracket and the round field of colored LEDs.
+
+[Reference 1](https://cdn.ecommercedns.uk/files/2/252792/6/40532226/chauvetdj-slimpar-56-side.jpg)
+
+## DFRobot DFPlayer Mini
+
+Gate ID `dfrobot-dfplayer-mini`
+
+Preserve the socket and both eight-pin rows exactly as photographed.
+
+[Reference 1](https://sanuki-tech.net/micro-bit/images/report/dfrobot-mp3-player/dfrobot-mp3-player-05.jpg)
+
+## GB01 Cat Printer
+
+Gate ID `gb01-cat-printer`
+
+Keep the small thermal printer, cat ears and printed cat face. Remove promotional text, icons and separate props.
+
+[Reference 1](https://img.drz.lazcdn.com/static/bd/p/d64ff75d4a51665ba79bf9484c67c2b7.jpg_960x960q80.jpg_.webp)
+
+## Shelly BLU Door/Window SBDW-002C
+
+Gate ID `shelly-blu-door-window`
+
+Keep the sensor and its smaller separate magnet. Remove the window and background.
+
+[Reference 1](https://www.shelly.com/cdn/shop/files/Shelly_BLU_DoorWindow_Sensor_1.png?v=1748498255&width=625)
+
+## SwitchBot Blind Tilt
+
+Gate ID `switchbot-blind-tilt`
+
+Preserve the actuator, shaft mount and any permanent cord. Keep the wired solar panel beside the actuator, but remove the box and the smartphone.
+
+[Reference 1](https://www.switch-bot.com/cdn/shop/files/switchbot-blind-tilt-402769.jpg?v=1721716626)
+
+## Hi-Link HLK-LD2450
+
+Gate ID `hilink-ld2450`
+
+Show only the single rectangular blue board with its four golden antenna patches. Remove arrows, dimension marks and captions.
+
+[Reference 1](https://i.ebayimg.com/images/g/Iz4AAOSwLdRk7DUB/s-l1200.jpg)
+
+## IKEA FÖRNUFTIG
+
+Gate ID `ikea-fornuftig`
+
+Retain the rectangular fabric face, stand and handle.
+
+[Reference 1](https://file.app.ikea.cn/cn/en/images/products/foernuftig-air-purifier-white__0832294_pe777645_s5.jpg)
+
+## Midea MAW12V1QWT
+
+Gate ID `midea-maw12v1qwt`
+
+Retain the air intake, louvers, control panel and U-shaped chassis.
+
+[Reference 1](https://static-data2.manualslib.com/product-images/80a/2502979/midea-maw12v1qwt-air-conditioner.jpg)
+
+## Hydreon RG-15
+
+Gate ID `hydreon-rg-15`
+
+Preserve the optical dome, base and silver mounting arm.
+
+[Reference 1](https://store.hydreon.com/itemmultimedia/OEDES/RG-15/RG-153000stillA.jpg)
+
+## SparkFun Lightning Detector AS3935
+
+Gate ID `ams-as3935`
+
+Preserve the antenna, mounting holes and SparkFun board layout.
+
+[Reference 1](https://www.sparkfun.com/media/catalog/product/1/5/15441-SparkFun_Lightning_Detector_-_AS3935_-01.jpg)
+
+## Atlas Scientific EZO-pH
+
+Gate ID `atlas-ezo-ph`
+
+Keep the small red circuit board and two rows of pins. Remove coin, caption and red banner.
+
+[Reference 1](https://atlas-scientific.com/files/EZO-pH-Circuit-main.jpg)
+
+## Govee H5054
+
+Gate ID `govee-h5054`
+
+Keep the large top sounder, slots, button and logo.
+
+[Reference 1](https://images.price.tools/images/govee-water-leak-detectors-1-pack-l-mUVpQmPU.jpg)
+
+## Jikong JK-B2A24S20P
+
+Gate ID `jk-b2a24s20p`
+
+Keep only the black rectangular BMS housing with two black and two blue attached wire stubs, label and QR code. Remove exterior captions and banners.
+
+[Reference 1](https://jkbmsfieldworks.com/catalog/jk-b2a24s20p.webp)

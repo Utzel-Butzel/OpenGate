@@ -1,0 +1,22 @@
+{
+  "id": "atlas-ezo-ph",
+  "name": "Atlas Scientific EZO-pH",
+  "category": "Plants",
+  "summary": "Plot pH readings over several days and mark when you recalibrated the probe.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Atlas Scientific EZO-pH\n- pH probe, carrier and calibration buffers",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use the EZO-pH circuit in I²C mode at address 0x63 with SDA on GPIO8 and SCL on GPIO9. Use 3.3 V pull-ups.\n3. Use a calibrated probe in an appropriate carrier. The Gate reads every minute. Calibration is external. Mark it on the chart after the next fresh reading.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. The last report contains ph. GET /history.csv exports up to 512 samples at ten-minute intervals in RAM. POST /marker adds a marker without changing probe settings.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Check known buffers, mark calibration and confirm that CSV rows match the chart.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESPHome · Atlas Scientific EZO",
+      "url": "https://esphome.io/components/sensor/ezo/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Hydroponics/comments/16ew5oy"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "wahoo-kickr-core-2",
+  "name": "Wahoo KICKR CORE 2",
+  "category": "Fitness",
+  "summary": "Watch watts and cadence while riding. Trigger a fan webhook after 30 seconds at or above 150 watts.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Wahoo KICKR CORE 2",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use a trainer exposing Cycling Power and FTMS Indoor Bike Data.\n3. Wake the device. Select its Bluetooth address or enter it manually. Hold BOOT while saving. The board restarts.\n4. Ride to wake the trainer. A reading below 130 W rearms the webhook. The Gate never sets trainer resistance.\n5. To enable the webhook, enter a private HTTP address including its path. Hold BOOT to save. Leave it blank to disable. Avoid secrets in the URL.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. The last report contains watts, rpm and delivery. A fan_on webhook is optional.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field. Hold BOOT and POST /target with id=AA:BB:CC:DD:EE:FF or id=clear to reset. GET /nearby lists devices during setup. GET /hook reads the URL. Hold BOOT and POST /hook with url=http://192.168.1.40/event or a blank url to clear. Delivery is the HTTP status, zero if disabled or a negative error code.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare both values with the training app and test the fan trigger on either side of the threshold.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESPHome-Konfiguration für den CORE 2",
+      "url": "https://github.com/ajma/esp32/blob/main/kickr-core-2/kickr-core-2.yaml"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Zwift/comments/1xfg7j2/got_my_kickr_core_2s_power_cadence_and_heart_rate/"
+    }
+  ]
+}

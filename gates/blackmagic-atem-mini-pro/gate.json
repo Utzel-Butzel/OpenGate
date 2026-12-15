@@ -1,0 +1,26 @@
+{
+  "id": "blackmagic-atem-mini-pro",
+  "name": "Blackmagic ATEM Mini Pro",
+  "category": "Video",
+  "summary": "Light the selected camera red on program and green on preview. Clear both indicators when the switcher stops responding.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Blackmagic ATEM Mini Pro\n- Common-cathode RGB LED and two resistors",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Put the wired switcher on the same LAN. Connect red and green LED channels through suitable resistors to GPIO4 and GPIO5 with a shared cathode at GND.\n3. Save the switcher IP while holding BOOT. Allow UDP port 9910. Choose input 1–4. Keep a session slot available on the switcher.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /host with ip while holding BOOT. POST /camera with input=1 through 4. Read camera, live and preview in the last report.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Switch each camera between preview and program, then unplug Ethernet and check that the LEDs clear within four seconds.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ATEM-Kameraleuchte mit ESP32",
+      "url": "https://github.com/sirk0mt/ESP_ATEM_tally_light"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/blackmagicdesign/comments/16bt9yg"
+    },
+    {
+      "label": "ATEM transport",
+      "url": "https://github.com/nrkno/sofie-atem-connection"
+    }
+  ]
+}

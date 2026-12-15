@@ -1,0 +1,26 @@
+{
+  "id": "chauvet-slimpar-56",
+  "name": "Chauvet DJ SlimPAR 56",
+  "category": "Lighting",
+  "summary": "Set a studio light’s RGB color in the browser or receive Art-Net universe 0 and send the first three channels over DMX.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Chauvet DJ SlimPAR 56\n- Isolated DMX512 transmitter and cable",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Connect GPIO5 TX to the 3.3 V logic input of an isolated DMX512 transmitter in transmit mode. Terminate the DMX line.\n3. Select 3-channel RGB mode at DMX address 1. Only this fixture should use the line. Other slots are zero. UDP 6454 accepts ArtDMX on the private network. The last received color remains active until replaced.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /rgb with red, green and blue from 0 to 255. The page stores one scene in this browser. Incoming ArtDMX overrides the manual color.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Check red, green and blue individually at low brightness. Verify scene recall and blackout with the Art-Net source stopped.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "Chauvet DJ · DMX-Modi",
+      "url": "https://www.chauvetdj.com/products/slimpar-56/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/lightingdesign/comments/1tkxak0/free_opensource_artnet_sacn_dmx_node_on_esp32/"
+    },
+    {
+      "label": "Art-Net bridge",
+      "url": "https://github.com/tombueng/LuxDMX"
+    }
+  ]
+}

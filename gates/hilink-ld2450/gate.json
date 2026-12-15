@@ -1,0 +1,22 @@
+{
+  "id": "hilink-ld2450",
+  "name": "Hi-Link HLK-LD2450",
+  "category": "Automation",
+  "summary": "Draw two zones on a floor plan and track up to three moving targets near a desk or doorway.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Hi-Link HLK-LD2450",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Supply the radar with 5 V and connect its 3.3 V TX to GPIO4 RX and shared ground at 256000 baud.\n3. Use multi-target mode. Place the sensor at the top center of the plan. Select Desk or Door and drag a rectangle. Coordinates are in millimeters. Stationary people may disappear.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /zone with id=0 or 1, x1 and x2 from -6000 to 6000, y1 and y2 from 0 to 6000. Lower bounds must precede upper bounds. The report lists zones, counts and targets as [x, y, speed in cm/s].\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Walk through both zones and verify counts, orientation and loss of signal when the sensor is disconnected.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESPHome · Zonen und Koordinaten",
+      "url": "https://esphome.io/components/sensor/ld2450/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1xh8xkv/fred_isnt_the_only_presence_in_the_408/"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "gb01-cat-printer",
+  "name": "GB01 Cat Printer",
+  "category": "Printing",
+  "summary": "Print a typed note or a local photo on 58 mm thermal paper from a browser preview.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- GB01 Cat Printer\n- 58 mm thermal paper",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use a GB01 printer with service AE30, write characteristic AE01 and notifications on AE02.\n3. Wake the device. Select its Bluetooth address or enter it manually. Hold BOOT while saving. The board restarts.\n4. Load paper, close the phone app and check the advertised model. Similar looking printers use other protocols. Select a picture or enter a note. Review the preview before printing.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /begin with size in bytes, a multiple of 48 up to 49152. Use the returned result as token. POST /chunk with token, offset and hex in 384-byte blocks, shorter for the final block. Each 384-dot row is LSB first. POST /finish with token. Check the paper before retrying a timeout.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field. Hold BOOT and POST /target with id=AA:BB:CC:DD:EE:FF or id=clear to reset. GET /nearby lists devices during setup.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Print a short asymmetric note and check its orientation. Test a partial upload and a second job.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "Cat-Printer-Treiber mit GB01-Unterstützung",
+      "url": "https://github.com/NaitLee/Cat-Printer"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32/comments/1wg6jp7/i_turned_a_bluetooth_cat_printer_into_a_wifi/"
+    },
+    {
+      "label": "Raster protocol",
+      "url": "https://github.com/rbaron/catprinter"
+    }
+  ]
+}

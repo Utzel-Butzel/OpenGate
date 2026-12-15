@@ -1,0 +1,30 @@
+{
+  "id": "midea-maw12v1qwt",
+  "name": "Midea MAW12V1QWT",
+  "category": "Climate",
+  "summary": "Read the window AC status and request a local temperature or operating mode without the cloud dongle.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Midea MAW12V1QWT\n- Isolated Midea UART adapter",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash through the USB-to-UART port. Use Improv to join a private 2.4 GHz Wi-Fi network. Open the board’s IP address in a browser.\n2. Use a compatible isolated Midea UART module adapter at 9600 baud, GPIO4 RX and GPIO5 TX with 3.3 V logic.\n3. The MAW12V1QWT is listed in the [US CPSC recall for mold risk](https://www.cpsc.gov/Recalls/2025/Midea-Recalls-About-1-7-Million-U-and-U-Window-Air-Conditioners-Due-to-Risk-of-Mold-Exposure). Review the remedy for your unit before use. Check the exact unit revision and current manufacturer service notices before use. The module socket carries serial data. Use a matching adapter. Wait for a valid C0 status frame before issuing commands. Fan speed defaults to automatic.\n\n> Local HTTP has no login. Use a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the age before using a cached reading. POST /climate with temp=17 through 30 in °C and mode=0 off, 1 auto, 2 cool, 3 dry or 5 fan. Check mode, target_C and room_C in the next report.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Check the displayed temperature and mode first. Confirm a change at the panel and verify that stale status prevents a new request.\n2. Restart and confirm that the first new report reflects the device state.",
+  "sources": [
+    {
+      "label": "ESPHome · Midea-Klimageräte",
+      "url": "https://esphome.io/components/climate/midea/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1dz2vow"
+    },
+    {
+      "label": "MideaUART",
+      "url": "https://github.com/dudanov/MideaUART"
+    },
+    {
+      "label": "US CPSC recall 25-320",
+      "url": "https://www.cpsc.gov/Recalls/2025/Midea-Recalls-About-1-7-Million-U-and-U-Window-Air-Conditioners-Due-to-Risk-of-Mold-Exposure"
+    }
+  ]
+}
