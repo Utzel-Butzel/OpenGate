@@ -142,15 +142,15 @@ export default async function Page({ params }) {
           )}
           {g.examples && (
             <div>
-              <h3>{guide ? "Pen test files" : "Print a sample from a Mac"}</h3>
-              {!guide && (
+              <h3>{g.category === "Plotting" ? "Pen test files" : g.category === "Printing" ? "Print a sample from a Mac" : "Downloads"}</h3>
+              {g.category === "Printing" && (
                 <p>Download the file for your printer and media. Join the Gate’s Wi-Fi and run
                   the matching command from your Downloads folder.</p>
               )}
               {g.examples.map(({ file, label }) => (
                 <div key={file}>
                   <a className="back" href={`/examples/${file}`} download>{label} ↓</a>
-                  {!guide && !file.endsWith(".svg") && (
+                  {g.category === "Printing" && !file.endsWith(".svg") && (
                     <pre><code>{`nc -w 2 192.168.4.1 9100 < ${file}`}</code></pre>
                   )}
                 </div>

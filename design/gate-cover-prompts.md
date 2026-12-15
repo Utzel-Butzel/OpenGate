@@ -799,3 +799,163 @@ Gate ID `jk-b2a24s20p`
 Keep only the black rectangular BMS housing with two black and two blue attached wire stubs, label and QR code. Remove exterior captions and banners.
 
 [Reference 1](https://jkbmsfieldworks.com/catalog/jk-b2a24s20p.webp)
+
+## Logitech Litra Glow
+
+Gate ID `logitech-litra-glow`
+
+Preserve the white diffuser, black housing and attached monitor clip.
+
+[Reference 1](https://www.albagame.al/cdn/shop/files/litra-glow-streaming-light-3-4-f.png?v=1745308820&width=1445)
+
+## Sony PlayStation 2 Buzz! wired buzzers
+
+Gate ID `sony-buzz`
+
+Keep the four overlapping wired handsets, colored keys and attached cable bundle.
+
+[Reference 1](https://www.retrosales.com.au/cdn/shop/products/Playstation-2-Buzz-Controllers-1-130667.jpg?v=1627453340)
+
+## FNIRSI FNB58
+
+Gate ID `fnirsi-fnb58`
+
+Retain the yellow label, metal USB plug and lit screen.
+
+[Reference 1](https://content.rozetka.com.ua/goods/images/big/527839305.jpg)
+
+## Akai MPK mini mk3
+
+Gate ID `akai-mpk-mini-mk3`
+
+Keep the red side panels, 25 keys and two rows of four pads.
+
+[Reference 1](https://static-data2.manualslib.com/product-images/b4a/2910998/akai-mpk-mini-mk3-electronic-keyboard.jpg)
+
+## Korg nanoKONTROL2
+
+Gate ID `korg-nanokontrol2`
+
+Keep the low viewing angle and eight channel strips.
+
+[Reference 1](https://cdn.korg.com/us/products/upload/2294a6127dc059cd9a1a605d94659c58_pc.jpg)
+
+## Elgato Stream Deck Pedal
+
+Gate ID `elgato-stream-deck-pedal`
+
+Keep three pedals and the recessed center logo.
+
+[Reference 1](https://www.huss-licht-ton.de/images/product_images/large_images/43/45125_2.jpg)
+
+## Griffin PowerMate USB
+
+Gate ID `griffin-powermate`
+
+Keep the silver dial, blue base ring and integral USB cord.
+
+[Reference 1](https://c1.neweggimages.com/ProductImage/34-994-692-S01.jpg)
+
+## Logitech Extreme 3D Pro
+
+Gate ID `logitech-extreme-3d-pro`
+
+Keep the overhead view, flight stick, buttons and throttle.
+
+[Reference 1](https://newworld.co.za/cdn/shop/files/logitech-extreme-3d-pro-joystick-1500px-v1-0003.webp?v=1715504660)
+
+## Nintendo GameCube Controller Adapter WUP-028
+
+Gate ID `nintendo-wup-028`
+
+Keep the attached dual cable and Nintendo marking.
+
+[Reference 1](https://i.ebayimg.com/images/g/6O0AAOSwAuFmfjbN/s-l1600.jpg)
+
+## 3Dconnexion SpaceMouse Compact
+
+Gate ID `spacemouse-compact`
+
+Keep the black cap, blue ring, steel base and attached cable.
+
+[Reference 1](https://www.3dmouse.ca/cdn/shop/files/spacemouse-compact-918542.jpg?v=1762890112)
+
+## UNI-T UT61E
+
+Gate ID `uni-t-ut61e`
+
+Preserve the meter reading, selector and red rubber surround.
+
+[Reference 1](https://down-th.img.susercontent.com/file/ac58e0f32c5452e2070a468bfa7bcc4c)
+
+## Davis Vantage Vue console 6351
+
+Gate ID `davis-vantage-vue`
+
+Show the console alone with the original LCD and keypad.
+
+[Reference 1](https://static-data2.manualslib.com/product-images/958/821728/davis-instruments-vantage-vue-weather-station.jpg)
+
+## CyberPower CP1500PFCLCD
+
+Gate ID `cyberpower-cp1500pfclcd`
+
+Keep the display, front sockets and side vents.
+
+[Reference 1](https://cdn.mos.cms.futurecdn.net/rNY3iL6YKczEiiE9pU7zwR.jpg)
+
+## Aqua Computer QUADRO
+
+Gate ID `aquacomputer-quadro`
+
+Keep the connector rows and four fan headers in their exact positions.
+
+[Reference 1](https://50cdn.gjirafamall.tech/images/802df8c0-ce98-4b1b-8500-a57e149ed20f/802df8c0-ce98-4b1b-8500-a57e149ed20f.jpeg)
+
+## GQ GMC-300E Plus
+
+Gate ID `gq-gmc-300e`
+
+Preserve the meter screen and four control buttons.
+
+[Reference 1](https://i5.walmartimages.com/seo/GQ-GMC-300E-Plus-Nuclear-Radiation-Detector-Geiger-Counter_8503b612-d96c-4ba2-9cf1-a558f486d035_1.5d2f4878715be13c59e2978b0c3f3e4a.png?odnBg=FFFFFF&odnHeight=640&odnWidth=640)
+
+## Adafruit MCP2221A Breakout
+
+Gate ID `adafruit-mcp2221a`
+
+Keep the two mounting holes, pin labels and USB-C socket.
+
+[Reference 1](https://www.tiendatec.es/15008-large_default/adaptador-usb-a-i2c-gpio-adc-con-chip-mcp2221a-y-conector-stemma-qt.jpg)
+
+## ENTTEC DMX USB Pro 70304
+
+Gate ID `enttec-dmx-usb-pro`
+
+Preserve both visible DMX ports and original printing.
+
+[Reference 1](https://i.ebayimg.com/images/g/J3sAAeSwk4ZoQIQ6/s-l1200.jpg)
+
+## AxiDraw V3
+
+Gate ID `axidraw-v3`
+
+Keep the pen mechanism, belts, frame and attached cable loops. Remove the blue drawing from the paper.
+
+[Reference 1](https://theawesomer.com/photos/2016/12/axidraw_v3_1.jpg)
+
+## Celestron NexStar 130SLT
+
+Gate ID `celestron-nexstar-130slt`
+
+Keep the complete tripod, telescope and attached controls.
+
+[Reference 1](https://acdn-us.mitiendanube.com/stores/005/980/032/products/rs15521_31145_nexstar_130slt_computerized_telescope_4-hpr-5e7889ba7d46678cb517441946128568-1024-1024.webp)
+
+## Nikon D5100
+
+Gate ID `nikon-d5100`
+
+Keep the front view, lens, flash housing, grip and camera branding.
+
+[Reference 1](https://cdn-4.nikon-cdn.com/e/Q5NM96RZZo-YRYNeYvAi9beHK4x3L-8n4P330EX1s_zDb1aedEk2gGup1dIrZ9nO/Views/25478_D5100_front.png)

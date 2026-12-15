@@ -17,19 +17,24 @@ void fail(const char *error) {
 }
 
 void transferDone(usb_transfer_t *t) {
-  if (t == in) receiving = false;
-  else sending = false;
-  if (failed || gone) return;
-  if (t->status != USB_TRANSFER_STATUS_COMPLETED ||
-      (t == out && t->actual_num_bytes != t->num_bytes)) {
+  if (t == in)
+    receiving = false;
+  else
+    sending = false;
+  if (failed || gone)
+    return;
+  if (t->status != USB_TRANSFER_STATUS_COMPLETED || (t == out && t->actual_num_bytes != t->num_bytes)) {
     fail("USB transfer failed. Reconnect device.");
   } else if (t == in) {
     driver.input(t->data_buffer, t->actual_num_bytes);
+  } else if (t == setup && driver.controlData && (t->data_buffer[0] & 128) && t->actual_num_bytes >= 8) {
+    driver.controlData(t->data_buffer + 8, t->actual_num_bytes - 8);
   }
 }
 
 void attach(uint8_t addr) {
-  if (device || usb_host_device_open(client, addr, &device) != ESP_OK) return;
+  if (device || usb_host_device_open(client, addr, &device) != ESP_OK)
+    return;
   const usb_device_desc_t *d;
   const usb_config_desc_t *cfg;
   if (usb_host_get_device_descriptor(device, &d) != ESP_OK ||
@@ -37,19 +42,27 @@ void attach(uint8_t addr) {
     fail("USB descriptor error");
     return;
   }
-  port = findPort(reinterpret_cast<const uint8_t *>(cfg), cfg->wTotalLength, driver.iface, driver.serial);
+  const auto *raw = reinterpret_cast<const uint8_t *>(cfg);
+  bool legacy = driver.kind == Kind::Legacy;
+  port = legacy ? findPort(raw, cfg->wTotalLength, driver.iface, driver.serial)
+                : selectPort(raw, cfg->wTotalLength, driver.kind, driver.iface);
   if (!driver.accept(d->idVendor, d->idProduct) || !port.input ||
-      ((driver.serial || driver.outputBytes > 64) && !port.output) || (!driver.serial && port.size < 5)) {
+      ((driver.serial || driver.outputBytes > 64) && !port.output) ||
+      (legacy && !driver.serial && port.size < 5)) {
     fail("Unsupported USB device");
     return;
   }
-  claimed = usb_host_interface_claim(client, device, driver.iface, 0) == ESP_OK;
-  if (!claimed) { fail("USB interface unavailable"); return; }
+  claimed = usb_host_interface_claim(client, device, port.number, 0) == ESP_OK;
+  if (!claimed) {
+    fail("USB interface unavailable");
+    return;
+  }
   driver.connected();
 }
 
 void event(const usb_host_client_event_msg_t *e, void *) {
-  if (e->event == USB_HOST_CLIENT_EVENT_NEW_DEV) attach(e->new_dev.address);
+  if (e->event == USB_HOST_CLIENT_EVENT_NEW_DEV)
+    attach(e->new_dev.address);
   if (e->event == USB_HOST_CLIENT_EVENT_DEV_GONE && device == e->dev_gone.dev_hdl) {
     gone = true;
     driver.offline("Disconnected");
@@ -63,21 +76,25 @@ void daemon(void *) {
   }
 }
 
-void run(void *) {
-  for (;;) {
-    usb_host_client_handle_events(client, claimed && !gone && !failed ? 2 : portMAX_DELAY);
-    if (gone && !sending && !receiving) {
-      if (claimed) usb_host_interface_release(client, device, driver.iface);
-      usb_host_device_close(client, device);
-      device = nullptr;
-      gone = failed = claimed = false;
-      uint8_t addresses[8];
-      int count = 0;
-      if (usb_host_device_addr_list_fill(sizeof(addresses), addresses, &count) == ESP_OK && count)
-        attach(addresses[0]);
-    }
-    if (claimed && !gone && !failed) driver.tick();
+void process(TickType_t wait) {
+  usb_host_client_handle_events(client, wait);
+  if (gone && !sending && !receiving) {
+    if (claimed)
+      usb_host_interface_release(client, device, port.number);
+    usb_host_device_close(client, device);
+    device = nullptr;
+    gone = failed = claimed = false;
+    uint8_t addresses[8];
+    int count = 0;
+    if (usb_host_device_addr_list_fill(sizeof(addresses), addresses, &count) == ESP_OK && count)
+      attach(addresses[0]);
   }
+  if (claimed && !gone && !failed)
+    driver.tick();
+}
+void run(void *) {
+  for (;;)
+    process(claimed && !gone && !failed ? 2 : portMAX_DELAY);
 }
 
 usb_transfer_t *allocate(size_t size) {
@@ -86,7 +103,7 @@ usb_transfer_t *allocate(size_t size) {
   t->callback = transferDone;
   return t;
 }
-}
+} // namespace
 
 void begin(const Driver &profile) {
   driver = profile;
@@ -99,44 +116,71 @@ void begin(const Driver &profile) {
   ESP_ERROR_CHECK(usb_host_client_register(&cc, &client));
   in = allocate(64);
   out = allocate(driver.outputBytes);
-  setup = allocate(16);
-  ESP_ERROR_CHECK(xTaskCreate(daemon, "usb-host", 4096, nullptr, 4, nullptr) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
-  ESP_ERROR_CHECK(xTaskCreate(run, "instrument", 6144, nullptr, 3, nullptr) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
+  setup = allocate(8 + driver.controlBytes);
+  ESP_ERROR_CHECK(xTaskCreate(daemon, "usb-host", 4096, nullptr, 4, nullptr) == pdPASS ? ESP_OK
+                                                                                       : ESP_ERR_NO_MEM);
+  if (driver.kind == Kind::Legacy)
+    ESP_ERROR_CHECK(xTaskCreate(run, "instrument", 6144, nullptr, 3, nullptr) == pdPASS ? ESP_OK
+                                                                                        : ESP_ERR_NO_MEM);
+}
+void poll() {
+  process(0);
+}
+const Port &activePort() {
+  return port;
 }
 
-bool reading() { return receiving; }
-bool writing() { return sending; }
+bool reading() {
+  return receiving;
+}
+bool writing() {
+  return sending;
+}
 
 void read() {
-  if (failed || receiving) return;
+  if (failed || receiving)
+    return;
   in->device_handle = device;
   in->bEndpointAddress = port.input;
   in->num_bytes = port.size;
   receiving = usb_host_transfer_submit(in) == ESP_OK;
-  if (!receiving) fail("USB read error");
+  if (!receiving)
+    fail("USB read error");
 }
 
 void write(const uint8_t *bytes, size_t n) {
-  if (failed || sending || !n || n > driver.outputBytes) return;
+  if (!claimed || gone || failed || sending || !port.output || !n || n > driver.outputBytes)
+    return;
   out->device_handle = device;
   out->bEndpointAddress = port.output;
   out->num_bytes = n;
   memcpy(out->data_buffer, bytes, n);
   sending = usb_host_transfer_submit(out) == ESP_OK;
-  if (!sending) fail("USB write error");
+  if (!sending)
+    fail("USB write error");
 }
 
-void control(uint8_t type, uint8_t request, uint16_t value, uint16_t index,
-             const uint8_t *data, uint8_t length) {
-  if (failed || sending || length > 8) return;
-  const uint8_t packet[] = {type, request, uint8_t(value), uint8_t(value >> 8),
-                           uint8_t(index), uint8_t(index >> 8), length, 0};
+void control(uint8_t type, uint8_t request, uint16_t value, uint16_t index, const uint8_t *data,
+             uint16_t length) {
+  if (!claimed || gone || failed || sending || length > driver.controlBytes ||
+      (length && !data && !(type & 128)))
+    return;
+  const uint8_t packet[] = {type,
+                            request,
+                            uint8_t(value),
+                            uint8_t(value >> 8),
+                            uint8_t(index),
+                            uint8_t(index >> 8),
+                            uint8_t(length),
+                            uint8_t(length >> 8)};
   memcpy(setup->data_buffer, packet, 8);
-  if (length) memcpy(setup->data_buffer + 8, data, length);
+  if (length && data)
+    memcpy(setup->data_buffer + 8, data, length);
   setup->device_handle = device;
   setup->bEndpointAddress = 0;
   setup->num_bytes = 8 + length;
   sending = usb_host_transfer_submit_control(client, setup) == ESP_OK;
-  if (!sending) fail("USB configuration failed");
+  if (!sending)
+    fail("USB configuration failed");
 }
-}
+} // namespace Instrument

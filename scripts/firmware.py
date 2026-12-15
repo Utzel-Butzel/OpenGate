@@ -67,6 +67,8 @@ def package(folder):
         binaries, sources = build_esphome(folder)
     else:
         binaries, sources = build_platformio(folder)
+    for example in gate.get("examples", []):
+        sources.append(root / "public/examples" / Path(example["file"]).name)
     destination = root / "public/firmware" / gate["id"] / gate["version"]
     destination.mkdir(parents=True, exist_ok=True)
     parts = []

@@ -1,0 +1,26 @@
+{
+  "id": "korg-nanokontrol2",
+  "name": "Korg nanoKONTROL2",
+  "category": "Music",
+  "summary": "Use eight physical faders to mix OBS inputs over Wi-Fi. Press the M buttons to toggle mute.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- Korg nanoKONTROL2\n- Connect the nanoKONTROL2 in USB MIDI CC mode with the default mapping.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Connect the nanoKONTROL2 in USB MIDI CC mode with the default mapping.\n3. Enable the OBS WebSocket v5 server on port 4455. Enter its private IPv4 address, OBS password and exact input names. Leave unused strips empty. Hold BOOT while saving. The board restarts. Settings including the password reside in device storage.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. GET /obs returns connected. POST /obs with ip, pass and s0 through s7 replaces all routes while BOOT is held. The last report lists strip, cc, value and routed. CC 0–7 control gain and 48–55 toggle mute on press.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Start with a test source. Move one slider through its range, toggle mute and check that an unassigned strip has no effect.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "Korg MIDI chart",
+      "url": "https://cdn.korg.com/us/support/download/files/902f10b95c3bac3b52113b0d8799a9e7.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_MIDI_Chart_E1.pdf&response-content-type=application%2Fpdf%3B#page=1"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/obs/comments/1xmdzd5/are_there_any_audio_broadcasting_surface/"
+    },
+    {
+      "label": "OBS WebSocket protocol",
+      "url": "https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md"
+    }
+  ]
+}

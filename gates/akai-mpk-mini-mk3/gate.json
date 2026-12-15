@@ -1,0 +1,22 @@
+{
+  "id": "akai-mpk-mini-mk3",
+  "name": "Akai MPK mini mk3",
+  "category": "Music",
+  "summary": "Play a Bluetooth MIDI instrument from a wired MPK mini or send channel messages to a hardware synthesizer through a MIDI output circuit.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- Akai MPK mini mk3\n- Use the USB-B data port. Optional DIN output needs a compliant 3.3 V MIDI OUT circuit on GPIO5 TX.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Use the USB-B data port. Optional DIN output needs a compliant 3.3 V MIDI OUT circuit on GPIO5 TX.\n3. Select OpenGate MIDI in the receiving BLE MIDI app. Notes, pads, CC, pitch bend and other channel messages are sent to both outputs. Connect DIN only through the output circuit. Use All notes off if a note hangs.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. The last report contains status, data1, data2 and clients. POST /panic sends CC 123 on all 16 channels. System and SysEx messages are skipped.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Pair a tablet and check notes, velocity, pitch and pads. Unplug the keyboard during a note and verify the receiving synth releases it.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "Akai USB MIDI support",
+      "url": "https://support.akaipro.com/en/support/solutions/articles/69000798861-akai-pro-mpk-mini-mk3-frequently-asked-questions"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/MicroFreak/comments/1u3p1gg/connect_a_midi_controller/"
+    }
+  ]
+}

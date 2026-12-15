@@ -1,0 +1,22 @@
+{
+  "id": "sony-buzz",
+  "name": "Sony Buzz!",
+  "category": "Games",
+  "summary": "Run a four-player quiz with the original wired PlayStation buzzers. Light the first red button and award points from a browser.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- Sony Buzz!\n- Use the wired four-player Buzz! set with USB ID 054c:0002.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Use the wired four-player Buzz! set with USB ID 054c:0002.\n3. Press the large red buttons to compete. A single USB report containing multiple new presses counts as a tie. Award the winner or skip to the next round. Holdover presses must be released. Scores last until reboot.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. POST /round with point=1 to award the sole winner or point=0 to skip. Each starts a new round. Bits 0–3 of winnerMask and heldMask represent players 1–4. Scores are in scores.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Press each red button and check the matching LED. Hold a button across a reset and verify it cannot win again until released.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "Buzz! input mapping and LEDs",
+      "url": "https://github.com/functino/buzz-buzzers"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/raspberryDIY/comments/bxb04f"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "celestron-nexstar-130slt",
+  "name": "Celestron NexStar 130SLT",
+  "category": "Astronomy",
+  "summary": "See where an aligned NexStar telescope is pointing on a small equatorial chart in your browser.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- Celestron NexStar 130SLT\n- Use the NexStar+ Mini-USB hand controller with its internal PL2303 HX serial bridge (067b:2303).",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Use the NexStar+ Mini-USB hand controller with its internal PL2303 HX serial bridge (067b:2303).\n3. Power and align the mount using the hand controller first. OpenGate reads precise equatorial coordinates every two seconds at 9600 baud. The chart shows a few reference stars. No motor commands are sent.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. Read ra_hours (0 to 24) and dec_deg (−90 to 90). Check age_s before using a cached position.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare the coordinates with the aligned hand controller at two positions and verify that loss of USB clears the marker.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "Celestron NexStar protocol",
+      "url": "https://s3.amazonaws.com/celestron-site-support-files/support_files/1154108406_nexstarcommprot.pdf#page=1"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/telescopes/comments/1s4lgzj/connecting_nexstar_130slt_to_computer/"
+    }
+  ]
+}

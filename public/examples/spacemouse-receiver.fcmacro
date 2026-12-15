@@ -1,0 +1,72 @@
+# FreeCAD macro. Re-run to stop. Set the Gate address before the first run.
+import json
+import socket
+import time
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+
+GATE_IP = "192.168.1.50"
+
+
+class OpenGateReceiver:
+    def __init__(self):
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.socket.bind(("", 4242))
+        self.socket.setblocking(False)
+        self.timer = QtCore.QTimer()
+        self.timer.timeout.connect(self.poll)
+        self.timer.start(16)
+        self.last = 0
+
+    def stop(self):
+        self.timer.stop()
+        self.socket.close()
+
+    def poll(self):
+        axes = None
+        for _ in range(32):
+            try:
+                packet, sender = self.socket.recvfrom(256)
+            except BlockingIOError:
+                break
+            if sender[0] != GATE_IP:
+                continue
+            try:
+                values = json.loads(packet)["axes"]
+                if len(values) == 6 and all(type(v) is int and abs(v) <= 32768 for v in values):
+                    axes = [max(-1, min(1, v / 350)) if abs(v) > 15 else 0 for v in values]
+            except (ValueError, KeyError, TypeError):
+                continue
+        if axes is not None:
+            self.axes = axes
+            self.last = time.monotonic()
+        if time.monotonic() - self.last > 0.1 or not Gui.activeDocument():
+            return
+        view = Gui.activeDocument().activeView()
+        if not hasattr(view, "getCameraOrientation"):
+            return
+        x, y, z, rx, ry, rz = self.axes
+        cam = view.getCameraOrientation()
+        for axis, value in [((1, 0, 0), rx), ((0, 1, 0), rz), ((0, 0, 1), -ry)]:
+            if value:
+                cam = cam.multiply(App.Rotation(App.Vector(*axis), value * 1.2))
+        view.setCameraOrientation(cam)
+        if x or z:
+            camera = view.getCameraOrientation()
+            node = view.getCameraNode()
+            delta = camera.multVec(App.Vector(x, -z, 0)) * (node.focalDistance.getValue() * 0.005)
+            pos = node.position.getValue()
+            node.position.setValue(pos[0] + delta.x, pos[1] + delta.y, pos[2] + delta.z)
+        if abs(y) > 0.15 and time.monotonic() - getattr(self, "zoomed", 0) > 0.12:
+            view.zoomIn() if y < 0 else view.zoomOut()
+            self.zoomed = time.monotonic()
+
+
+if hasattr(Gui, "_openGateReceiver"):
+    Gui._openGateReceiver.stop()
+    del Gui._openGateReceiver
+    App.Console.PrintMessage("OpenGate stopped\n")
+else:
+    Gui._openGateReceiver = OpenGateReceiver()
+    App.Console.PrintMessage("Listening for OpenGate on UDP 4242\n")

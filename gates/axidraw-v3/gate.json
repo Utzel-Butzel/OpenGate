@@ -1,0 +1,28 @@
+{
+  "id": "axidraw-v3",
+  "name": "AxiDraw V3",
+  "category": "Plotting",
+  "summary": "Preview a simple SVG in the browser and draw its paths with an AxiDraw V3 over USB.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- AxiDraw V3\n- Use an AxiDraw V3 with an EBB board supporting XM commands, its own power supply and a calibrated pen lift.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Use an AxiDraw V3 with an EBB board supporting XM commands, its own power supply and a calibrated pen lift.\n3. Position the pen at the upper left and leave 80 mm free in both directions. The browser fits untransformed SVG paths into this area. Check the preview. Hold BOOT while starting. Stop waits for the current segment. Lift and reposition the pen and reconnect USB before the next job.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. POST /plot with path such as M0,0;L100,0; while holding BOOT. Each point ends with a semicolon. Use M for travel and L for drawing. Coordinates are absolute tenths of a millimeter from 0 to 800, with 2–256 points. POST /stop cancels after the current segment. Read points, sent, busy and penDown.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Preview the sample with the pen removed. Check travel direction and clearances, then test on scrap paper. Stop partway and verify the pen rises.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "EBB command set",
+      "url": "https://evil-mad.github.io/EggBot/ebb.html"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/PlotterArt/comments/1ql1gs2/axidraw_has_open_5v_rails_that_can_power_a/"
+    }
+  ],
+  "examples": [
+    {
+      "file": "axidraw-diamond.svg",
+      "label": "Diamond test path"
+    }
+  ]
+}

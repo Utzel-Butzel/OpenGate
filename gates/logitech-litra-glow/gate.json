@@ -1,0 +1,26 @@
+{
+  "id": "logitech-litra-glow",
+  "name": "Logitech Litra Glow",
+  "category": "Lighting",
+  "summary": "Set the light level, color temperature and power of a Litra Glow from a local web page or a Home Assistant REST command.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- Logitech Litra Glow\n- Use a powered USB-C data cable and a host supply rated for the lamp at full brightness.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Use a powered USB-C data cable and a host supply rated for the lamp at full brightness.\n3. Choose 20–250 lumens and 2700–6500 K in steps of 100. Apply sends all three settings. The display shows the last transmitted scene without reading back the lamp.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. POST /scene with on=1 or 0, lumens and kelvin. Read on, lumens and kelvin after the three commands finish.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare two brightness levels and two color temperatures, switch off, then submit 8000 K and expect HTTP 400.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "litra-control",
+      "url": "https://github.com/ptillemans/litra-control"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/LogitechG/comments/srbfnx"
+    },
+    {
+      "label": "Litra HID commands",
+      "url": "https://github.com/timrogers/litra-rs"
+    }
+  ]
+}

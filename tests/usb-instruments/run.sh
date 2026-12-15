@@ -7,3 +7,5 @@ c++ -std=c++17 -Wall -Wextra -Werror -I../../firmware/UsbInstrument/src test.cpp
 "$tmp/reports"
 c++ -std=c++17 -Wall -Wextra -Werror peripherals.cpp -o "$tmp/peripherals"
 "$tmp/peripherals"
+c++ -std=c++17 -Wall -Wextra -Werror -I../../firmware/UsbInstrument/src bridges.cpp -o "$tmp/bridges"
+"$tmp/bridges"

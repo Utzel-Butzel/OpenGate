@@ -1,0 +1,22 @@
+{
+  "id": "elgato-stream-deck-pedal",
+  "name": "Elgato Stream Deck Pedal",
+  "category": "Controls",
+  "summary": "Send press and release events from three Stream Deck foot switches to a local webhook.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- Elgato Stream Deck Pedal\n- Connect the Stream Deck Pedal by USB data cable.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Connect the Stream Deck Pedal by USB data cable.\n3. Enter a private HTTP address including path and hold BOOT while saving. Use a fast receiver that maps each pedal number to an action. A blank URL disables delivery.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. GET /hook returns url. POST /hook with url while holding BOOT saves a receiver. It gets JSON with pedal (1–3), down and mask. The last report shows event and delivery (HTTP code, negative on failure or 0 when disabled).\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Use a local logger and check six events for three separate press-release cycles. Disable delivery and verify local reporting still works.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "Stream Deck HID models",
+      "url": "https://pkg.go.dev/github.com/NJannasch/streamdeck-go"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/elgato/comments/scel0t"
+    }
+  ]
+}

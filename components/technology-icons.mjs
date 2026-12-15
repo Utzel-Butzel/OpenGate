@@ -2,6 +2,8 @@ const bluetooth = "M5 6l14 12-7 5V1l7 5L5 18";
 const usb = "M12 21V3l-3 3m3-3 3 3m-3 10-6-4V9m6 5 6-4V8M5 8h2v2H5zM17 6h2v2h-2z";
 const terminal = "M4 5l7 7-7 7m9 0h8";
 export const technologyIcons = {
+  UDP: "M3 5h6v5H3zM15 14h6v5h-6zM9 8h9v3m-3-3 3 3 3-3",
+  "Art-Net": "M4 20V4m8 16V4m8 16V4M2 9h4m4 6h4m4-8h4",
   "I²C": "M2 7h20M2 17h20M7 7v4m10 2v4M5 11h4v3H5zM15 10h4v3h-4z",
   USB: usb,
   SPI: "M5 5h14v14H5zM2 7h3m-3 5h3m-3 5h3M19 7h3m-3 5h3m-3 5h3M9 10h6v4H9z",

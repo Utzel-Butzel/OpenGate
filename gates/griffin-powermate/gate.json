@@ -1,0 +1,22 @@
+{
+  "id": "griffin-powermate",
+  "name": "Griffin PowerMate USB",
+  "category": "Controls",
+  "summary": "Turn a wired PowerMate into a dimmer or volume control with a press counter and a local MQTT feed.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- Griffin PowerMate USB\n- Connect the silver wired PowerMate with USB ID 077d:0410.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Connect the silver wired PowerMate with USB ID 077d:0410.\n3. The level starts at 50 after USB connection. Turn the knob to adjust it from 0 to 100. Use the cumulative press count to detect clicks. To enable MQTT, enter the broker’s private IPv4 address and hold BOOT while saving. The board restarts. Subscribe to `opengate/powermate` on port 1883. Use a broker accepting anonymous local clients.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. Read level, signed delta, pressed and presses. POST /host with ip while holding BOOT saves the broker and restarts. The MQTT payload contains the last report.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Turn both ways, hold and release the button, and verify one increment per press in the broker log.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "Linux PowerMate driver",
+      "url": "https://github.com/torvalds/linux/blob/master/drivers/input/misc/powermate.c"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/mac/comments/1i8y951/griffin_technology_powermate_to_work_with_sequoia/"
+    }
+  ]
+}

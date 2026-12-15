@@ -1,0 +1,26 @@
+{
+  "id": "cyberpower-cp1500pfclcd",
+  "name": "CyberPower CP1500PFCLCD",
+  "category": "Power",
+  "summary": "Watch utility power, UPS load, battery charge and estimated runtime on the network. Forward the latest readings to MQTT.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- CyberPower CP1500PFCLCD\n- Connect the UPS monitoring port with a USB data cable. This profile targets USB ID 0764:0501.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Connect the UPS monitoring port with a USB data cable. This profile targets USB ID 0764:0501.\n3. The board discovers HID power fields from the report descriptor and polls supported fields. For a read-only NUT query use `upsc ups@GATE-IP` on TCP 3493. One monitor can query values at a time. Login and shutdown are unsupported. Configure any NAS shutdown policy separately. To enable MQTT, enter the broker’s private IPv4 address and hold BOOT while saving. The board restarts. Subscribe to `opengate/cyberpower` on port 1883. Use a broker accepting anonymous local clients.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. Read battery_pct, load_pct, ac, discharging and runtime_s. A value of -1 indicates an unavailable field. AC 1 means utility power. POST /host with ip while holding BOOT saves the broker and restarts. The MQTT payload contains the last report.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare reported values against the front display and confirm a missing runtime remains unknown. Compare `upsc ups@GATE-IP` with /status. Check the broker after reconnection.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "Network UPS Tools device data",
+      "url": "https://networkupstools.org/ddl/Cyber_Power_Systems/CP1500PFCLCD.html"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/synology/comments/d9efxn"
+    },
+    {
+      "label": "NUT protocol",
+      "url": "https://networkupstools.org/docs/developer-guide.chunked/net-protocol.html"
+    }
+  ]
+}

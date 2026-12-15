@@ -1,0 +1,22 @@
+{
+  "id": "gq-gmc-300e",
+  "name": "GQ GMC-300E",
+  "category": "Measurement",
+  "summary": "Record counts per minute from a GMC-300E series meter and download a rolling CSV for hobby experiments.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- GQ GMC-300E\n- Use a GMC-300E or 300E Plus with a CH340 USB serial link (1a86:7523). The cover shows the Plus.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Use a GMC-300E or 300E Plus with a CH340 USB serial link (1a86:7523). The cover shows the Plus.\n3. Start at 115200 baud. Select 57600 for older firmware if needed. The board asks for CPM every five seconds and holds 512 samples in RAM. The graph refreshes every 30 seconds. This logger does not estimate dose or provide safety alarms.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. Read cpm and baud. POST /baud accepts baud=57600 or 115200 until reboot. GET /history.csv exports uptime_s, value and marker, with CPM as value.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare the latest value with the meter’s normal background display. Check CSV timestamps and confirm that disconnecting clears the current reading.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "GeigerLog serial protocol",
+      "url": "https://github.com/ckuethe/geigerlog/blob/master/gdev_gmc.py"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Radiation/comments/1cdzsxy"
+    }
+  ]
+}

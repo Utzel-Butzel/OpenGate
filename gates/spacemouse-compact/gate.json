@@ -1,0 +1,28 @@
+{
+  "id": "spacemouse-compact",
+  "name": "3Dconnexion SpaceMouse Compact",
+  "category": "Controls",
+  "summary": "Move the camera in FreeCAD over Wi-Fi with a six-axis USB SpaceMouse. The included macro receives the motion on your workstation.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- 3Dconnexion SpaceMouse Compact\n- Connect the wired SpaceMouse Compact with USB ID 256f:c635.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Connect the wired SpaceMouse Compact with USB ID 256f:c635.\n3. Save the workstation’s private IPv4 address while holding BOOT. Download the FreeCAD macro below, set GATE_IP to the board address and save it with a .FCMacro extension. Run it in FreeCAD with a model open. Run it again to stop. Allow incoming UDP 4242 from the board.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. POST /host with ip while holding BOOT sets the receiver and restarts. The Gate sends JSON containing axes [x,y,z,rx,ry,rz] and buttons over UDP 4242. The receiver stops applying stale motion after 100 ms.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Test each axis individually, verify that motion ceases when released, then run the macro again to close the listener.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "PySpaceMouse axis mapping",
+      "url": "https://pypi.org/project/pyspacemouse/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/linux/comments/1tabzo8/howto_rdp_passthrough_of_usb_device_3dconnexion/"
+    }
+  ],
+  "examples": [
+    {
+      "file": "spacemouse-receiver.fcmacro",
+      "label": "FreeCAD receiver macro"
+    }
+  ]
+}

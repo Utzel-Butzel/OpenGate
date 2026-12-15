@@ -1,0 +1,22 @@
+{
+  "id": "enttec-dmx-usb-pro",
+  "name": "ENTTEC DMX USB Pro",
+  "category": "Lighting",
+  "summary": "Receive Art-Net universe 0 over Wi-Fi and output up to 512 DMX channels through an ENTTEC DMX USB Pro.",
+  "hardware": "- ESP32-S3-DevKitC-1 with UART data cable\n- Powered native USB OTG host adapter\n- ENTTEC DMX USB Pro\n- Use the original DMX USB Pro 70304 with FTDI 0403:6001, a DMX cable and a suitable fixture.",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Flash via USB-to-UART. Use Improv to join a trusted 2.4 GHz network. Open the board’s IP address in a browser.\n2. Connect one device to the powered native USB host port. Use the original DMX USB Pro 70304 with FTDI 0403:6001, a DMX cable and a suitable fixture.\n3. Verify the exact interface before enabling output. Other FTDI adapters can share this USB ID. Hold BOOT and enable, then send ArtDMX to UDP 6454. Blackout sends zeros and ignores new packets until rearmed. On signal loss the interface may hold its last frame.\n\n> Local HTTP has no login or encryption. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Check the report age before using a reading. POST /arm with BOOT held enables output. POST /blackout queues an all-zero frame. Read frames and firstChannel. Short ArtDMX packets clear unused channels.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses have a JSON result field.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Use a DMX tester to check channels 1 and 512. Verify universe 1 has no effect and blackout stays active until rearmed.\n2. Unplug the USB device. Check that the current report clears. Reconnect and verify that the Gate starts a fresh session.",
+  "sources": [
+    {
+      "label": "ENTTEC USB Pro API",
+      "url": "https://support.enttec.com/dmx/usbdmx-dmx-usb-pro-70304/dmx-usb-pro-api"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/techtheatre/comments/oz7e49"
+    }
+  ]
+}
