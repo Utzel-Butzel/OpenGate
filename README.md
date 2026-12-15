@@ -38,6 +38,8 @@ Most USB peripherals need a powered host adapter on the native USB port. The [de
 
 Use **Set up Wi-Fi** in the flasher to send your 2.4 GHz network credentials over [USB or Bluetooth LE](docs/devices.md#set-up-wi-fi-with-improv). Some Gates keep a Wi-Fi access point open with a shared password. Use a trusted network and keep device services off the public internet.
 
+<a href="https://paperlesspaper.de/en/openpaper-l"><img src="docs/partners/openpaper-l.svg" width="100%" height="264" alt="Get a frame. Support Open Source. Meet OpenPaper, our open-source e-paper frame. Your purchase helps keep building and sharing. Explore OpenPaper at paperlesspaper."></a>
+
 ## Enclosure
 
 <p align="center">
