@@ -15,10 +15,27 @@ void setup() {
   Serial.begin(115200);
   pinMode(switchPin, INPUT_PULLUP);
   WiFi.softAP("OpenGate-Counter", "count-local");
-  web.on("/", [] {
-    web.send(200, "text/html", "<!doctype html><meta name='viewport' content='width=device-width'><title>Bench Counter</title><h1>Bench Counter</h1><p>Pedal presses since boot: <b id='n'>…</b></p><script>async function update(){n.textContent=(await (await fetch('/count')).json()).count}update();setInterval(update,500)</script>");
+  web.on("/", HTTP_GET, [] {
+    web.send_P(200, "text/html; charset=utf-8", R"HTML(<!doctype html>
+<meta name="viewport" content="width=device-width"><title>Bench Counter</title>
+<h1>Bench Counter</h1><p>Pedal presses since boot: <b id="n">…</b></p>
+<a href="/count">REST API · GET /count (JSON)</a>
+<script>
+async function update() {
+  const display = document.getElementById('n');
+  try {
+    const response = await fetch('/count', {signal: AbortSignal.timeout(3500)});
+    display.textContent = (await response.json()).count;
+  } catch { display.textContent = 'Reconnecting…'; }
+  finally { setTimeout(update, 500); }
+}
+update();
+</script>)HTML");
   });
-  web.on("/count", [] { web.send(200, "application/json", String("{\"count\":") + count + "}"); });
+  web.on("/count", HTTP_GET, [] {
+    web.sendHeader("Cache-Control", "no-store");
+    web.send(200, "application/json", String("{\"count\":") + count + "}");
+  });
   web.begin();
   GateImprov::begin();
 }

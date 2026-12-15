@@ -1,7 +1,7 @@
 #include <UsbInstrument.h>
 #include "../../gates/tfa-airco2ntrol-mini/src/AirReport.h"
 #include "../../gates/usb-temper/src/TemperReport.h"
-#include "../../gates/ftdi-friend/src/Ftdi.h"
+#include "../../firmware/FtdiBridge/src/Ftdi.h"
 #include <cassert>
 #include <cmath>
 #include <cstdio>

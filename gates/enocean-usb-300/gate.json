@@ -1,0 +1,22 @@
+{
+  "id": "enocean-usb-300",
+  "name": "EnOcean USB 300 to Wi-Fi",
+  "category": "Smart Home",
+  "summary": "Place the radio near your EnOcean devices and forward ESP3 telegrams over a single TCP connection.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Powered native USB host adapter\n- EnOcean USB 300 (868 MHz, FT232, USB 0403:6001)\n- ESP3 client with raw TCP support",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. Plug the USB 300 into the powered native USB port. Open the Gate IP to verify 57600 baud, 8N1.\n3. Point one ESP3 client at the Gate address on TCP port `8880`. Use raw TCP without Telnet or RFC 2217 framing.\n\nThe bridge passes binary messages both ways. Anyone on the LAN can send telegrams. Keep it on a private network. The USB ID is shared with other FTDI devices.",
+  "restApi": "`GET /status` returns the connection state, fixed baud rate, TCP port and byte counters. Telegrams travel over TCP only.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Connect the client and press an EnOcean rocker. Confirm the sender ID and increasing USB byte count.\n2. Request the adapter version and verify its reply. Check that unplugging closes the client and reconnecting restores operation.",
+  "sources": [
+    {
+      "label": "EnOcean USB 300",
+      "url": "https://www.enocean.com/en/product/usb-300/"
+    },
+    {
+      "label": "ESDN83 · tested USB IDs and serial settings",
+      "url": "https://github.com/ESDN83/esp-ha-usb-gateway/blob/master/DEVELOPMENT.md"
+    }
+  ]
+}

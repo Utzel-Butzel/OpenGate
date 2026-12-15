@@ -1,5 +1,7 @@
 # OpenGate profile based on AirUSB (see README.md and LICENSE).
 esphome:
+  includes:
+    - ../../firmware/Improv/src/ImprovProtocol.h
   name: airusb
   name_add_mac_suffix: true
   platformio_options:
@@ -75,6 +77,8 @@ logger:
   level: INFO
 
 external_components:
+  - source: ../../firmware/ESPHome
+    components: [opengate_improv]
   - source: components
     components: [usbip]
 
@@ -93,6 +97,7 @@ binary_sensor:
       mode: INPUT_PULLUP
       inverted: true
 improv_serial:
+opengate_improv:
 esp32_improv:
   authorizer: improv_authorize
 captive_portal:

@@ -63,6 +63,15 @@ void setup() {
     wifi.addParameter(&userField);
     wifi.addParameter(&passwordField);
     wifi.setSaveParamsCallback(saveBroker);
+    wifi.setWebServerCallback([] {
+        wifi.server->on("/api/status", HTTP_GET, [] {
+            String json = String("{\"wifi_connected\":") + (WiFi.status() == WL_CONNECTED ? "true" : "false") +
+                ",\"broker_configured\":" + (broker.host[0] ? "true" : "false") +
+                ",\"mqtt_connected\":" + (mqtt.connected() ? "true" : "false") + "}";
+            wifi.server->sendHeader("Cache-Control", "no-store");
+            wifi.server->send(200, "application/json", json);
+        });
+    });
     wifi.setConfigPortalBlocking(false);
     wifi.setConnectTimeout(5);
     wifi.autoConnect("OpenGate-SML", "opengate-local");

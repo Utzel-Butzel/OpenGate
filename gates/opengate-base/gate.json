@@ -3,9 +3,10 @@
   "name": "OpenGate Base",
   "category": "System",
   "summary": "Check the ESP32-S3 and its Wi-Fi connection before connecting a peripheral. The device page shows the running firmware, chip and free memory.",
-  "hardware": "ESP32-S3 DevKitC-1 and a USB data cable for the USB-to-UART port.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- USB data cable for the USB-to-UART port",
   "improv": true,
-  "version": "0.2.0",
-  "instructions": "Flash via the USB-to-UART port, then join OpenGate-Base with password opengate-local. Open http://192.168.4.1/ for the board status or /status for JSON. You can flash the Brother QL-500 Gate directly when ready. It includes this base.",
-  "testPlan": "Start with the board alone. Open the device page and check for Board ready. Open /status and check the gate, ESP32-S3 chip and free heap. Reset the board, rejoin its network and repeat."
+  "version": "0.2.1",
+  "instructions": "1. Flash via the USB-to-UART port, then join `OpenGate-Base` with password `opengate-local`.\n2. Open `http://192.168.4.1/` for the board status or `/status` for JSON.\n\nYou can flash the Brother QL-500 Gate directly when ready. It includes this base.",
+  "restApi": "`GET /status` returns the Gate name, chip, board status and free heap in bytes as JSON.\n\nOn your LAN, replace `192.168.4.1` with the Gate’s address.\n\n```sh\ncurl 'http://192.168.4.1/status'\n```",
+  "testPlan": "1. Start with the board alone. Open the device page and check for **Board ready**.\n2. Open `/status` and check the gate, ESP32-S3 chip and free heap.\n3. Reset the board, rejoin its network and repeat."
 }

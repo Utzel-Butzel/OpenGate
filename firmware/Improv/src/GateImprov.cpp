@@ -16,7 +16,10 @@ Credentials candidate{}, previous{};
 Save saveSettings;
 wifi_mode_t previousMode;
 bool stationOnlyMode, waitingForDisconnect;
-bool hasPage, restartAfterSave, scanning, pressed, authorized, restarting;
+bool hasPage, restartAfterSave, pressed, authorized, restarting;
+Source scanSource = Source::Idle;
+unsigned scanSession;
+constexpr uint8_t wifiNetworksCapability = 0x04;
 uint32_t started, authorizedAt, completedAt, lastSerial;
 Preferences prefs;
 bool storageReady;
@@ -125,7 +128,7 @@ void command(Source source, const uint8_t *rpc, size_t size) {
     Credentials settings{};
     if (!ImprovProtocol::decodeCredentials(rpc + 2, rpc[1], settings)) error(source, 1);
     else if (!start(source, settings)) error(source, 0xff);
-  } else if (source == Source::SerialPort && (id == 2 || id == 3 || id == 4)) {
+  } else if (id == 4 || (source == Source::SerialPort && (id == 2 || id == 3))) {
     if (rpc[1]) { error(source, 1); return; }
     if (id == 2) {
       uint8_t current = state(source);
@@ -133,11 +136,54 @@ void command(Source source, const uint8_t *rpc, size_t size) {
       if (current == provisioned) location(source, id);
     } else if (id == 3) {
       result(source, id, {GATE_NAME, GATE_VERSION, ESP.getChipModel(), GATE_NAME});
-    } else if (!scanning) {
-      scanning = WiFi.scanNetworks(true) == WIFI_SCAN_RUNNING;
-      if (!scanning) result(source, id, {});
+    } else if (source == Source::Bluetooth && !authorized) {
+      error(source, 4);
+    } else if (busy() || WiFi.scanNetworks(true) != WIFI_SCAN_RUNNING) {
+      error(source, 0xff);
+    } else {
+      scanSource = source;
+      scanSession = session;
     }
   } else error(source, 2);
+}
+
+const char *authName(wifi_auth_mode_t mode) {
+  switch (mode) {
+    case WIFI_AUTH_OPEN: return "NO";
+    case WIFI_AUTH_WEP: return "WEP";
+    case WIFI_AUTH_WPA_PSK: return "WPA";
+    case WIFI_AUTH_WPA2_PSK: return "WPA2";
+    case WIFI_AUTH_WPA_WPA2_PSK: return "WPA/WPA2";
+    case WIFI_AUTH_WPA2_ENTERPRISE: return "WPA2 EAP";
+    case WIFI_AUTH_WPA3_PSK: return "WPA3";
+    case WIFI_AUTH_WPA2_WPA3_PSK: return "WPA2/WPA3";
+    case WIFI_AUTH_WAPI_PSK: return "WAPI";
+    default: return "UNKNOWN";
+  }
+}
+
+void finishScan(int count) {
+  Source source = scanSource;
+  scanSource = Source::Idle;
+  if (source == Source::Bluetooth) {
+    if (scanSession != generation.load() || !server->getConnectedCount()) return;
+    if (!authorized) { error(source, 4); return; }
+  }
+  if (count < 0) { error(source, 0xff); return; }
+  if (source == Source::SerialPort) {
+    for (int i = 0; i < count; ++i)
+      result(source, 4, {WiFi.SSID(i), String(WiFi.RSSI(i)), WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? "NO" : "YES"});
+    result(source, 4, {});
+    return;
+  }
+  size_t mtu = 261;
+  for (const auto &peer : server->getPeerDevices(false))
+    if (peer.second.mtu < mtu) mtu = peer.second.mtu;
+  ImprovProtocol::WifiList list;
+  for (int i = 0; i < count; ++i)
+    list.append(WiFi.SSID(i).c_str(), String(WiFi.RSSI(i)).c_str(), authName(WiFi.encryptionType(i)), mtu);
+  size_t length = list.finish();
+  publish(resultChar, list.bytes, length);
 }
 
 class Writes : public BLECharacteristicCallbacks {
@@ -160,7 +206,7 @@ void advertise(uint8_t current) {
   BLEAdvertisementData adv, response;
   adv.setFlags(6);
   adv.setCompleteServices(BLEUUID(serviceId));
-  char serviceData[6] = {static_cast<char>(current),0,0,0,0,0};
+  char serviceData[6] = {static_cast<char>(current),wifiNetworksCapability,0,0,0,0};
   adv.setServiceData(BLEUUID(uint16_t(0x4677)), decltype(stateChar->getValue())(serviceData, sizeof(serviceData)));
   response.setName(std::string(GATE_NAME).substr(0,29).c_str());
   setupAdvertising.stop();
@@ -189,6 +235,7 @@ void pollBle() {
   unsigned active = generation.load();
   if (active != session) {
     radio.used = 0;
+    resultChar->setValue("");
     session = active;
     advertising = false;
   }
@@ -224,7 +271,7 @@ void pollBle() {
 }
 
 void attachBle(BLEServer *existing) {
-  BLEDevice::setMTU(128);
+  BLEDevice::setMTU(261);
   server = existing;
   sharedServer = true;
   fragments = xQueueCreate(8, sizeof(Fragment));
@@ -244,7 +291,8 @@ void attachBle(BLEServer *existing) {
   auto *rpc = characteristic('3', BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
   resultChar = characteristic('4', readNotify);
   uint8_t zero = 0;
-  characteristic('5', BLECharacteristic::PROPERTY_READ)->setValue(&zero, 1);
+  uint8_t capabilities = wifiNetworksCapability;
+  characteristic('5', BLECharacteristic::PROPERTY_READ)->setValue(&capabilities, 1);
   errorChar->setValue(&zero, 1);
   uint8_t initial = state(Source::Bluetooth);
   stateChar->setValue(&initial, 1);
@@ -279,10 +327,11 @@ bool saveStation(const Credentials &) {
   return saved;
 }
 
-bool busy() { return pending != Source::Idle || restarting; }
+bool busy() { return pending != Source::Idle || scanSource != Source::Idle || restarting; }
 bool connect(const Credentials &credentials) { return start(Source::Web, credentials); }
 bool forget() {
   if (!storageReady || (prefs.isKey("network") && !prefs.remove("network"))) return false;
+  if (scanSource != Source::Idle) return false;
   if (busy()) error(pending, 3);
   pending = Source::Idle;
   candidate = previous = {};
@@ -300,14 +349,11 @@ void poll() {
     if (frame == ImprovProtocol::Frame::Invalid) error(Source::SerialPort, 1);
   }
   pollBle();
-  if (scanning) {
+  if (scanSource != Source::Idle) {
     int count = WiFi.scanComplete();
     if (count != WIFI_SCAN_RUNNING) {
-      for (int i = 0; i < count; ++i)
-        result(Source::SerialPort, 4, {WiFi.SSID(i), String(WiFi.RSSI(i)), WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? "NO" : "YES"});
-      result(Source::SerialPort, 4, {});
+      finishScan(count);
       WiFi.scanDelete();
-      scanning = false;
     }
   }
   if (pending == Source::Idle) return;

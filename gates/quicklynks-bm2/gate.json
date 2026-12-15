@@ -1,0 +1,26 @@
+{
+  "id": "quicklynks-bm2",
+  "name": "QUICKLYNKS BM2",
+  "category": "Energy",
+  "summary": "Read voltage and reported charge from your installed BM2 monitor over Wi-Fi. Select one Bluetooth address on the board.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Installed QUICKLYNKS BM2 12 V Bluetooth battery monitor\n- Your monitor’s Bluetooth MAC address",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. Find your monitor’s Bluetooth MAC address and disconnect the phone app. Open the Gate IP and enter that address. The Gate ignores all readings until you select a monitor.\n3. Hold BOOT on the running board while selecting Save or Clear. The board remembers the address across restarts. BOOT also opens Improv setup for one minute.\n\nUse a trusted LAN. Anyone on the network can read the page over HTTP.",
+  "restApi": "`GET /status` returns name, scanning, requiresAddress, filter and a sensors array. Entries expire after 60 seconds. Each includes mac, age_s, rssi_dBm and voltage_V and charge_percent. These are unauthenticated broadcasts. Verify readings with your monitor before relying on them.\n\n`POST /sensor` requires BOOT held down and the `X-OpenGate: 1` header. Send form data `mac=AA:BB:CC:DD:EE:FF` to save or `forget=1` to clear.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. With no address saved, confirm the list stays empty. Save your monitor’s address, compare voltage and reported charge with the app, then verify that clearing the address stops updates.\n2. Verify that changes without BOOT fail and a saved address survives restart. Move the sensor out of range and confirm it disappears from the page and API after 60 seconds. Bring it back and check for updates while polling over Wi-Fi.",
+  "sources": [
+    {
+      "label": "QUICKLYNKS BM2",
+      "url": "https://www.quicklynks.com/pro_show.php?id=159"
+    },
+    {
+      "label": "BM2 broadcast decoder and AES helper · Siftah",
+      "url": "https://github.com/Siftah/ha-bm2-battery-monitor/blob/9a1f41948306c08c3b87acc2f2103b71915a57d0/bt-monitor.yaml"
+    },
+    {
+      "label": "Original BM2 integration · Krystian Dużyński",
+      "url": "https://github.com/KrystianD/bm2-battery-monitor"
+    }
+  ]
+}

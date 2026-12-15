@@ -1,4 +1,6 @@
 esphome:
+  includes:
+    - ../../firmware/Improv/src/ImprovProtocol.h
   name: opengate-pm25
   name_add_mac_suffix: true
 esp32:
@@ -23,6 +25,7 @@ binary_sensor:
       inverted: true
 improv_serial:
   next_url: "http://{{ip_address}}/"
+opengate_improv:
 esp32_improv:
   authorizer: improv_authorize
   next_url: "http://{{ip_address}}/"
@@ -46,3 +49,7 @@ sensor:
   - platform: wifi_signal
     name: Wi-Fi signal
     update_interval: 60s
+
+external_components:
+  - source: ../../firmware/ESPHome
+    components: [opengate_improv]

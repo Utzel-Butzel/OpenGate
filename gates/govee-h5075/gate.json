@@ -1,0 +1,22 @@
+{
+  "id": "govee-h5075",
+  "name": "Govee H5075",
+  "category": "Environment",
+  "summary": "Check the H5075 display from your browser. Read live temperature, relative humidity and battery level over Wi-Fi.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Govee H5075 Bluetooth thermometer and hygrometer",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. Place the H5075 nearby and disconnect its phone app. The Gate requests scan responses and checks the H5075 model name.\n3. Open the Gate IP to see up to eight devices. To limit reception to one sensor, enter its Bluetooth MAC address. Hold BOOT on the running board while selecting Save or Clear. The board remembers the address across restarts. BOOT also opens Improv setup for one minute.\n\nUse a trusted LAN. Anyone on the network can read the page over HTTP.",
+  "restApi": "`GET /status` returns name, scanning, requiresAddress, filter and a sensors array. Entries expire after 60 seconds. Each includes mac, age_s, rssi_dBm and temperature_C, humidity_percent, battery_percent and sensor_error. When sensor_error is 1, the Gate omits temperature and humidity.\n\n`POST /sensor` requires BOOT held down and the `X-OpenGate: 1` header. Send form data `mac=AA:BB:CC:DD:EE:FF` to save or `forget=1` to clear.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare values with the LCD in Celsius. Check that nearby H5072 sensors stay off the list.\n2. Verify that changes without BOOT fail and a saved address survives restart. Move the sensor out of range and confirm it disappears from the page and API after 60 seconds. Bring it back and check for updates while polling over Wi-Fi.",
+  "sources": [
+    {
+      "label": "Govee H5075",
+      "url": "https://store.govee.com/products/govee-bluetooth-hygrometer-thermometer-h5075"
+    },
+    {
+      "label": "Govee BLE protocol · Bluetooth Devices",
+      "url": "https://github.com/Bluetooth-Devices/govee-ble/blob/3d0bd84b9bd90c71a399a0c77d6e85a4d79dbda6/src/govee_ble/parser.py"
+    }
+  ]
+}

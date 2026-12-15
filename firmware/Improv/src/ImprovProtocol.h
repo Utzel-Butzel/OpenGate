@@ -12,6 +12,35 @@ inline uint8_t checksum(const uint8_t *data, size_t length) {
 
 struct Credentials { char ssid[33]; char password[65]; };
 
+// BLE returns all visible networks in one length-prefixed RPC notification.
+// Reserve three bytes for ATT and three for the command, length and checksum.
+struct WifiList {
+  uint8_t bytes[258]{4, 0};
+  bool append(const char *ssid, const char *rssi, const char *auth, size_t mtu) {
+    size_t nameSize = strlen(ssid);
+    if (!nameSize || nameSize > 32) return false;
+    size_t size = bytes[1] + nameSize + strlen(rssi) + strlen(auth) + 3;
+    if (size > 255 || size + 6 > mtu) return false;
+    // The scan is strongest first. Keep only the first BSSID for each name.
+    for (size_t i = 2; i < size_t(bytes[1]) + 2;) {
+      if (bytes[i] == nameSize && !memcmp(bytes + i + 1, ssid, nameSize)) return false;
+      for (int field = 0; field < 3; ++field) i += 1 + bytes[i];
+    }
+    const char *fields[] = {ssid, rssi, auth};
+    for (auto field : fields) {
+      size_t length = strlen(field);
+      bytes[2 + bytes[1]] = length;
+      memcpy(bytes + 3 + bytes[1], field, length);
+      bytes[1] += 1 + length;
+    }
+    return true;
+  }
+  size_t finish() {
+    bytes[2 + bytes[1]] = checksum(bytes, 2 + bytes[1]);
+    return 3 + bytes[1];
+  }
+};
+
 inline bool decodeCredentials(const uint8_t *data, size_t length, Credentials &out) {
   if (length < 2) return false;
   size_t ssid = data[0];

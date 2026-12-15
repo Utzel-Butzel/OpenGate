@@ -17,7 +17,15 @@ constexpr char tscForm[] =
   "<form method='post' action='/print'><label>Text for one 50 &times; 25 mm label (3 mm gap) "
   "<input name='text' maxlength='28' required></label><button>Print label</button></form>";
 
-void printText(WebServer &http, Format format) {
+void printText(WebServer &http, Format format, bool api) {
+  auto error = [&](int code, const char *message) {
+    if (api) http.send(code, "application/json", String("{\"error\":\"") + message + "\"}");
+    else http.send(code, "text/plain", message);
+  };
+  if (api && http.header("X-OpenGate") != "1") {
+    error(403, "Expected X-OpenGate: 1");
+    return;
+  }
   String text = http.arg("text");
   bool receipt = format == Format::Receipt;
   if (receipt) {
@@ -25,7 +33,7 @@ void printText(WebServer &http, Format format) {
     text.replace("\r", "\n");
   }
   if (text.isEmpty() || text.length() > (receipt ? 480 : 28)) {
-    http.send(400, "text/plain", "Enter text within the length shown on the form.");
+    error(400, receipt ? "Expected 1 to 480 characters." : "Expected 1 to 28 characters.");
     return;
   }
   for (size_t i = 0; i < text.length(); ++i) {
@@ -33,14 +41,14 @@ void printText(WebServer &http, Format format) {
     if (receipt && c == '\n') continue;
     if (c < 32 || c > 126 || (format == Format::ZebraLabel && (c == '^' || c == '~')) ||
         (format == Format::TscLabel && (c == '"' || c == '\\'))) {
-      http.send(400, "text/plain", "Use printable ASCII text without printer command characters.");
+      error(400, "Use printable ASCII text without printer command characters.");
       return;
     }
   }
 
   String job;
   if (!job.reserve(text.length() + 100)) {
-    http.send(503, "text/plain", "Insufficient memory for this job.");
+    error(503, "Insufficient memory for this job.");
     return;
   }
   if (receipt) {
@@ -61,14 +69,20 @@ void printText(WebServer &http, Format format) {
   using RawUsbPrinter::SubmitResult;
   switch (RawUsbPrinter::submitJob(reinterpret_cast<const uint8_t *>(job.c_str()), job.length())) {
     case SubmitResult::Accepted:
-      http.sendHeader("Location", "/submitted");
-      http.send(303);
+      if (api) http.send(202, "application/json", "{\"accepted\":true}");
+      else {
+        http.sendHeader("Location", "/submitted");
+        http.send(303);
+      }
       break;
     case SubmitResult::Busy:
-      http.send(409, "text/plain", "A print job is active. Wait for it to finish.");
+      error(409, "A print job is active. Wait for it to finish.");
+      break;
+    case SubmitResult::TooLarge:
+      error(413, "Print job too large.");
       break;
     default:
-      http.send(503, "text/plain", RawUsbPrinter::status());
+      error(503, api ? "Printer unavailable." : RawUsbPrinter::status());
   }
 }
 }
@@ -78,7 +92,10 @@ void begin(Format format, const char *gateName, const char *ssid) {
                      format == Format::ZebraLabel ? zebraForm : tscForm;
   PrinterNetwork::begin(gateName, ssid, "opengate-local", form);
   WebServer &http = OpenGateBase::server();
-  http.on("/print", HTTP_POST, [format] { printText(OpenGateBase::server(), format); });
+  const char *headers[] = {"X-OpenGate"};
+  http.collectHeaders(headers, 1);
+  http.on("/print", HTTP_POST, [format] { printText(OpenGateBase::server(), format, false); });
+  http.on("/api/print", HTTP_POST, [format] { printText(OpenGateBase::server(), format, true); });
   http.on("/submitted", HTTP_GET, [] {
     OpenGateBase::server().send(200, "text/html",
       "<p>Job submitted to USB. Check the paper output.</p><a href='/'>Back to printer</a>");

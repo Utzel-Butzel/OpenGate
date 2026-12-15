@@ -3,11 +3,12 @@
   "name": "Roland F-20 Wireless MIDI",
   "category": "Music",
   "summary": "Play a software instrument from the F-20 over Bluetooth LE MIDI or send USB MIDI notes over Wi-Fi using RTP-MIDI.",
-  "hardware": "ESP32-S3 DevKitC-1, powered native USB host adapter, Roland F-20 and USB data cable",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Powered native USB host adapter\n- Roland F-20\n- USB data cable",
   "improv": true,
-  "version": "0.2.0",
-  "instructions": "Connect the piano’s USB COMPUTER port to the powered host adapter on native USB. Flash over the separate USB-to-UART port. For Bluetooth, select OpenGate-F20 in the music app’s Bluetooth MIDI device picker. For Wi-Fi, join OpenGate-F20-Setup with password opengate-local, open http://192.168.4.1 and save the home network. Find the board’s address in the router or the 115200 baud UART log. In macOS Audio MIDI Setup, create a network MIDI session and add that address on port 5004. This Gate carries short MIDI events including notes, velocity and sustain.",
-  "testPlan": "Record a scale and a chord into GarageBand over BLE. Check note releases, velocity and sustain pedal changes. Repeat via an RTP-MIDI session, unplug and reconnect USB, then replay the chord and check for stuck notes. Physical validation of the OpenGate build is pending.",
+  "version": "0.2.2",
+  "instructions": "1. Connect the piano’s USB COMPUTER port to the powered host adapter on native USB.\n2. Flash over the separate USB-to-UART port.\n\n#### Bluetooth MIDI\n\nFor **Bluetooth**, select `OpenGate-F20` in the music app’s Bluetooth MIDI device picker.\n\n#### Wi-Fi MIDI\n\n1. For **Wi-Fi**, join `OpenGate-F20-Setup` with password `opengate-local`, open `http://192.168.4.1` and save the home network.\n2. Find the board’s address in the router or the `115200` baud UART log.\n3. In **macOS** **Audio MIDI Setup**, create a network MIDI session and add that address on port `5004`.\n\nThis Gate carries short MIDI events including notes, velocity and sustain.",
+  "restApi": "`GET /api/status` returns JSON with `setup` and `wifi_configured`. The latter indicates saved Wi-Fi settings even if the network is out of reach.\n\nAvailable only while the Wi-Fi setup page is active.\n\n```sh\ncurl 'http://192.168.4.1/api/status'\n```",
+  "testPlan": "> Physical validation of the OpenGate build is pending.\n\n1. Record a scale and a chord into GarageBand over BLE.\n2. Check note releases, velocity and sustain pedal changes.\n3. Repeat via an RTP-MIDI session, unplug and reconnect USB, then replay the chord and check for stuck notes.",
   "sources": [
     {
       "label": "Saulo Veríssimo and Liam Jones · adapted Piano BLE Bridge transports · MIT",

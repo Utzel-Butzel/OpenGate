@@ -23,7 +23,7 @@
   list-style: none;
   counter-reset: step;
 }
-.steps li {
+.steps > li {
   counter-increment: step;
   background: white;
   border-radius: 16px;
@@ -52,7 +52,7 @@
   overflow-wrap: anywhere;
 }
 .steps h2,
-.after h2 {
+.accordion h2 {
   font-size: clamp(20px, 1.85vw, 26px);
   line-height: 1.2;
   letter-spacing: -0.035em;
@@ -85,12 +85,12 @@
 .body select,
 .body button {
   width: 100%;
+}
+.body select {
   min-height: 46px;
   font-weight: 700;
   font-size: 15px;
   color: var(--ink);
-}
-.body select {
   margin: 0;
   text-overflow: ellipsis;
 }
@@ -101,7 +101,7 @@
   font-weight: 700;
   color: var(--accent-ink);
 }
-.body details p {
+.body details > :is(p, div) {
   margin-top: 10px;
 }
 .body small {
@@ -109,10 +109,10 @@
   margin-top: 8px;
   text-align: center;
 }
-.after {
+.accordion {
   margin-top: 36px;
 }
-.after details {
+.accordion details {
   scroll-margin-top: 24px;
   background: white;
   border: 1px solid var(--line);
@@ -120,7 +120,7 @@
   margin-top: 12px;
   padding: 0 22px;
 }
-.after summary {
+.accordion summary {
   list-style: none;
   display: flex;
   align-items: center;
@@ -129,10 +129,10 @@
   font-weight: 700;
   padding: 19px 0;
 }
-.after summary::-webkit-details-marker {
+.accordion summary::-webkit-details-marker {
   display: none;
 }
-.after summary::after {
+.accordion summary::after {
   content: "";
   width: 8px;
   height: 8px;
@@ -142,10 +142,10 @@
   flex: none;
   margin: 0 4px 4px auto;
 }
-.after details[open] summary::after {
+.accordion details[open] summary::after {
   transform: rotate(225deg);
 }
-.after svg {
+.accordion svg {
   flex: none;
   fill: none;
   stroke: var(--accent-ink);
@@ -153,22 +153,92 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.after details > :is(p, div) {
+.accordion details > :is(p, div) {
   max-width: 720px;
   margin: 0 0 22px;
 }
-.after p {
+.accordion p {
   margin-top: 0;
   font-size: 15px;
   line-height: 1.6;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
+.transport {
+  display: flex;
+  width: min(100%, 340px);
+  margin-bottom: 16px;
+  padding: 4px;
+  gap: 4px;
+  background: var(--accent-pale);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.transport button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.transport button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+.transport button:hover:not(:disabled, [aria-pressed="true"]) {
+  background: var(--accent-soft);
+}
+.transport svg {
+  stroke: currentColor;
+}
+.networkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+.networkRow label {
+  flex: 1 1 230px;
+  min-width: 0;
+  margin: 0;
+}
+.networkRow :is(input, select) {
+  margin-bottom: 0;
+  height: 44px;
+}
+.networkRow button {
+  min-height: 44px;
+  color: var(--accent-ink);
+}
+.networkOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 10px 0 16px;
+}
+.networkOptions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.networkOptions button:hover {
+  text-decoration: underline;
+}
 @media (max-width: 900px) {
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }
-  .steps li {
+  .steps > li {
     display: grid;
     grid-template-columns: 39% minmax(0, 1fr);
     align-items: center;
@@ -183,7 +253,7 @@
   .heading p {
     margin-bottom: 0;
   }
-  .steps li {
+  .steps > li {
     display: block;
   }
   .picture {

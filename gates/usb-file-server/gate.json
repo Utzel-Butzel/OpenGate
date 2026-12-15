@@ -1,0 +1,22 @@
+{
+  "id": "usb-file-server",
+  "name": "USB Flash Drive to Wi-Fi",
+  "category": "Storage",
+  "summary": "Browse folders and download files from a FAT32 USB stick over Wi-Fi. Read-only access for one browser request at a time.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Powered native USB host adapter\n- USB Mass Storage stick with a FAT32 volume (reference Kingston DataTraveler Exodia 32 GB)",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. Connect a FAT32 stick to powered native USB and open the Gate IP. Refresh after inserting a drive.\n3. Follow a folder link or select a file to download. Wait until transfers finish before removing the stick. NTFS and exFAT are unsupported.\n\nAnyone who can reach the board can download files. Share only non-sensitive media on a private LAN.",
+  "restApi": "`GET /status` returns the mounted flag and drive status. `GET /?path=/reports` lists a directory as HTML. `GET /download?path=/reports/example.csv` streams a file. URL-encode paths. Paths are limited to 240 bytes.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Copy a known file, an empty file and a folder with spaces onto a test stick.\n2. Download the files and compare sizes and SHA-256 digests with the originals. Check parent navigation and verify a POST cannot modify files.\n3. Remove the drive and check that downloads fail. Reinsert it and reload the page.",
+  "sources": [
+    {
+      "label": "Espressif USB Mass Storage host · Apache 2.0",
+      "url": "https://github.com/espressif/esp-usb/tree/b20e7caccd52c9bc12921fc3e94c787bcf35c376/host/class/msc/usb_host_msc"
+    },
+    {
+      "label": "ESP-IDF example",
+      "url": "https://github.com/espressif/esp-idf/tree/v4.4.7/examples/peripherals/usb/host/msc"
+    }
+  ]
+}

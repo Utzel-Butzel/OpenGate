@@ -1,0 +1,26 @@
+{
+  "id": "elgato-stream-deck-mk2",
+  "name": "Elgato Stream Deck MK.2",
+  "category": "Controls",
+  "summary": "Assign local HTTP webhooks and MQTT messages to 15 USB keys. Add your own icons and show live ON/OFF feedback without a desktop app.",
+  "hardware": "- ESP32-S3 DevKitC-1 N8R8 or N16R8\n- Elgato Stream Deck MK.2, 15 keys, USB 0FD9:0080\n- Powered native USB OTG adapter and data cable\n- Optional MQTT broker on port 1883",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. Connect the MK.2 via powered native USB and open the Gate IP. Initialize the board’s dedicated icon storage if prompted. This erases the board’s icon partition.\n3. Select a key. Enter a label, optionally choose an image, then select HTTP POST for a local webhook or MQTT for a topic and payload. Hold BOOT when saving. Keys are numbered 1–15 from top left.\n4. For MQTT set the broker IPv4 address and credentials first. Publish `ON` or `OFF` to `opengate/deck/1/state` to change the first key’s indicator. Use retained messages to restore state on reconnect.\n\nUse a trusted LAN. HTTP and MQTT are unencrypted. Settings stay on the board. The Scissor model has a different USB ID.",
+  "restApi": "`GET /status` returns the USB and broker states, configured labels, key indicators and last action result. `POST /state` with header `X-OpenGate: 1` and form fields `key=1&state=ON` changes the indicator without triggering an action. Use OFF to clear it.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Set a test webhook, upload an icon, close the browser and press the key. Check that holding it sends just one POST.\n2. Assign an MQTT action, verify the payload and toggle its state topic. Confirm the green indicator.\n3. Power cycle, reconnect the deck and confirm icons and actions return. Check error reporting with the broker offline.",
+  "sources": [
+    {
+      "label": "Elgato Stream Deck Classic HID API",
+      "url": "https://docs.elgato.com/streamdeck/hid/stream-deck-classic/"
+    },
+    {
+      "label": "DeckKit · MK.2 display orientation and packet reference",
+      "url": "https://github.com/jangellx/DeckKit/tree/2198cfc99427bbd05d1b0ee334a9a52afceb81c0"
+    },
+    {
+      "label": "PubSubClient",
+      "url": "https://github.com/knolleary/pubsubclient"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tilt-hydrometer",
+  "name": "Tilt Hydrometer",
+  "category": "Kitchen",
+  "summary": "Track fermentation with live specific gravity and temperature from Tilt and Tilt Pro hydrometers. Identify the sender by color and Bluetooth address.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Tilt or Tilt Pro wireless hydrometer",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. Wake your Tilt and confirm the color in the Tilt app. The Gate displays raw measurements without app calibration or history.\n3. Open the Gate IP to see up to eight devices. To limit reception to one sensor, enter its Bluetooth MAC address. Hold BOOT on the running board while selecting Save or Clear. The board remembers the address across restarts. BOOT also opens Improv setup for one minute.\n\nUse a trusted LAN. Anyone on the network can read the page over HTTP.",
+  "restApi": "`GET /status` returns name, scanning, requiresAddress, filter and a sensors array. Entries expire after 60 seconds. Each includes mac, age_s, rssi_dBm and color, specific_gravity, temperature_C and temperature_F. The Gate scales Tilt Pro packets separately.\n\n`POST /sensor` requires BOOT held down and the `X-OpenGate: 1` header. Send form data `mac=AA:BB:CC:DD:EE:FF` to save or `forget=1` to clear.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare gravity, color and temperature to the uncalibrated app readings. Check both resolutions if available.\n2. Verify that changes without BOOT fail and a saved address survives restart. Move the sensor out of range and confirm it disappears from the page and API after 60 seconds. Bring it back and check for updates while polling over Wi-Fi.",
+  "sources": [
+    {
+      "label": "Tilt Hydrometer",
+      "url": "https://tilthydrometer.com/products/copy-of-tilt-floating-wireless-hydrometer-and-thermometer-for-brewing"
+    },
+    {
+      "label": "Tilt BLE protocol · Bluetooth Devices",
+      "url": "https://github.com/Bluetooth-Devices/tilt-ble/blob/6862f99f2e1a82f3a0280a33a25515a3938989b8/src/tilt_ble/parser.py"
+    }
+  ]
+}

@@ -9,10 +9,7 @@ export default async function Page() {
   return (
     <>
       <div className={"pagehead " + styles.heading}>
-        <div className="eyebrow">AI firmware workshop</div>
-        <h1>
-          Gate Studio<span>.</span>
-        </h1>
+        <h1>Create a new Connector</h1>
         <p className="lead">
           Build an ESP32-S3 integration with your own AI assistant. Test it on
           your bench and share it with the rest of us.

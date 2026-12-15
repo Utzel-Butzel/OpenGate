@@ -1,0 +1,26 @@
+{
+  "id": "victron-smartshunt",
+  "name": "Victron SmartShunt 500A/50mV",
+  "category": "Energy",
+  "summary": "Read battery voltage, current, state of charge and consumed amp-hours from Victron Bluetooth broadcasts.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Installed SmartShunt 500A/50mV with Instant Readout\n- VictronConnect and the device’s Bluetooth encryption data",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. In VictronConnect enable Instant Readout under Product info. Copy the Bluetooth MAC and 32-digit hexadecimal encryption key. Disconnect VictronConnect so broadcasts resume.\n3. Open the Gate IP, enter both fields, then hold BOOT while saving. The board stores these values locally. To erase them, hold BOOT and select Forget.\n\nUse a private LAN. HTTP is unencrypted and flash storage is local. No battery wiring is needed. Broadcasts are unauthenticated, so verify all readings with VictronConnect before relying on them.",
+  "restApi": "`GET /status` returns configuration and reception status. Fresh packets include voltage_V, current_A, soc_percent, consumed_Ah and alarm_bits. Unavailable fields are null. The response omits the key.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare readings against VictronConnect before disconnecting the app. Vary a load and check current polarity.\n2. Restart and confirm saved settings. Move the board out of range and verify readings disappear after 30 seconds. Verify Forget clears the pairing.",
+  "sources": [
+    {
+      "label": "Victron SmartShunt",
+      "url": "https://www.victronenergy.com/battery-monitors/smart-battery-shunt"
+    },
+    {
+      "label": "Bluetooth settings · Fabian Schmidt",
+      "url": "https://github.com/Fabian-Schmidt/esphome-victron_ble"
+    },
+    {
+      "label": "Battery monitor protocol reference",
+      "url": "https://github.com/keshavdv/victron-ble/tree/f7be68b5273605af0a6087477213ebc70a9b62cf"
+    }
+  ]
+}

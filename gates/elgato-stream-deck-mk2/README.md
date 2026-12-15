@@ -1,0 +1,3 @@
+The Gate implements the [Elgato Classic HID protocol](https://docs.elgato.com/streamdeck/hid/stream-deck-classic/) on the shared OpenGate USB transport. It targets PID 0080 with full-speed interrupt endpoints. The browser produces 72 × 72 JPEGs rotated 180 degrees for both indicator states. Configuration requires BOOT, and HTTP and MQTT are local plaintext services.
+
+A Home Assistant automation can use a webhook trigger with POST enabled, or subscribe to the configured MQTT topic. To send feedback, publish ON or OFF to opengate/deck/1/state for the first key. Indicator changes never execute the assigned action. MQTT uses QoS 0. Delayed presses older than three seconds are discarded.

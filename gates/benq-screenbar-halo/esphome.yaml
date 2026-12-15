@@ -1,4 +1,6 @@
 esphome:
+  includes:
+    - ../../firmware/Improv/src/ImprovProtocol.h
   name: opengate-halo
   name_add_mac_suffix: true
 esp32:
@@ -23,6 +25,7 @@ binary_sensor:
       inverted: true
 improv_serial:
   next_url: "http://{{ip_address}}/"
+opengate_improv:
 esp32_improv:
   authorizer: improv_authorize
   next_url: "http://{{ip_address}}/"
@@ -33,6 +36,8 @@ web_server:
   port: 80
   local: true
 external_components:
+  - source: ../../firmware/ESPHome
+    components: [opengate_improv]
   - source: components
     components: [halo_bridge]
 uart:

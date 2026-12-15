@@ -1,0 +1,26 @@
+{
+  "id": "ulanzi-d100h",
+  "name": "Ulanzi D100H Dial",
+  "category": "Controls",
+  "summary": "Turn the Bluetooth dial, press it or use any of seven keys to trigger local webhooks and MQTT messages. Switch tactile feedback on or off from your browser.",
+  "hardware": "- ESP32-S3-DevKitC-1 and a USB data cable for UART\n- Ulanzi D100H Dial (I003) with a free Bluetooth slot\n- Trusted 2.4 GHz Wi-Fi network\n- Optional local MQTT broker on port 1883",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash the board via UART, join Wi-Fi with Improv and open the board IP. Leave the dial disconnected from the computer. Close Ulanzi Studio.\n2. Select an unused Bluetooth slot with the button under the dial. Hold it for three seconds until the indicator flashes. Keep other D100H units out of pairing mode.\n3. Hold **BOOT** on the ESP32-S3 while selecting **Pair dial**. Release BOOT. The Gate scans for up to a minute and saves the first dial that answers the D100H handshake. Wait for **Connected**.\n4. Press a key or turn the dial and choose **Use last input**. Give each control its own private IPv4 HTTP URL or MQTT topic and broker address. Enter a fixed message and hold **BOOT** while saving. The board runs saved actions with the browser closed.\n5. Use the feedback button to switch the dial’s tactile steps on or off. Hold **BOOT** for each change. **Forget dial** removes the pairing and restarts the board. Rules stay saved.\n\n> Use a trusted LAN. HTTP and MQTT are unencrypted. BOOT also opens the Improv setup window. This build uses Bluetooth LE and the community-documented vendor protocol. It does not import desktop profiles or send keystrokes to a computer.",
+  "restApi": "- `GET /status` returns JSON with `bluetooth`, `paired`, `connected`, requested `haptic`, feedback `confirmed`, `last`, `sequence`, per-trigger `controls` (count and action type), `result`, dropped BLE events (`dropped`) and skipped actions (`missed`). Counters reset on boot. Subtract successive `cw` and `ccw` counts to measure motion.\n- Hold **BOOT** and send `X-OpenGate: 1` for all POST requests. Use form encoding. Missing authorization returns `403`.\n- `POST /pair` starts discovery (202, `{\"pairing\":true}`). Send `forget=1` to remove the saved dial (200, `{\"restarting\":true}`). A conflicting pairing state returns `409`.\n- `POST /haptic` accepts `enabled=1` or `enabled=0`. Check `confirmed` after the dial replies.\n- `POST /rule` accepts `trigger` (`key1`–`key7`, `press`, `cw` or `ccw`), `target` and `payload` (up to 160 bytes each). For a text/plain POST use a private IPv4 HTTP URL. For MQTT use a topic and include `broker` (private IPv4, port 1883), optionally `user` and `password`. Use `clear=1` with the trigger to delete its rule. Both settings endpoints return `{\"saved\":true}` or `400` for invalid input.\n\n```sh\ncurl http://GATE-IP/status\ncurl -H 'X-OpenGate: 1' -d 'trigger=cw&target=studio/level&broker=192.168.1.20&payload=up' http://GATE-IP/rule\n```",
+  "testPlan": "> Physical verification pending. Firmware revisions may differ in their Bluetooth name or vendor reports.\n\n1. Pair the dial and wait for **Connected**. Press each key once. Expect seven distinct names and one count per press, even when held. Press and release the dial and check for `press`.\n2. Turn slowly in each direction and check independent `cw` and `ccw` counts. Toggle tactile feedback and verify both the acknowledgement and the feel of the dial.\n3. Save a test webhook and an MQTT rule. Close the browser and verify the POST body and published payload. Try changing a rule without BOOT and expect `403`.\n4. Power-cycle the board and wake the dial. Verify reconnection and saved actions. Forget the dial and confirm the board waits for a new pairing.",
+  "sources": [
+    {
+      "label": "Ulanzi D100H Dial Creative Controller I003",
+      "url": "https://www.ulanzi.com/products/d100h-dial-creative-controller-i003"
+    },
+    {
+      "label": "HamDial v1.0.0 · BLE protocol and event codes (MIT)",
+      "url": "https://github.com/ftl/hamdial/tree/eaf5b13247e21de88502eff4521141b9f6976263"
+    },
+    {
+      "label": "PubSubClient",
+      "url": "https://github.com/knolleary/pubsubclient"
+    }
+  ]
+}

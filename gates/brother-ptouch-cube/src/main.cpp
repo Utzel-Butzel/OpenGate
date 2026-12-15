@@ -8,6 +8,7 @@ constexpr RawUsbPrinter::Model cubes[] = {
 
 void setup() {
   PrinterNetwork::begin("P-touch CUBE USB Bridge", "OpenGate-CUBE", "opengate-local");
+  PrinterNetwork::offerHttpPrint();
   RawUsbPrinter::beginModels(cubes, sizeof(cubes) / sizeof(cubes[0]));
 }
 void loop() {

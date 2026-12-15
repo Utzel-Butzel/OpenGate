@@ -37,6 +37,7 @@ struct Driver {
   void (*input)(const uint8_t *, size_t);
   void (*tick)();
   void (*offline)(const char *reason);
+  uint16_t outputBytes = 64;  // A HID report can span several USB packets.
 };
 
 void begin(const Driver &driver);

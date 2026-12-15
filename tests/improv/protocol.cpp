@@ -32,6 +32,29 @@ int main() {
   rpc.back() ^= 1;
   assert(feed(ble, rpc, false) == Frame::Invalid);
 
+  assert(feed(ble, {4,0,4}, false) == Frame::Complete);
+  WifiList empty;
+  assert(empty.finish() == 3 && empty.bytes[1] == 0 && empty.bytes[2] == 4);
+  WifiList networks;
+  assert(!networks.append("", "-10", "NO", 23));
+  assert(!networks.append("AP", "-40", "NO", 15));
+  assert(networks.append("AP", "-40", "NO", 16));
+  assert(!networks.append("AP", "-70", "WPA2", 261));
+  assert(!networks.append("Guest", "-80", "WPA2", 23));
+  assert(networks.append("Guest", "-80", "WPA2", 261));
+  Bytes expected{4,25,2,'A','P',3,'-','4','0',2,'N','O',
+                 5,'G','u','e','s','t',3,'-','8','0',4,'W','P','A','2'};
+  expected.push_back(checksum(expected.data(), expected.size()));
+  assert(networks.finish() == expected.size());
+  assert(!memcmp(networks.bytes, expected.data(), expected.size()));
+  WifiList maximumList;
+  for (char c = 'A'; c <= 'Q'; ++c) {
+    char name[] = {c,'e','s','t','s',0};
+    assert(maximumList.append(name, "-40", "WPA2", 261));
+  }
+  assert(!maximumList.append("X", "-50", "NO", 517));
+  assert(maximumList.finish() == 258);
+
   Bytes maximum{32};
   maximum.insert(maximum.end(), 32, 's');
   maximum.push_back(64);

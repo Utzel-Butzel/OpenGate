@@ -12,6 +12,7 @@ constexpr RawUsbPrinter::Model printers[] = {
 
 void setup() {
   PrinterNetwork::begin("Brother QL USB", "OpenGate-QL500", "opengate-local");
+  PrinterNetwork::offerHttpPrint();
   RawUsbPrinter::beginModels(printers, sizeof(printers) / sizeof(printers[0]));
 }
 void loop() {

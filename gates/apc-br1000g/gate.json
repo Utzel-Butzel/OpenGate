@@ -3,11 +3,12 @@
   "name": "APC Back-UPS BR1000G",
   "category": "Energy",
   "summary": "Read mains status, battery charge and remaining runtime from a USB UPS over Wi-Fi using Network UPS Tools.",
-  "hardware": "ESP32-S3 DevKitC-1, powered native USB host adapter, APC BR1000G and its APC USB data cable",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Powered native USB host adapter\n- APC BR1000G and its APC USB data cable",
   "improv": true,
-  "version": "0.2.0",
-  "instructions": "Power the ESP separately and connect the APC data cable to the powered native USB host port. Use the board’s USB-to-UART port for flashing. Join OpenGate-UPS with password opengate-local and enter your 2.4 GHz Wi-Fi at http://192.168.4.1. On the LAN run upsc ups@opengate-ups.local or use the DHCP address. In Home Assistant add Network UPS Tools, port 3493, with the credential fields empty. The Gate serves read-only monitoring.",
-  "testPlan": "Check upsc ups@opengate-ups.local for ups.status, battery.charge (%) and battery.runtime (seconds). During a controlled battery test with a noncritical load, compare OL and OB with the front panel. Restore mains and check OL. Unplug the USB data cable and verify that the client reports stale data. Reconnect and verify fresh readings. Physical validation of the OpenGate build is pending.",
+  "version": "0.2.2",
+  "instructions": "1. Use the board’s USB-to-UART port for flashing.\n2. Power the ESP separately and connect the APC data cable to the powered native USB host port.\n3. Join `OpenGate-UPS` with password `opengate-local` and enter your 2.4 GHz Wi-Fi at `http://192.168.4.1`.\n4. On the LAN run `upsc ups@opengate-ups.local` or use the DHCP address.\n5. In Home Assistant add Network UPS Tools, port `3493`, with the credential fields empty.\n\nThe Gate serves read-only monitoring.",
+  "restApi": "`GET /api/status` returns UPS data as JSON. Check `valid` before using `battery_pct` and `runtime_s`. Unavailable values are null. Use NUT for continuous monitoring.\n\nAvailable only while the Wi-Fi setup page is active.\n\n```sh\ncurl 'http://192.168.4.1/api/status'\n```",
+  "testPlan": "> Physical validation of the OpenGate build is pending.\n\n1. Check `upsc ups@opengate-ups.local` for `ups.status`, `battery.charge` (%) and `battery.runtime` (seconds).\n2. During a controlled battery test with a noncritical load, compare `OL` and `OB` with the front panel. Restore mains and check `OL`.\n3. Unplug the USB data cable and verify that the client reports stale data.\n4. Reconnect and verify fresh readings.",
   "sources": [
     {
       "label": "Driftah9 · USB HID driver and APC report decoding · MIT",

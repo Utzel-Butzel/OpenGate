@@ -22,15 +22,15 @@ function AssistantIcon({ name }) {
     return (
       <img
         alt=""
-        width="31"
-        height="31"
+        width="40"
+        height="40"
         src={"/images/assistants/" + icons[name] + ".svg"}
       />
     );
   return (
     <svg
-      width="31"
-      height="31"
+      width="40"
+      height="40"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -45,6 +45,7 @@ function AssistantIcon({ name }) {
 }
 const fallback = `Return a single valid JSON object as a .json file or plain JSON, with no extra fields. Use this exact structure, replacing each placeholder:
 {"gate":{"id":"lowercase-slug","name":"Product name","category":"Category","summary":"One sentence about the integration.","hardware":"Exact board, device and wiring requirements.","version":"0.1.0","instructions":"Detailed setup and first use.","testPlan":"Physical checks with expected results."},"source":"Complete Arduino C++ source with escaped newlines"}
+If the Gate serves a web page, also implement a local REST API for its data and actions. Add gate.restApi (12–3000 characters) with methods, paths, required headers, JSON responses and a curl example in Markdown. Include an API check in the test plan.
 Start the id with a letter, use lowercase ASCII letters, digits and single hyphens, max 64. Name 2–64 characters, category 2–40, summary 12–240, hardware 4–240, instructions 12–4000, testPlan 12–3000, source 65–32000. Use only bundled Arduino libraries on espressif32@6.12.0. Include setup() and loop(). Never claim a test you did not run.`;
 const workflow = `Use the OpenGate MCP tools. Read get_sdk_docs, search for similar Gates and follow the workflow. Review the source with me, validate, compile, fix errors and test with my permission if the hardware is connected. Ask before flashing or reading serial data. Export the draft with export_gate and give me its JSON path. If OpenGate tools are unavailable, tell me and use this fallback instead.
 `;
@@ -98,7 +99,7 @@ function Setup({ assistant }) {
     : "$HOME/Downloads/opengate.cjs";
   const registration = command + ' -- node "' + file + '"';
   return (
-    <details className={styles.setup}>
+    <details>
       <summary>Set up {assistant} for local testing</summary>
       {claude ? (
         <>
@@ -164,6 +165,17 @@ function Setup({ assistant }) {
   );
 }
 
+function StudioStep({ number, title, children }) {
+  return (
+    <section className="panel">
+      <h2>
+        <span>{number}</span> {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
 export function LocalStudio() {
   const [assistant, select] = useState(assistants[0]);
   const [device, describe] = useState("");
@@ -176,51 +188,49 @@ ${local ? workflow : ""}${fallback}
 
 ${contributionGuide}`;
   return (
-    <div className={"panel " + styles.builder}>
-      <h2>
-        <span>1</span> Choose your assistant
-      </h2>
-      <div className={styles.choices} role="group" aria-label="Assistant">
-        {assistants.map((name) => (
-          <button
-            key={name}
-            aria-pressed={name === assistant}
-            onClick={() => select(name)}
-          >
-            <AssistantIcon name={name} />
-            {name}
-          </button>
-        ))}
-      </div>
-      {local ? (
-        <Setup key={assistant} assistant={assistant} />
-      ) : (
-        <p>
-          Use any chat, including ChatGPT on the web. It can return a JSON
-          draft. Local tools are needed to compile and test on a board.
-        </p>
-      )}
-      <h2>
-        <span>2</span> Describe your device
-      </h2>
-      <textarea
-        aria-label="Device and desired behavior"
-        rows={4}
-        maxLength={4000}
-        value={device}
-        onChange={(e) => describe(e.target.value)}
-        placeholder="I have a USB barcode scanner. I want to send each scan to my phone over Wi-Fi…"
-      />
-      <div className={styles.row}>
-        <CopyButton primary value={prompt}>
-          Copy instructions
-        </CopyButton>
-        <details>
-          <summary>Preview prompt</summary>
-          <pre>{prompt}</pre>
-        </details>
-      </div>
-    </div>
+    <>
+      <StudioStep number={1} title="Choose your assistant">
+        <div className={styles.choices} role="group" aria-label="Assistant">
+          {assistants.map((name) => (
+            <button
+              key={name}
+              aria-pressed={name === assistant}
+              onClick={() => select(name)}
+            >
+              <AssistantIcon name={name} />
+              {name}
+            </button>
+          ))}
+        </div>
+        {local ? (
+          <Setup key={assistant} assistant={assistant} />
+        ) : (
+          <p>
+            Use any chat, including ChatGPT on the web. It can return a JSON
+            draft. Local tools are needed to compile and test on a board.
+          </p>
+        )}
+      </StudioStep>
+      <StudioStep number={2} title="Describe your device">
+        <textarea
+          aria-label="Device and desired behavior"
+          rows={4}
+          maxLength={4000}
+          value={device}
+          onChange={(e) => describe(e.target.value)}
+          placeholder="I have a USB barcode scanner. I want to send each scan to my phone over Wi-Fi…"
+        />
+        <div className={styles.row}>
+          <CopyButton primary value={prompt}>
+            Copy instructions
+          </CopyButton>
+          <details>
+            <summary>Preview prompt</summary>
+            <pre>{prompt}</pre>
+          </details>
+        </div>
+      </StudioStep>
+    </>
   );
 }
 
@@ -242,10 +252,7 @@ export function ImportDraft({ onImport, children }) {
     }
   }
   return (
-    <div className={styles.importer}>
-      <h2>
-        <span>3</span> Share your Gate
-      </h2>
+    <StudioStep number={3} title="Share your Gate">
       <p>
         Choose the JSON file from your assistant. OpenGate MCP saves it in the
         OpenGate folder in your home directory.
@@ -303,6 +310,6 @@ export function ImportDraft({ onImport, children }) {
         Review your files locally before sharing. You can also keep your Gate
         private.
       </p>
-    </div>
+    </StudioStep>
   );
 }

@@ -5,6 +5,7 @@
 
 void setup() {
   PrinterNetwork::begin("Brother HL-1110", "OpenGate-HL1110", "opengate-local");
+  PrinterNetwork::offerHttpPrint();
   RawUsbPrinter::begin(0x04f9, 0x0054);
 }
 

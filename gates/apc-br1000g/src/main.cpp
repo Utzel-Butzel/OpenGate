@@ -90,6 +90,17 @@ void setup() {
     Serial.begin(115200);
     ups_state_init(nullptr);
     ups_usb_hid_start();
+    wifi.setWebServerCallback([] {
+        wifi.server->on("/api/status", HTTP_GET, [] {
+            ups_state_t state{};
+            ups_state_snapshot(&state);
+            String json = String("{\"valid\":") + (state.valid ? "true" : "false") +
+                ",\"battery_pct\":" + (state.valid && state.battery_charge_valid ? String(state.battery_charge) : String("null")) +
+                ",\"runtime_s\":" + (state.valid && state.battery_runtime_valid ? String(state.battery_runtime_s) : String("null")) + "}";
+            wifi.server->sendHeader("Cache-Control", "no-store");
+            wifi.server->send(200, "application/json", json);
+        });
+    });
     wifi.setConfigPortalBlocking(false);
     wifi.setConnectTimeout(8);
     wifi.autoConnect("OpenGate-UPS", "opengate-local");

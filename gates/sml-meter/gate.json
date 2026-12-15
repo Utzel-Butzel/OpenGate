@@ -3,11 +3,12 @@
   "name": "SML Electricity Meter",
   "category": "Energy",
   "summary": "Publish imported energy, exported energy and active power from a meter’s optical SML output to a local MQTT broker.",
-  "hardware": "ESP32-S3 DevKitC-1, 3.3 V-compatible TTL infrared reading head and a 9600 baud SML meter. Representative meter: EMH eHZ Generation K.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- 3.3 V-compatible TTL infrared reading head\n- `9600` baud SML meter, such as the EMH eHZ Generation K",
   "improv": true,
-  "version": "0.2.0",
-  "instructions": "Place the receiver on the meter’s optical INFO port. Use a head with non-inverted 3.3 V UART output. Connect head TX to GPIO4, connect GND and power the head to its specification. Enable detailed INFO output using the meter instructions if needed. Join OpenGate-SML with password opengate-local and open http://192.168.4.1. In Configure WiFi enter the Wi-Fi and local MQTT broker details (plain MQTT, port 1883). Tap BOOT after startup to reopen setup. Subscribe to the topic printed on UART (opengate-sml-<MAC>/readings), or use the MQTT filter +/readings. Each valid telegram publishes JSON. Missing measurements appear as null.",
-  "testPlan": "Subscribe with mosquitto_sub -h BROKER -t \"+/readings\" -v. Compare import_kwh with OBIS 1.8.0 and active_w with 16.7.0. Export_kwh uses 2.8.0 when the meter provides it. Remove the optical head and confirm new publications stop. Reattach it and verify readings resume. Power-cycle the board and check MQTT reconnects using the saved settings. Physical validation of the OpenGate build is pending.",
+  "version": "0.2.2",
+  "instructions": "1. Place the receiver on the meter’s optical INFO port. Use a head with non-inverted 3.3 V UART output.\n2. Connect head TX to `GPIO4`, connect `GND` and power the head to its specification.\n3. Enable detailed INFO output using the meter instructions if needed.\n4. Join `OpenGate-SML` with password `opengate-local` and open `http://192.168.4.1`.\n5. In **Configure WiFi** enter the Wi-Fi and local MQTT broker details (plain MQTT, port `1883`). Tap **BOOT** after startup to reopen setup.\n6. Subscribe to the topic printed on UART (`opengate-sml-<MAC>/readings`), or use the MQTT filter `+/readings`.\n\nEach valid telegram publishes JSON. Missing measurements appear as `null`.",
+  "restApi": "`GET /api/status` returns `wifi_connected`, `broker_configured` and `mqtt_connected` as JSON. Meter readings are published over MQTT.\n\nAvailable only while the Wi-Fi setup page is active.\n\n```sh\ncurl 'http://192.168.4.1/api/status'\n```",
+  "testPlan": "> Physical validation of the OpenGate build is pending.\n\n1. Subscribe with `mosquitto_sub -h BROKER -t \"+/readings\" -v`.\n2. Compare `import_kwh` with OBIS `1.8.0` and `active_w` with `16.7.0`. `export_kwh` uses `2.8.0` when the meter provides it.\n3. Remove the optical head and confirm new publications stop. Reattach it and verify readings resume.\n4. Power-cycle the board and check MQTT reconnects using the saved settings.",
   "sources": [
     {
       "label": "Olliiiver · bundled SML Parser and CRC · LGPL-2.1-only",

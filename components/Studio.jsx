@@ -373,15 +373,12 @@ export default function Studio({ coverPrompt, options }) {
     <Routes options={options} route={route} choose={choose} disabled={busy} />
   );
   return (
-    <section className="split">
-      <div hidden={!!draft}>
+    <section className={draft ? "split" : undefined}>
+      <div className={styles.builder} hidden={!!draft}>
         <LocalStudio />
+        {!draft && <ImportDraft onImport={setDraft}>{routes}</ImportDraft>}
       </div>
-      {!draft ? (
-        <aside className={"side " + styles.review}>
-          <ImportDraft onImport={setDraft}>{routes}</ImportDraft>
-        </aside>
-      ) : (
+      {draft && (
         <>
           <div className={"panel " + styles.review}>
             <div className="eyebrow">Review your Gate</div>
@@ -406,6 +403,12 @@ export default function Studio({ coverPrompt, options }) {
               <br />
               {gate.instructions}
             </p>
+            {gate.restApi && (
+              <details>
+                <summary>REST API</summary>
+                <pre>{gate.restApi}</pre>
+              </details>
+            )}
             <p>
               <strong>Test plan</strong>
               <br />

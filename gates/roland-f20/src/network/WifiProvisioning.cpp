@@ -109,6 +109,11 @@ void WifiProvisioning::startSetupPortal()
 
     if (!portalStarted_) {
         webServer.on("/", [this]() { handleRoot(); });
+        webServer.on("/api/status", HTTP_GET, [this]() {
+            webServer.sendHeader("Cache-Control", "no-store");
+            webServer.send(200, "application/json", String("{\"setup\":true,\"wifi_configured\":") +
+                           (storedSsid_[0] ? "true" : "false") + "}");
+        });
         webServer.on("/save", HTTP_POST, [this]() { handleSave(); });
         webServer.on("/generate_204", [this]() { handleCaptiveProbe(); });
         webServer.on("/hotspot-detect.html", [this]() { handleCaptiveProbe(); });

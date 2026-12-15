@@ -3,11 +3,12 @@
   "name": "ESP3D 3D Printer",
   "category": "Printing",
   "summary": "Monitor nozzle and bed temperatures and send G-code to a Marlin-compatible printer over Wi-Fi. Includes the Marlin edition of ESP3D WebUI.",
-  "hardware": "ESP32-S3 DevKitC-1 and a Marlin-compatible 3D printer with an accessible TTL UART. Check the controller pinout and logic voltage. Cover example: Original Prusa i3 MK3S+.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Marlin-compatible 3D printer with an accessible TTL UART\n- Check the controller pinout and logic voltage. The cover shows the Original Prusa i3 MK3S+.",
   "improv": true,
-  "version": "0.2.0",
-  "instructions": "Power down both boards. Connect ESP GPIO18 (TX) to controller RX, GPIO17 (RX) to controller TX, and GND to GND. Use a level shifter for a 5 V UART. Power each board separately and disconnect other serial hosts. Flash the ESP32-S3 via its USB-to-UART port. On a fresh install, join ESP3D with password 12345678 and open http://192.168.0.1/. In ESP3D settings, select Marlin and match the controller baud rate (default 115200). Change the access point password before regular use. On an MK3S+ using the Einsy RPi header, enable RPi port in the printer settings.",
-  "testPlan": "With the machine idle, open the WebUI terminal and send M105. Look for a temperature report with T: and an acknowledgement. Repeat after restarting the bridge. This check requires no movement. Physical compatibility testing is pending.",
+  "version": "0.2.1",
+  "instructions": "1. **Power down both boards.** Connect ESP `GPIO18` (TX) to controller RX, `GPIO17` (RX) to controller TX, and `GND` to `GND`. Use a level shifter for a 5 V UART.\n2. Power each board separately and disconnect other serial hosts.\n3. Flash the ESP32-S3 via its USB-to-UART port.\n4. On a fresh install, join `ESP3D` with password `12345678` and open `http://192.168.0.1/`.\n5. In ESP3D settings, select Marlin and match the controller baud rate (default `115200`).\n6. **Change the access point password before regular use.**\n7. On an MK3S+ using the Einsy RPi header, enable **RPi port** in the printer settings.",
+  "restApi": "`GET /config?json=1` returns the ESP3D board configuration as JSON. The `data` array includes the serial baud rate and available memory. This request sends no machine commands.\n\nOn your LAN, replace `192.168.0.1` with the Gate’s address.\n\n```sh\ncurl 'http://192.168.0.1/config?json=1'\n```",
+  "testPlan": "> Physical compatibility testing is pending.\n\n1. With the machine idle, open the WebUI terminal and send `M105`.\n2. Look for a temperature report with `T:` and an acknowledgement.\n3. Repeat after restarting the bridge.\n\nThis check requires no movement.",
   "sources": [
     {
       "label": "ESP3D 3.1.3 firmware · Luc Lebosse (luc-github) and contributors",

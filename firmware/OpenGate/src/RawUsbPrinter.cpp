@@ -179,6 +179,11 @@ uint32_t connectionFor(uint16_t vendor, uint16_t product) {
              ? generation : 0;
 }
 
+uint32_t usbId() {
+  if (interfaceNumber < 0 || disconnected) return 0;
+  return (uint32_t(connectedVendor) << 16) | connectedProduct;
+}
+
 const Model *connectedModel() {
   return interfaceNumber >= 0 && !disconnected ? activeModel : nullptr;
 }

@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+import Arrow from "../components/Arrow";
+import FooterTagline from "../components/FooterTagline";
 import "@fontsource-variable/figtree";
 import "./style.css";
 import { homeMetadata, site } from "../lib/metadata.mjs";
@@ -45,9 +48,25 @@ export default function Layout({ children }) {
         </header>
         <main>{children}</main>
         <footer>
-          <Brand />
-          <span className="footer-tagline">Programmable hardware adapter</span>
-          <Link href="/gates">Explore Gates ↗</Link>
+          <section className="partners" aria-labelledby="partners-heading">
+            <h2 id="partners-heading">Brought to you by</h2>
+            <div className="partner-logos">
+              <a href="https://wirewire.de/">
+                <Image src="/images/partners/wirewire.svg" alt="wirewire" width={148} height={28} />
+              </a>
+              <a href="https://polyxo.de/">
+                <Image src="/images/partners/polyxo.svg" alt="Polyxo" width={126} height={36} />
+              </a>
+              <a href="https://paperlesspaper.de/">
+                <Image src="/images/partners/paperlesspaper.svg" alt="paperlesspaper" width={101} height={30} />
+              </a>
+            </div>
+          </section>
+          <div className="footer-links">
+            <Brand />
+            <FooterTagline />
+            <Link href="/gates">Explore Gates <Arrow /></Link>
+          </div>
         </footer>
       </body>
     </html>

@@ -9,7 +9,7 @@ await mkdir(output, { recursive: true });
 const skill = await readFile("mcp/SKILL.md", "utf8");
 const catalog = await Promise.all(
   getGates().map(
-    async ({ id, name, category, summary, hardware, devices, sources }) => {
+    async ({ id, name, category, summary, hardware, devices, sources, restApi }) => {
       const base = "gates/" + id + "/";
       const source = await readFile(base + "src/main.cpp", "utf8").catch(
         (error) => {
@@ -23,6 +23,7 @@ const catalog = await Promise.all(
         category,
         summary,
         hardware,
+        restApi,
         models: devices?.map((d) => d.name),
         sources,
         source,

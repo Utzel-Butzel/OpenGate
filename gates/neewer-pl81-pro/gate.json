@@ -1,0 +1,26 @@
+{
+  "id": "neewer-pl81-pro",
+  "name": "NEEWER PL81 PRO",
+  "category": "Lighting",
+  "summary": "Set brightness and color temperature over a direct USB data cable. The web page and REST API also show changes made on the light itself.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- NEEWER PL81 PRO with CH340 (`1a86:7523`)\n- USB-A to USB-C data cable\n- Powered USB host adapter providing 5 V / 2 A to the panel without backfeeding the board",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash through USB-to-UART and use Improv to join a trusted 2.4 GHz network. Open the Gate’s IP address in a browser.\n2. Connect one PL81 PRO to the native USB port through the powered host adapter. Use a direct data path without a hub. Supply the panel separately through the adapter.\n3. Switch the light on and turn its brightness dial one step. Repeat after reconnecting or restarting the Gate. Other devices share this USB ID, so the Gate waits for a valid light report before enabling control.\n4. Choose brightness and color temperature, then select **Apply**. The panel has 19 temperature steps. A brightness of 0% darkens the panel while USB stays powered.\n\n> Only the PL81 PRO USB protocol is supported. The standard PL81 and wireless USB transmitters are outside this profile.",
+  "restApi": "`GET /status` returns the USB state and the last settings reported by the light, for example `{\"state\":\"Ready\",\"ready\":true,\"brightness\":10,\"kelvin\":4950}`. Both numbers are null until the first valid report.\n\n`POST /api/light` requires `X-OpenGate: 1` and two integer form fields, `brightness` (0–100) and `kelvin` (2900–7000, rounded to the nearest step). Replace `GATE-IP` with the board address.\n\n```sh\ncurl -X POST -H 'X-OpenGate: 1' -d 'brightness=10&kelvin=4950' 'http://GATE-IP/api/light'\n```\n\nA matching USB report returns `200` with the status JSON. Invalid values return `400`, a missing or incorrect header returns `403`, and an unavailable light returns `503`. A `504` means no matching reply arrived in time. Check the light before retrying.",
+  "testPlan": "> OpenGate hardware verification pending. The USB commands were independently tested on a PL81-Pro-1260740.\n\n1. Check that the page disables writes before the first dial change. Turn the dial and compare the reported brightness with the light.\n2. Send the example request. Verify 10% brightness at the middle temperature step, then try 2900 K and 7000 K. Check the warm and cool endpoints visually.\n3. Set brightness to 0%, then restore it. Check that changes at the dial appear on the page.\n4. Omit the header or submit 101%. Neither request should change the lamp. Unplug during a request and confirm the readings clear and no command is replayed on reconnect.",
+  "sources": [
+    {
+      "label": "NEEWER PL81 PRO specifications and computer control",
+      "url": "https://neewer.com/products/neewer-pl81-pro-professional-led-streaming-light-66602998"
+    },
+    {
+      "label": "m-rk · PL81 Pro USB serial captures and control protocol",
+      "url": "https://github.com/m-rk/neewer-usb-control/blob/main/RESEARCH.md"
+    },
+    {
+      "label": "Linux CH340 serial configuration",
+      "url": "https://github.com/torvalds/linux/blob/master/drivers/usb/serial/ch341.c"
+    }
+  ]
+}

@@ -66,9 +66,12 @@ class WiFiServer {
  public:
   inline static std::deque<std::shared_ptr<Socket>> incoming;
   explicit WiFiServer(uint16_t) {}
-  void begin() {}
-  void end() {}
+  bool listening = false;
+  explicit operator bool() const { return listening; }
+  void begin() { listening = true; }
+  void end() { listening = false; }
   void setNoDelay(bool) {}
+  WiFiClient accept() { return available(); }
   WiFiClient available() { if(incoming.empty())return {};auto p=incoming.front();incoming.pop_front();return WiFiClient(p); }
 };
 

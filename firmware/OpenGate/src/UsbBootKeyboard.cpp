@@ -10,7 +10,10 @@ usb_device_handle_t device;
 usb_transfer_t *control, *input;
 uint8_t iface, endpoint;
 int packetSize;
-bool claimed, gone, pending;
+bool claimed, gone, pending, mouse, boot;
+const MouseSupport *support;
+constexpr size_t maxDescriptor = 1024;
+const char *waiting() { return support ? "Waiting for keyboard or mouse" : "Waiting for USB scanner"; }
 std::atomic<const char *> message{"Waiting for USB scanner"};
 void (*report)(const uint8_t *);
 void (*reset)();
@@ -20,13 +23,14 @@ void inputDone(usb_transfer_t *t) {
   pending = false;
   if (gone || t->status != USB_TRANSFER_STATUS_COMPLETED) {
     reset();
-    message = "USB interrupted; reconnect scanner";
+    message = "USB interrupted. Reconnect device.";
     return;
   }
-  if (t->actual_num_bytes == 8) report(t->data_buffer);
+  if (mouse && t->actual_num_bytes > 0) support->input(t->data_buffer, t->actual_num_bytes, boot);
+  else if (!mouse && t->actual_num_bytes == 8) report(t->data_buffer);
   else if (t->actual_num_bytes) {
     reset();
-    message = "Unexpected HID report; check scanner mode";
+    message = "Unexpected HID report";
     return;
   }
   submitInput();
@@ -36,16 +40,47 @@ void submitInput() {
   input->bEndpointAddress = endpoint;
   input->num_bytes = packetSize;
   pending = usb_host_transfer_submit(input) == ESP_OK;
-  if (!pending) { reset(); message = "USB read failed; reconnect scanner"; }
+  if (!pending) { reset(); message = "USB read failed. Reconnect device."; }
 }
 void protocolDone(usb_transfer_t *t) {
   pending = false;
   if (gone || t->status != USB_TRANSFER_STATUS_COMPLETED) {
-    message = "USB boot keyboard mode unavailable";
+    message = "USB HID protocol unavailable";
     return;
   }
-  message = "USB scanner connected";
+  message = !support ? "USB scanner connected" : mouse ? "Mouse connected" : "Keyboard connected";
+  if (support) support->ready(mouse, boot);
   submitInput();
+}
+void setProtocol(bool useBoot) {
+  boot = useBoot;
+  const uint8_t setup[] = {0x21, 0x0b, uint8_t(!boot), 0, iface, 0, 0, 0};
+  memcpy(control->data_buffer, setup, sizeof(setup));
+  control->callback = protocolDone;
+  control->num_bytes = sizeof(setup);
+  pending = usb_host_transfer_submit_control(client, control) == ESP_OK;
+  if (!pending) message = "USB setup failed. Reconnect device.";
+}
+void descriptorDone(usb_transfer_t *t) {
+  pending = false;
+  if (gone) return;
+  bool parsed = t->status == USB_TRANSFER_STATUS_COMPLETED && t->actual_num_bytes == t->num_bytes &&
+                support->configure(t->data_buffer + 8, t->actual_num_bytes - 8);
+  setProtocol(!parsed);
+}
+void configure(uint16_t length) {
+  control->device_handle = device;
+  control->bEndpointAddress = 0;
+  if (mouse && length && length <= maxDescriptor) {
+    // In report mode the mouse can describe a wheel and non-byte-aligned axes.
+    const uint8_t setup[] = {0x81, 6, 0, 0x22, iface, 0, uint8_t(length), uint8_t(length >> 8)};
+    memcpy(control->data_buffer, setup, sizeof(setup));
+    control->callback = descriptorDone;
+    control->num_bytes = sizeof(setup) + length;
+    pending = usb_host_transfer_submit_control(client, control) == ESP_OK;
+    if (pending) return;
+  }
+  setProtocol(true);
 }
 void closeDevice() {
   reset();
@@ -60,34 +95,31 @@ void attach(uint8_t address) {
   if (usb_host_get_active_config_descriptor(device, &config) == ESP_OK) {
     const auto *p = reinterpret_cast<const uint8_t *>(config);
     const auto *end = p + config->wTotalLength;
-    bool keyboard = false;
+    bool matches = false;
+    uint16_t length = 0;
     while (end - p >= 2 && p[0] >= 2 && p[0] <= end - p) {
       if (p[1] == USB_B_DESCRIPTOR_TYPE_INTERFACE) {
-        keyboard = p[0] >= 9 && p[3] == 0 && p[5] == 3 && p[6] == 1 && p[7] == 1;
-        if (keyboard) iface = p[2];
+        matches = p[0] >= 9 && p[3] == 0 && p[5] == 3 && p[6] == 1 &&
+                  (p[7] == 1 || (support && p[7] == 2));
+        if (matches) { iface = p[2]; mouse = p[7] == 2; length = 0; }
       }
-      if (keyboard && p[1] == USB_B_DESCRIPTOR_TYPE_ENDPOINT && p[0] >= 7 &&
-          (p[2] & 0x80) && (p[3] & 3) == 3) {
+      if (matches && p[1] == 0x21 && p[0] >= 9 && p[5] && p[6] == 0x22)
+        length = p[7] | (p[8] << 8);
+      if (matches && p[1] == USB_B_DESCRIPTOR_TYPE_ENDPOINT && p[0] >= 7 &&
+          (p[2] & 0x80) && (p[2] & 15) && (p[3] & 3) == 3) {
         packetSize = p[4] | (p[5] << 8);
-        if (packetSize >= 8 && packetSize <= 64 &&
+        if (packetSize >= (mouse ? 3 : 8) && packetSize <= 64 &&
             usb_host_interface_claim(client, device, iface, 0) == ESP_OK) {
           claimed = true;
           endpoint = p[2];
-          // HID SET_PROTOCOL(Boot) targets this interface independently of its report descriptor.
-          const uint8_t setup[] = {0x21, 0x0b, 0, 0, iface, 0, 0, 0};
-          memcpy(control->data_buffer, setup, sizeof(setup));
-          control->device_handle = device;
-          control->bEndpointAddress = 0;
-          control->num_bytes = sizeof(setup);
-          pending = usb_host_transfer_submit_control(client, control) == ESP_OK;
-          if (!pending) message = "USB setup failed; reconnect scanner";
+          configure(length);
           return;
         }
       }
       p += p[0];
     }
   }
-  message = "Select USB Keyboard (PC) on the scanner";
+  message = support ? "Unsupported USB device" : "Select USB Keyboard (PC) on the scanner";
   closeDevice();
 }
 void event(const usb_host_client_event_msg_t *e, void *) {
@@ -102,7 +134,7 @@ void reader(void *) {
     usb_host_client_handle_events(client, portMAX_DELAY);
     if (gone && !pending) {
       closeDevice();
-      message = "Waiting for USB scanner";
+      message = waiting();
       uint8_t found[8]; int count = 0;
       if (usb_host_device_addr_list_fill(sizeof(found), found, &count) == ESP_OK)
         for (int i = 0; i < count && !device; ++i) attach(found[i]);
@@ -110,7 +142,9 @@ void reader(void *) {
   }
 }
 }
-void begin(void (*onReport)(const uint8_t *), void (*onReset)()) {
+void begin(void (*onReport)(const uint8_t *), void (*onReset)(), const MouseSupport *mouseSupport) {
+  support = mouseSupport;
+  message = waiting();
   report = onReport; reset = onReset;
   usb_host_config_t cfg{};
   cfg.intr_flags = ESP_INTR_FLAG_LEVEL1;
@@ -118,11 +152,11 @@ void begin(void (*onReport)(const uint8_t *), void (*onReset)()) {
   usb_host_client_config_t cc{};
   cc.max_num_event_msg = 8; cc.async.client_event_callback = event;
   ESP_ERROR_CHECK(usb_host_client_register(&cc, &client));
-  ESP_ERROR_CHECK(usb_host_transfer_alloc(8, 0, &control));
+  ESP_ERROR_CHECK(usb_host_transfer_alloc(support ? maxDescriptor + 8 : 8, 0, &control));
   ESP_ERROR_CHECK(usb_host_transfer_alloc(64, 0, &input));
-  control->callback = protocolDone; input->callback = inputDone;
+  input->callback = inputDone;
   ESP_ERROR_CHECK(xTaskCreate(daemon,"usb-host",4096,nullptr,4,nullptr) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
-  ESP_ERROR_CHECK(xTaskCreate(reader,"usb-scanner",6144,nullptr,3,nullptr) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
+  ESP_ERROR_CHECK(xTaskCreate(reader,"usb-hid",support ? 8192 : 6144,nullptr,3,nullptr) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
 }
 const char *status() { return message.load(); }
 }

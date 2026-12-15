@@ -1,0 +1,22 @@
+{
+  "id": "jura-e8",
+  "name": "JURA E8 Coffee Monitor",
+  "category": "Kitchen",
+  "summary": "Read machine status, current drink, product counts and maintenance statistics through the E8 service port.",
+  "hardware": "- ESP32-S3 DevKitC-1\n- JURA E8 with EF533M controller (reference firmware V02.09)\n- External service plug and suitable 5 V to 3.3 V UART level interface\n- Separate USB supply",
+  "improv": true,
+  "version": "0.1.0",
+  "instructions": "1. Flash via USB-to-UART and provision a trusted 2.4 GHz LAN through Improv.\n2. Power down both devices. Use the external service connector only. Check the connector pinout against the linked guide. Leave machine power pins disconnected.\n3. Connect machine TX through the level interface to GPIO5 (RX), GPIO4 (TX) to machine RX through the matching interface and common signal ground. Never apply 5 V to the board inputs.\n4. Power up and open the Gate IP. Allow time for identification and the first statistics poll. The E8 name covers multiple controller versions. Verify EF533 on the page.\n\nThis monitor offers no remote dispensing or power controls.",
+  "restApi": "`GET /status` returns connection state, detected profile, status, drink and counters. Missing readings are omitted. Counts refresh on connection and periodically.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Confirm the detected controller and compare status with the machine display.\n2. Prepare a drink at the machine. Check that the drink appears and its count increases within two minutes.\n3. Power down the E8 and confirm offline status after the polling timeout.",
+  "sources": [
+    {
+      "label": "Jura Native · controller and profile data (MIT)",
+      "url": "https://github.com/tiaanv/jura/tree/2d978f4df12de383ab8a88221cc43eda937ca7f6"
+    },
+    {
+      "label": "Service connector and voltage levels · use the OpenGate pins above",
+      "url": "https://github.com/tiaanv/jura/blob/main/docs/hardware.md"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+const bluetooth = "M5 6l14 12-7 5V1l7 5L5 18";
+const usb = "M12 21V3l-3 3m3-3 3 3m-3 10-6-4V9m6 5 6-4V8M5 8h2v2H5zM17 6h2v2h-2z";
+const terminal = "M4 5l7 7-7 7m9 0h8";
+export const technologyIcons = {
+  USB: usb,
+  GPIO: "M3 9h18v6H3zM6 4v5m6-5v5m6-5v5M6 15v5m6-5v5m6-5v5",
+  UART: "M2 16h4V8h4v8h4V8h4v8h4",
+  "RS-485": "M2 6h5l10 12h5M2 18h5L17 6h5",
+  "ESP32-S3": "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+  "Wi-Fi": "M2 8a16 16 0 0 1 20 0M5.5 12a11 11 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 20h.01",
+  "Web app": "M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM2 9h20M6 6h.01M10 6h.01",
+  "REST API": "M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18",
+  Bonjour: "M12 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4M7.8 7.8a6 6 0 0 0 0 8.4m8.4 0a6 6 0 0 0 0-8.4M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14",
+  IPP: "M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1",
+  AirPrint: "M5 17H3V4h18v13h-2M6 21l6-8 6 8z",
+  RAW: "M4 3h10l6 6v12H4zM14 3v6h6M8 15h8m-3-3 3 3-3 3",
+  "LPR/LPD": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+  "Home Assistant": "M2 11l10-9 10 9M5 9v12h14V9M12 21V10m-4 3 4 4 4-4",
+  "USB/IP": usb,
+  NUT: "M2 6h18v12H2zM22 10v4M12 3l-5 10h7l-4 8",
+  NibeGW: "M3 19V9l9-7 9 7v10M8 10v7m4-7v7m4-7v7",
+  "BLE MIDI": bluetooth,
+  "Bluetooth LE": bluetooth,
+  "RTP-MIDI": "M9 18V5l12-2v13M9 9l12-2M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3",
+  WAV: "M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-8v2",
+  MJPEG: "M2 5h14v14H2zM16 10l6-4v12l-6-4",
+  MQTT: "M4 20h.1M3 15a6 6 0 0 1 6 6M3 9a12 12 0 0 1 12 12M3 3a18 18 0 0 1 18 18",
+  TCP: "M2 4h8v6H2zM14 14h8v6h-8zM6 10v7h5m7-3V7h-5",
+  Telnet: terminal,
+  WebSocket: "M3 8h18l-5-5m5 13H3l5 5",
+  Webhooks: "M9 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M2 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0m14 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M6.5 15.4l4-6.8m3 0 4 6.8M8 18h8",
+};

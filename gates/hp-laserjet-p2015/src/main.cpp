@@ -25,6 +25,7 @@ void setup() {
   PrinterNetwork::begin("HP LaserJet P2015", "OpenGate-P2015", "opengate-local",
                         "<p>IPP port 631 &middot; /ipp/print &middot; A4 monochrome</p>"
                         "<p><a href='/printer.mobileconfig'>Optional Apple printer profile</a></p>");
+  PrinterNetwork::offerHttpPrint();
   RawUsbPrinter::begin(0x03f0, 0x3817);
   P2015Print::begin(false);
   uint8_t mac[6];

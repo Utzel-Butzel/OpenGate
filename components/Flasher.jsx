@@ -1,7 +1,10 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Arrow from "./Arrow";
+import { TechnologyBadges } from "./GateTechnologies";
 import GateCover from "./GateCover";
+import GateMarkdown from "./GateMarkdown";
 import styles from "./Flasher.module.css";
 import ImprovSetup from "./ImprovSetup";
 
@@ -66,11 +69,12 @@ export default function Flasher({ gates, initial }) {
                 </option>
               ))}
             </select>
+            <TechnologyBadges technologies={gate.technologies} />
             <details>
               <summary>Required hardware</summary>
-              <p>{gate.hardware}</p>
+              <GateMarkdown>{gate.hardware}</GateMarkdown>
               {gate.devices && <p>{gate.devices.map(device => device.name).join(" · ")}</p>}
-              <p>{gate.summary}</p>
+              <p><GateMarkdown inline>{gate.summary}</GateMarkdown></p>
             </details>
           </div>
         </li>
@@ -87,8 +91,9 @@ export default function Flasher({ gates, initial }) {
           <div className={styles.body}>
             <h2>Connect via USB</h2>
             <p>
-              Connect your computer to the port marked <strong>UART</strong> on
+              Connect your computer to the port marked <strong>{id === "usb-power-switch" ? "COM" : "UART"}</strong> on
               the board with a <strong>USB data cable</strong>.
+              {id === "usb-power-switch" && <> Leave USB empty and the USB-OTG jumper open.</>}
             </p>
             <details>
               <summary>Board not found?</summary>
@@ -118,10 +123,7 @@ export default function Flasher({ gates, initial }) {
             ) : (
               <esp-web-install-button key={id} manifest={gate.manifest}>
                 <button className="btn primary" slot="activate">
-                  Connect &amp; flash
-                  <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M3 10h14m-6-6 6 6-6 6" />
-                  </svg>
+                  Connect &amp; flash <Arrow />
                 </button>
               </esp-web-install-button>
             )}
@@ -129,7 +131,7 @@ export default function Flasher({ gates, initial }) {
           </div>
         </li>
       </ol>
-      <section className={styles.after} key={id}>
+      <section className={styles.accordion} key={id}>
         <h2>After flashing</h2>
         {gate.improv && (
           <details id="wifi" ref={wifi}>
@@ -150,7 +152,7 @@ export default function Flasher({ gates, initial }) {
             </svg>
             {gate.name} setup
           </summary>
-          <p>{gate.instructions}</p>
+          <GateMarkdown>{gate.instructions}</GateMarkdown>
         </details>
       </section>
     </>

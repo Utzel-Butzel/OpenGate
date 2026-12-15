@@ -3,9 +3,10 @@
   "name": "Bench Counter",
   "category": "Workshop",
   "summary": "Count foot-switch presses at a packing bench and read the running total from a browser.",
-  "hardware": "ESP32-S3 DevKitC-1 and a normally open foot switch",
+  "hardware": "- ESP32-S3 DevKitC-1\n- Normally open foot switch",
   "improv": true,
-  "version": "0.2.0",
-  "instructions": "Connect a dry-contact foot switch between GPIO4 and GND. Join OpenGate-Counter with password count-local. Open http://192.168.4.1 to see the count. The count resets on power-up.",
-  "testPlan": "Press and release the pedal five times. Confirm the page shows five presses and holding the pedal down counts only once."
+  "version": "0.2.2",
+  "instructions": "1. Connect a dry-contact foot switch between `GPIO4` and `GND`.\n2. Join `OpenGate-Counter` with password `count-local`.\n3. Open `http://192.168.4.1` to see the count.\n\nThe count resets on power-up.",
+  "restApi": "`GET /count` returns the number of pedal presses since startup as JSON. Reading the count leaves it unchanged.\n\nOn your LAN, replace `192.168.4.1` with the Gate’s address.\n\n```sh\ncurl 'http://192.168.4.1/count'\n```\n\nAfter five presses the response is `{\"count\":5}`.",
+  "testPlan": "1. Press and release the pedal five times. Confirm the page shows **5**.\n2. Open the REST API link and verify that `count` is `5`. Refresh the response to confirm that reading it leaves the count unchanged.\n3. Hold the pedal down. The count should increase only once."
 }

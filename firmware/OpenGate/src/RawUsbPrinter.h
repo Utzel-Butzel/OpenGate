@@ -16,6 +16,8 @@ void beginModels(const Model *models, size_t count);
 void begin(uint16_t vendorId = 0, uint16_t productId = 0);
 void poll();
 const Model *connectedModel();
+// VID in the upper 16 bits, PID in the lower 16. Zero when detached.
+uint32_t usbId();
 // Nonzero attachment generation for this USB VID/PID on a claimed interface.
 uint32_t connectionFor(uint16_t vendor, uint16_t product);
 const char *status();

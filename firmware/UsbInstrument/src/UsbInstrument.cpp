@@ -39,7 +39,7 @@ void attach(uint8_t addr) {
   }
   port = findPort(reinterpret_cast<const uint8_t *>(cfg), cfg->wTotalLength, driver.iface, driver.serial);
   if (!driver.accept(d->idVendor, d->idProduct) || !port.input ||
-      (driver.serial && !port.output) || (!driver.serial && port.size < 5)) {
+      ((driver.serial || driver.outputBytes > 64) && !port.output) || (!driver.serial && port.size < 5)) {
     fail("Unsupported USB device");
     return;
   }
@@ -98,7 +98,7 @@ void begin(const Driver &profile) {
   cc.async.client_event_callback = event;
   ESP_ERROR_CHECK(usb_host_client_register(&cc, &client));
   in = allocate(64);
-  out = allocate(64);
+  out = allocate(driver.outputBytes);
   setup = allocate(16);
   ESP_ERROR_CHECK(xTaskCreate(daemon, "usb-host", 4096, nullptr, 4, nullptr) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
   ESP_ERROR_CHECK(xTaskCreate(run, "instrument", 6144, nullptr, 3, nullptr) == pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
@@ -117,7 +117,7 @@ void read() {
 }
 
 void write(const uint8_t *bytes, size_t n) {
-  if (failed || sending || !n || n > 64) return;
+  if (failed || sending || !n || n > driver.outputBytes) return;
   out->device_handle = device;
   out->bEndpointAddress = port.output;
   out->num_bytes = n;

@@ -1,12 +1,38 @@
 import Link from "next/link";
 import Image from "next/image";
+import Arrow from "../components/Arrow";
+import { Icon as TechnologyIcon } from "../components/GateTechnologies";
 import LabelPrinter from "../components/LabelPrinter";
 import usbPrinter from "../public/images/usb-printer-cutout.webp";
 import qlPrinter from "../public/images/ql-printer-cutout.webp";
+import wifiPrinting from "../public/images/wifi-usb-printing.webp";
+
+const connections = [
+  ["USB", "Wi-Fi"],
+  ["Bluetooth LE", "Wi-Fi"],
+  ["GPIO", "Wi-Fi"],
+  ["GPIO", "Bluetooth LE"],
+];
+
+function ConnectionLabel({ label }) {
+  return (
+    <span>
+      <TechnologyIcon label={label} />
+      {label === "Bluetooth LE" ? (
+        <>
+          <span className="bluetooth-name">Bluetooth LE</span>
+          <abbr title="Bluetooth Low Energy">BLE</abbr>
+        </>
+      ) : label}
+    </span>
+  );
+}
 
 const useCases = [
   {
     title: "Give a USB printer Wi-Fi",
+    device: "usb-printer",
+    speech: "Thanks for not throwing me away!",
     image: usbPrinter,
     alt: "An OpenGate adapter beside a laser printer with a page in the output tray",
     description: "Plug the printer into the board’s powered USB host port. Add it as a network printer on your computer, then print over Wi-Fi with its usual driver.",
@@ -15,6 +41,8 @@ const useCases = [
   },
   {
     title: "Count boxes with a foot switch",
+    device: "foot-switch",
+    speech: "Every step counts now!",
     image: "/images/foot-switch-cutout.webp",
     alt: "A foot pedal connected to OpenGate beside a sealed parcel",
     description: "Wire a foot switch to the board and open the counter in a browser. Tap the pedal as you seal each box. The total goes up by one, even if you hold the pedal down.",
@@ -23,6 +51,8 @@ const useCases = [
   },
   {
     title: "Print labels at the packing station",
+    device: "label-printer",
+    speech: "Who’s obsolete now?",
     image: qlPrinter,
     alt: "A Brother label printer connected to OpenGate printing a barcode label",
     description: "Keep a Brother QL printer next to your parcels. Send a label from your desk over Wi-Fi and pick it up as you pack. Try a sample on a 62 mm roll first.",
@@ -31,15 +61,6 @@ const useCases = [
   },
 ];
 
-function Arrow() {
-  return (
-    <svg className="link-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path className="arrow-shaft" d="M2 8h11" />
-      <path className="arrow-tip" d="m5 3 5 5-5 5" />
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -47,13 +68,13 @@ export default function Home() {
         <div>
           <h1>
             Give hardware
-            <br />a <em>second life.</em>
+            <br />a <em>second life</em>
           </h1>
           <p className="lead">
             Bring the equipment you already own onto the network.
           </p>
           <div className="actions">
-            <Link className="btn explore-gates" href="/gates">
+            <Link className="btn primary" href="/gates">
               Explore the Gates <Arrow />
             </Link>
           </div>
@@ -63,15 +84,23 @@ export default function Home() {
       <section className="use-cases" aria-labelledby="use-cases-heading">
         <h2 id="use-cases-heading">What can you do with OpenGate?</h2>
         <div className="use-case-grid">
-          {useCases.map(({ title, image, alt, description, href, link }) => (
+          {useCases.map(({ title, device, speech, image, alt, description, href, link }) => (
             <article key={href}>
-              <Image
-                src={image}
-                alt={alt + " (AI-generated illustration)"}
-                width={1200}
-                height={800}
-                sizes="(max-width: 750px) 74vw, (max-width: 1280px) 25vw, 302px"
-              />
+              <figure data-device={device}>
+                <figcaption className="speech-bubble">
+                  <svg aria-hidden="true" viewBox="0 0 180 56" preserveAspectRatio="none">
+                    <path d="M90 1 C151 1 179 6 179 28 S148 55 86 55 Q73 66 63 73 Q68 62 68 54 C22 53 1 47 1 28 C1 8 26 1 90 1Z" />
+                  </svg>
+                  {speech}
+                </figcaption>
+                <Image
+                  src={image}
+                  alt={alt + " (AI-generated illustration)"}
+                  width={1200}
+                  height={800}
+                  sizes="(max-width: 750px) 74vw, (max-width: 1280px) 25vw, 302px"
+                />
+              </figure>
               <h3>{title}</h3>
               <p>{description}</p>
               <Link href={href}>{link} <Arrow /></Link>
@@ -79,6 +108,18 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <ul className="connection-strip" aria-label="Connection options">
+        {connections.map(([from, to]) => (
+          <li key={from + to}>
+            <ConnectionLabel label={from} />
+            <svg viewBox="0 0 24 24" role="img" aria-label="to" fill="none"
+              stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+            <ConnectionLabel label={to} />
+          </li>
+        ))}
+      </ul>
       <section className="getting-started" aria-labelledby="setup-heading">
         <div className="setup-board">
           <h2 id="setup-heading">What you need</h2>
@@ -117,6 +158,12 @@ export default function Home() {
           </li>
         </ol>
       </section>
+      <Image
+        className="printer-connection"
+        src={wifiPrinting}
+        alt="A laptop sends a print job over Wi-Fi to an ESP32-S3 connected by USB to a vintage printer (AI-generated illustration)"
+        sizes="(max-width: 1280px) 90vw, 1152px"
+      />
     </>
   );
 }

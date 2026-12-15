@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct print · OpenGate</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #162e2c; background: #f3f6f5; font: 16px/1.45 system-ui, sans-serif }
+  main { width: min(940px,100%); margin: 6vh auto; padding: 24px }
+  header { color: #096352; display: flex; align-items: center; gap: 9px; font-weight: 750 }
+  h1 { font-size: clamp(30px,5vw,42px); letter-spacing: -.05em; margin: 14px 0 24px }
+  fieldset { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; border: 0; padding: 0; margin: 0; min-width: 0 }
+  section { min-width: 0 }
+  label { display: block; font-size: 14px; font-weight: 650; margin-bottom: 16px }
+  input, select, button { margin-top: 6px; width: 100%; padding: 12px; font: 400 16px system-ui; color: inherit; background: white; border: 1px solid #bac9c6; border-radius: 9px }
+  button { background: #006453; color: white; border: 0; font-weight: 650; cursor: pointer }
+  button:disabled { opacity: .6; cursor: wait }
+  button:hover:enabled { background: #005447 }
+  figure { margin: 0 0 12px; background: radial-gradient(#bed0cc .8px,transparent 1px) 0 0 / 12px 12px,#e6eeec; border-radius: 14px; padding: 30px; display: grid; place-items: center; min-height: 210px }
+  canvas { display: block; width: 100%; box-shadow: 0 3px 8px #132f3420; border-radius: 3px }
+  [hidden] { display: none }
+  p, output { font-size: 14px; color: #445e59; overflow-wrap: anywhere }
+  output { display: block; margin-top: 12px; color: #005447; font-weight: 600 }
+  output.error { color: #a02b22 }
+  @media(max-width: 740px) { main { margin: 0 auto } fieldset { grid-template-columns: minmax(0,1fr); gap: 0 } }
+</style>
+<main>
+  <header><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20V4h16v16M9 20V9h6v11"/></svg>OpenGate</header>
+  <h1>Direct print</h1>
+  <form>
+    <fieldset>
+      <section>
+        <label>Gate address<input id="host" required placeholder="192.168.4.1" autocapitalize="off" spellcheck="false"></label>
+        <label>HTTP print key<input id="key" type="password" required autocomplete="off" placeholder="32 characters"></label>
+        <label>Print job<select id="model">
+          <option value="file">Printer-ready file · Any USB printer Gate</option>
+          <option value="ql">Brother QL-700 · 62 mm continuous</option>
+          <option value="pt">Brother PT-P710BT · 12 mm laminated</option>
+        </select></label>
+        <label id="fileField">File for this printer and media<input type="file" id="file" required></label>
+        <label id="textField" hidden>Label text<input id="text" maxlength="32" value="Shelf A · 027"></label>
+      </section>
+      <section>
+        <figure>
+          <canvas hidden aria-label="Label preview"></canvas>
+          <p id="fileNote">Choose a trusted, printer-ready file such as Brother raster, ZPL, TSPL, ESC/POS or PCL. The Gate forwards it unchanged.</p>
+        </figure>
+        <button>Send one job</button>
+        <output role="status" aria-live="polite"></output>
+      </section>
+    </fieldset>
+  </form>
+  <p>In the Gate’s setup Wi-Fi, open <b>192.168.4.1/network</b> and enable HTTP printing for <strong id="origin"></strong>.
+  Copy the key, then return to the Gate’s LAN. Allow local network access in your browser when prompted.</p>
+  <p>Use a trusted network. The key and job travel over unencrypted HTTP. Check the printer before retrying.</p>
+</main>
+<script type="module">
+  import { printRaw } from "./http-print.mjs";
+  const get = selector => document.querySelector(selector);
+  const form = get("form"), fields = get("fieldset"), status = get("output");
+  const model = get("#model"), text = get("#text"), file = get("#file");
+  const canvas = get("canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
+  get("#origin").textContent = location.origin;
+
+  function preview() {
+    status.textContent = "";
+    const raw = model.value === "file";
+    get("#fileField").hidden = get("#fileNote").hidden = !raw;
+    get("#textField").hidden = canvas.hidden = raw;
+    file.required = raw;
+    text.required = !raw;
+    if (raw) return;
+    const ql = model.value === "ql";
+    canvas.width = ql ? 696 : 224;
+    canvas.height = ql ? 336 : 70;
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "black";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    let size = ql ? 124 : 40;
+    const value = text.value.trim();
+    do { ctx.font = "bold " + size-- + "px Arial,sans-serif"; }
+    while (size > 2 && ctx.measureText(value).width > canvas.width * .91);
+    ctx.fillText(value, canvas.width / 2, canvas.height / 2);
+  }
+
+  // Keep the initialization, media settings, line framing and final cut from
+  // the matching OpenGate sample. Replace only the uncompressed raster dots.
+  async function labelJob() {
+    const ql = model.value === "ql";
+    const { width, height } = canvas;
+    const pixels = ctx.getImageData(0, 0, width, height).data;
+    const sample = await fetch(ql ? "./ql700-62mm.bin" : "./p710bt-12mm.bin");
+    const bytes = new Uint8Array(await sample.arrayBuffer());
+    const start = ql ? 235 : 138, stride = ql ? 93 : 19;
+    const rows = ql ? height : width;
+    if (!sample.ok || bytes.length !== start + stride * rows + 1 || bytes.at(-1) !== 26)
+      throw Error("Unexpected raster template.");
+    let ink = false;
+    for (let row = 0; row < rows; row++) {
+      const offset = start + stride * row;
+      const line = bytes.subarray(offset + 3, offset + stride);
+      line.fill(0);
+      for (let i = 0; i < (ql ? width : height); i++) {
+        const x = width - 1 - (ql ? i : row), y = ql ? row : height - 1 - i;
+        if (pixels[(y * width + x) * 4] < 128) {
+          const pin = (ql ? 12 : 29) + i;
+          line[pin >> 3] |= 128 >> (pin & 7);
+          ink = true;
+        }
+      }
+    }
+    if (!ink) throw Error("Enter visible label text.");
+    return bytes;
+  }
+
+  form.addEventListener("input", preview);
+  preview();
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (fields.disabled) return;
+    fields.disabled = true;
+    status.className = "";
+    status.textContent = "Sending job…";
+    try {
+      const job = model.value === "file" ? file.files[0] : await labelJob();
+      await printRaw(get("#host").value.trim(), get("#key").value.trim(), job);
+      status.textContent = "USB transfer complete. Check the printed output.";
+    } catch (error) {
+      status.className = "error";
+      status.textContent = error instanceof TypeError
+        ? "Transfer not confirmed. Check the Gate address, allowed origin and network permission."
+        : error.message;
+    } finally {
+      setTimeout(() => { fields.disabled = false; }, 800);
+    }
+  });
+</script>
+</html>

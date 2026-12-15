@@ -23,19 +23,25 @@ If the board is missing from the port picker, close any serial monitor and check
 
 ## Find a Gate
 
-The library includes 32 firmware profiles. Several profiles cover multiple models. Each guide lists the required hardware, setup steps and a test you can run on your bench.
+Filter the library by technology or search for a service such as IPP, Bonjour or MQTT. Open a Gate to see what each service does and which features require a specific model or setup mode.
+
+The library includes 45 firmware profiles. Several profiles cover multiple models. Each guide lists the required hardware, setup steps and a test you can run on your bench.
 
 | What you want to do | Device guides |
 | --- | --- |
+| Read Bluetooth sensors over Wi-Fi | [RuuviTag](https://opengate.polyxo.de/gates/ruuvitag) · [Govee H5075](https://opengate.polyxo.de/gates/govee-h5075) · [Tilt Hydrometer](https://opengate.polyxo.de/gates/tilt-hydrometer) · [QUICKLYNKS BM2](https://opengate.polyxo.de/gates/quicklynks-bm2) |
+| Control automations | [USB keyboard or mouse](https://opengate.polyxo.de/gates/usb-hid) · [Ulanzi D100H Dial](https://opengate.polyxo.de/gates/ulanzi-d100h) · [Elgato Stream Deck MK.2](https://opengate.polyxo.de/gates/elgato-stream-deck-mk2) · [EnOcean USB 300](https://opengate.polyxo.de/gates/enocean-usb-300) |
+| Browse a USB drive | [Read-only FAT32 file server](https://opengate.polyxo.de/gates/usb-file-server) |
+| Check coffee machine status | [JURA E8](https://opengate.polyxo.de/gates/jura-e8) |
 | Share an office printer | [USB Print Bridge](https://opengate.polyxo.de/gates/usb-print-bridge) · [HP LaserJet P2015](https://opengate.polyxo.de/gates/hp-laserjet-p2015) · [Brother HL-1110](https://opengate.polyxo.de/gates/brother-hl1110) |
 | Print labels or receipts | [Brother QL](https://opengate.polyxo.de/gates/brother-ql500) · [P-touch CUBE](https://opengate.polyxo.de/gates/brother-ptouch-cube) · [Zebra ZP450](https://opengate.polyxo.de/gates/zebra-zp450) · [TSC TTP-244 Pro](https://opengate.polyxo.de/gates/tsc-ttp244-pro) · [Epson TM-T20II](https://opengate.polyxo.de/gates/epson-tmt20ii) |
 | Count, weigh or identify items | [Bench Counter](https://opengate.polyxo.de/gates/bench-counter) · [Parcel scale](https://opengate.polyxo.de/gates/usb-parcel-scale) · [Tera barcode scanner](https://opengate.polyxo.de/gates/tera-d5100y) · [RFID & NFC](https://opengate.polyxo.de/gates/usb-rfid-nfc) |
 | Capture images, documents or coordinates | [Webcam](https://opengate.polyxo.de/gates/usb-webcam) · [AirUSB scanner](https://opengate.polyxo.de/gates/airusb-scanner) · [GPS / GNSS](https://opengate.polyxo.de/gates/usb-gnss) |
 | Connect workshop equipment | [Silhouette Cameo](https://opengate.polyxo.de/gates/silhouette-cameo) · [3D printer](https://opengate.polyxo.de/gates/esp3d-3d-printer) · [CNC](https://opengate.polyxo.de/gates/esp3d-cnc) · [Sand table](https://opengate.polyxo.de/gates/esp3d-sand-table) |
-| Monitor power or energy | [APC Back-UPS](https://opengate.polyxo.de/gates/apc-br1000g) · [SML meter](https://opengate.polyxo.de/gates/sml-meter) · [Victron SmartSolar](https://opengate.polyxo.de/gates/victron-smartsolar) |
+| Monitor power or energy | [APC Back-UPS](https://opengate.polyxo.de/gates/apc-br1000g) · [SML meter](https://opengate.polyxo.de/gates/sml-meter) · [Victron SmartSolar](https://opengate.polyxo.de/gates/victron-smartsolar) · [Victron SmartShunt](https://opengate.polyxo.de/gates/victron-smartshunt) |
 | Send MIDI over Bluetooth or Wi-Fi | [Roland F-20](https://opengate.polyxo.de/gates/roland-f20) |
 | Listen to a USB microphone | [RØDE NT-USB](https://opengate.polyxo.de/gates/usb-microphone) |
-| Control desk or studio lighting | [BenQ ScreenBar Halo](https://opengate.polyxo.de/gates/benq-screenbar-halo) · [NEEWER BASICS BP66](https://opengate.polyxo.de/gates/neewer-bp66) |
+| Control desk or studio lighting | [BenQ ScreenBar Halo](https://opengate.polyxo.de/gates/benq-screenbar-halo) · [NEEWER PL81 PRO (USB data)](https://opengate.polyxo.de/gates/neewer-pl81-pro) · [NEEWER BASICS BP66 (button contacts)](https://opengate.polyxo.de/gates/neewer-bp66) |
 | Monitor a heat pump | [NIBE F-series](https://opengate.polyxo.de/gates/nibe-f-series) |
 | Monitor indoor air and temperature | [IKEA VINDRIKTNING](https://opengate.polyxo.de/gates/ikea-vindriktning) · [TFA AIRCO2NTROL MINI](https://opengate.polyxo.de/gates/tfa-airco2ntrol-mini) · [PCsensor TEMPer and TEMPerHUM](https://opengate.polyxo.de/gates/usb-temper) |
 | Connect a wired serial instrument | [Adafruit FTDI Friend](https://opengate.polyxo.de/gates/ftdi-friend) |
@@ -67,7 +73,8 @@ Open [localhost:3000](http://localhost:3000). For production, run `npm run build
 
 | Command | What it checks or builds |
 | --- | --- |
-| `npm run check:gates` | Catalog metadata, source paths, covers, examples and firmware manifest files |
+| `npm run check:gates` | Catalog metadata, REST documentation for web interfaces, source paths, covers, examples and firmware manifest files |
+| `tests/rest-api/run.sh` | Counter and printer HTTP handlers with simulated hardware |
 | `node --test tests/gate-cover.test.mjs` | Cover generation and Studio submissions with mocked API calls |
 | `npm run build` | Catalog validation and the production website |
 | `npm run firmware -- opengate-base` | One board image and its source archive, using Python 3 and PlatformIO Core |
@@ -75,6 +82,12 @@ Open [localhost:3000](http://localhost:3000). For production, run `npm run build
 The [protocol tests](tests/) run on a host with a C++17 compiler. For example, run `sh tests/gnss/run.sh`. The P2015 suite also needs Python 3 and libcups. Build the parcel scale Gate before running its tests.
 
 ## Contribute a Gate
+
+If the firmware serves a web page, expose its data and actions through a local REST API. Document the methods, paths, required headers, JSON responses and a curl example in the `restApi` field of `gate.json`. Mark endpoints that only work during setup. See the [Bench Counter](gates/bench-counter/gate.json) and [Epson receipt printer](gates/epson-tmt20ii/gate.json) examples.
+
+Describe how the device connects to the ESP32-S3 in [gate-connections.mjs](lib/gate-connections.mjs). Include any relevant pins and adapters. List the services the firmware exposes in [gate-technologies.mjs](lib/gate-technologies.mjs). Describe what each one does and flag any limits. The catalog adds Wi-Fi for Improv builds and a REST API badge for Gates with `restApi` documentation. For a new technology, add a matching [SVG icon](components/technology-icons.mjs).
+
+Write a short, single-paragraph `summary`. The library renders Markdown in `gate.json`. Use bullets for `hardware` and numbered steps for `instructions` and `testPlan`. Give each test an expected result. Put commands, pins and network names in backticks. Use a blockquote for important limits or pending verification. See the [AirUSB scanner example](gates/airusb-scanner/gate.json).
 
 1. Start with [OpenGate Base](gates/opengate-base/) and the [catalog schema](lib/catalog.mjs). Create `gates/<id>/gate.json` with the exact hardware, wiring, first-use instructions and a repeatable test. Add `platformio.ini` and `src/main.cpp`, or follow the [AirUSB ESPHome layout](gates/airusb-scanner/). Shared drivers live in [firmware/](firmware/).
 2. Include a cover in the same change. Run `npm run cover -- <id> [photo-url]` with `OPENAI_API_KEY` configured. Use a direct HTTPS product photo and the [shared prompt](design/gate-cover-prompts.md). Check the device details and angle. Commit the 1024 × 1024 WebP and `reference.json` with `product` and `referenceUrl` under `public/images/gates/<id>/`.
