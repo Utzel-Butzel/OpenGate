@@ -1,0 +1,22 @@
+{
+  "id": "xiaomi-kettle-pro",
+  "name": "Xiaomi Mi Smart Kettle Pro MJHWSH02YM",
+  "category": "Kitchen",
+  "summary": "Track the water temperature and get a browser alert as the kettle cools to your tea temperature.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Xiaomi Mi Smart Kettle Pro MJHWSH02YM\n- v14 with your own 12-byte BLE token",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Requires the v14 model already paired with your Mi Home account. With USB-to-UART attached, set the device token over serial as described below. Keep the page open for alerts. Heating stays under manual control.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Select the peripheral from the nearby devices or enter its Bluetooth address. Hold BOOT while saving. The board restarts.\n4. Open the serial monitor at 115200 baud. Hold BOOT and send `token ` followed by your own device’s 24 hexadecimal digits and a newline. Send `token clear` the same way to erase it. The token stays in local NVS. Clear it before changing owners.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include water_C. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. GET /nearby lists devices during setup. The token is never accepted or returned over HTTP.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare a cooling cycle against the app. Clear the token and confirm that no new temperature is reported.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "BLE-Implementierung",
+      "url": "https://github.com/opravdin/hass-yunmi-kettle-ble"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/104c4p6"
+    }
+  ]
+}

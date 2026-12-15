@@ -1,0 +1,22 @@
+{
+  "id": "marantz-sr6004",
+  "name": "Marantz SR6004",
+  "category": "Audio",
+  "summary": "Select an input and adjust volume on a classic Marantz receiver over RS-232.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Marantz SR6004\n- MAX3232 RS-232 adapter",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Use a MAX3232 interface with GPIO4 RX, GPIO5 TX and logic ground. Connect adapter TX to receiver RX and vice versa at 9600 8N1. Start with the receiver on and volume low.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include source, volume. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. POST /receiver with action=up or down, or source=1 (TV), 2 (DVD), C (CD) or F (tuner). Confirm source assignments on the receiver.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Read initial volume and input, select a source and compare a single down step with the front panel.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "Marantz",
+      "url": "https://www.marantz.com/product/archive-av-receivers/sr6004/SR6004.html"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/nodered/comments/v6tg2d"
+    }
+  ]
+}

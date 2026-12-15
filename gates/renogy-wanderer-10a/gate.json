@@ -1,0 +1,22 @@
+{
+  "id": "renogy-wanderer-10a",
+  "name": "Renogy Wanderer 10A",
+  "category": "Energy",
+  "summary": "Monitor battery charge, battery voltage, charging current and solar panel power using read-only Modbus requests every five seconds.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Renogy Wanderer 10A with RS-232 port, matching cable and 3.3 V MAX3232 interface",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Wire the adapter’s logic RX input to `GPIO5` (board TX), logic TX output to `GPIO4` (board RX) and common GND. Use the controller’s RS-232 cable on the other side. The Gate reads registers `0x0100–0x0109` at `9600 8N1`, address `0xFF`.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include battery_percent, battery_V, charge_A, panel_V, panel_W.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare voltage and panel watts with the controller. Disconnect the adapter and expect waiting after 15 seconds.\n2. Restart the board and confirm that no previous sample is reported before new data arrives.",
+  "sources": [
+    {
+      "label": "ESP32 driver",
+      "url": "https://github.com/wrybread/ESP32ArduinoRenogy"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/uoeely"
+    }
+  ]
+}

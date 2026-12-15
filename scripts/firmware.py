@@ -40,7 +40,7 @@ def build_platformio(folder):
     sources.extend(folder / name for name in ("README.md", "LICENSE"))
     sources.extend((folder / "licenses").glob("*"))
     config = (folder / "platformio.ini").read_text()
-    for library in ("OpenGate", "ESP3D", "Improv", "P2015Print", "UsbInstrument", "FtdiBridge", "BleSensor"):
+    for library in ("OpenGate", "ESP3D", "Improv", "P2015Print", "UsbInstrument", "FtdiBridge", "BleSensor", "DeviceBridge"):
         if f"../../firmware/{library}" in config or (library == "Improv" and "../../firmware/ESP3D" in config):
             sources.extend((root / "firmware" / library).rglob("*"))
     return binaries, sources

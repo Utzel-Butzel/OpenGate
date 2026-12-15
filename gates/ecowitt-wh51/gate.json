@@ -1,0 +1,22 @@
+{
+  "id": "ecowitt-wh51",
+  "name": "Ecowitt WH51",
+  "category": "Environment",
+  "summary": "Track up to eight soil probes by ID using a local CC1101 radio receiver.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Ecowitt WH51\n- CC1101 receiver with matching antenna",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Use a 26 MHz CC1101 module and antenna for your region. Wire 3.3 V, GND, CS 10, MOSI 11, SCK 12 and MISO 13. Select the matching sensor band and allow at least two minutes for reception.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include id, moisture_percent, battery_mV, adc. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. GET /beds lists recent sensors. POST /band with mhz=433, 868 or 915 stores the receiver setting.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare a sensor ID with its label. Test dry and damp soil and check that other sensor IDs remain separate.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "rtl_433_ESP",
+      "url": "https://github.com/NorthernMan54/rtl_433_ESP/blob/main/src/rtl_433/devices/fineoffset.c"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1bgvdvj"
+    }
+  ]
+}

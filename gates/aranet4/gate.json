@@ -1,0 +1,22 @@
+{
+  "id": "aranet4",
+  "name": "Aranet4",
+  "category": "Environment",
+  "summary": "Read CO₂, humidity, temperature, pressure and battery level from Aranet4 broadcasts without pairing.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Aranet4 HOME with Smart Home integration enabled",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Enable Smart Home integration in the Aranet app. Readings follow the interval configured on the monitor.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n3. To filter by sensor, enter its Bluetooth address and hold BOOT while saving or clearing the filter.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with name, scanning, requiresAddress, filter and up to eight sensors. Each has mac, age_s, rssi_dBm and available fields including co2_ppm, temperature_C, pressure_hPa, humidity_percent, battery_percent. Entries expire after 60 seconds.\n\nAll POST requests require the `X-OpenGate: 1` header. Send parameters as `application/x-www-form-urlencoded`. Hold BOOT while sending `POST /sensor` with `mac=AA:BB:CC:DD:EE:FF` or `forget=1`. Success returns plain text.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare two updates with the display. Switch off Smart Home integration and verify that the entry expires.\n2. Hold BOOT to save an address. Restart the board and confirm that only that sensor appears.",
+  "sources": [
+    {
+      "label": "Home Assistant",
+      "url": "https://www.home-assistant.io/integrations/aranet/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/aranet/comments/1xcjrhc/made_a_small_windows_tray_app_for_the_aranet4/"
+    }
+  ]
+}

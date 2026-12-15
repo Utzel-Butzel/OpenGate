@@ -1,0 +1,22 @@
+{
+  "id": "dfrobot-a02yyuw",
+  "name": "DFRobot A02YYUW",
+  "category": "Environment",
+  "summary": "Measure distance to the water surface and calibrate a rain barrel fill indicator.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- DFRobot A02YYUW\n- Mount above the water surface",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Mount above the water with at least 3 cm clearance. Use 3.3 V supply and logic, common ground and sensor TX to GPIO4. Leave RX open for filtered measurements. Enter empty and full distances in millimeters.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include distance_mm, fill_percent. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. POST /calibrate with empty and full in mm, between 30 and 4500. Defaults are 1000 and 100. Percentage measures height.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Measure two known distances, save calibration and check the midpoint after a restart.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/sensor/a02yyuw/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/1prjuds/water_tank_level_sensor_help/"
+    }
+  ]
+}

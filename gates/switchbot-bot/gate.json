@@ -1,0 +1,22 @@
+{
+  "id": "switchbot-bot",
+  "name": "SwitchBot Bot S1",
+  "category": "Automation",
+  "summary": "Press a physical button once from a browser or local HTTP client. Read the Bot’s response without a SwitchBot Hub.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- SwitchBot Bot S1 in Press mode without a password",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Use the SwitchBot app to select Press mode. Disconnect the app and test with the arm unobstructed. Only use this on a trusted network.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n3. Select a nearby Bluetooth device or enter its address, for example `AA:BB:CC:DD:EE:FF`. Hold BOOT on the running board while saving. The board restarts and scans for that address.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include response (1 indicates success).\n\nAll POST requests require the `X-OpenGate: 1` header. Send parameters as `application/x-www-form-urlencoded`. Responses contain a JSON result string. A missing header returns 403.\n\nHold BOOT and send `POST /target` with `id=AA:BB:CC:DD:EE:FF`. A valid address is saved and the board restarts. A malformed address returns 400. Use `id=clear` to rescan. With no saved address, `GET /nearby` returns up to 20 [address, name] pairs as JSON.\n\n`POST /press` with no body requests one press. Check response code 1 in the next sample. Requests within three seconds return 429. HTTP 202 indicates dispatch. Verify the device state separately. Invalid input returns 400 and an unavailable device returns 503.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Press once and confirm a single movement. Immediately send a second request and expect HTTP 429. Check that reconnecting never repeats a press.\n2. Turn off the peripheral. Check the state and age of the last result. Wake the device and confirm that the board reconnects.",
+  "sources": [
+    {
+      "label": "SwitchBot protocol",
+      "url": "https://github.com/OpenWonderLabs/SwitchBotAPI-BLE/blob/latest/devicetypes/bot.md"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1hf0opk"
+    }
+  ]
+}

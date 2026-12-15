@@ -1,0 +1,22 @@
+{
+  "id": "hilink-ld2410c",
+  "name": "Hi-Link LD2410C",
+  "category": "Automation",
+  "summary": "Detect moving and stationary occupants with a 24 GHz radar module. Read the presence flags and target distances over Wi-Fi.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- HLK-LD2410C in normal mode, 5 V supply",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Connect the module’s 3.3 V UART TX to `GPIO4` and join GND. Use normal reporting at `256000 8N1`. Leave RX and OUT disconnected.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include presence (0 empty, 1 moving, 2 stationary, 3 both), moving_cm, stationary_cm, distance_cm.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Walk into view and sit still. Check the moving and stationary flags. Leave the room and wait for the module’s absence delay.\n2. Restart the board and confirm that no previous sample is reported before new data arrives.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/sensor/ld2410/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32/comments/1wxrl4d/esp32_weather_display_with_a_human_presence_radar/"
+    }
+  ]
+}

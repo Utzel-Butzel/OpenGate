@@ -1,0 +1,22 @@
+{
+  "id": "bookoo-themis",
+  "name": "BOOKOO Themis",
+  "category": "Kitchen",
+  "summary": "Plot espresso weight and flow against elapsed shot time on a live chart.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- BOOKOO Themis",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Select grams on the scale. Disconnect the phone app and start the scale timer for each shot. The chart keeps recent readings in the browser.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Select the peripheral from the nearby devices or enter its Bluetooth address. Hold BOOT while saving. The board restarts.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include weight_g, flow_g_s, timer_s, battery_percent. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. GET /nearby lists devices during setup.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Tare the scale, start the timer and add a known weight. Compare elapsed time, weight and flow with the display.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "Home-Assistant-Integration",
+      "url": "https://github.com/makerwolf/bookoo"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/espresso/comments/1i0g15c/i_made_a_home_assistant_component_for_the_bookoo/"
+    }
+  ]
+}

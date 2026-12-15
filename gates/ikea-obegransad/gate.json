@@ -1,0 +1,22 @@
+{
+  "id": "ikea-obegransad",
+  "name": "IKEA OBEGRÄNSAD",
+  "category": "Lighting",
+  "summary": "Draw on the 16 × 16 light panel or send a progress bar over HTTP.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- IKEA OBEGRÄNSAD\n- Logic buffer and modified 16 × 16 panel",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Requires a modified panel. With power disconnected, isolate the original controller. Connect DATA to GPIO4, CLOCK to GPIO5 and LATCH to GPIO6 via a 3.3 V to 5 V logic buffer. Use common GND, the original panel supply and enabled outputs.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include pixels. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. POST /panel with pixels as 64 hex digits, row-major from the top left, MSB first, or progress=0 through 100.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Light each corner separately, draw a diagonal, then verify the 50 percent pattern.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESPHome-Projekt",
+      "url": "https://github.com/phiten/esphome-ikea-led-matrix"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32/comments/1rngblr/tetris_running_on_ikea_obegränsad_wall_lamp/"
+    }
+  ]
+}

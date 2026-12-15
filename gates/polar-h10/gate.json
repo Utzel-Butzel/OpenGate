@@ -1,0 +1,22 @@
+{
+  "id": "polar-h10",
+  "name": "Polar H10",
+  "category": "Fitness",
+  "summary": "Show live training heart rate in a browser overlay that clears when updates stop.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Polar H10\n- Polar Pro chest strap",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Wear the strap to wake it. Release an existing phone connection or allow a second BLE connection in Polar settings. Use the overlay link for a transparent training display.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Select the peripheral from the nearby devices or enter its Bluetooth address. Hold BOOT while saving. The board restarts.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include bpm, contact. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. GET /nearby lists devices during setup. GET /overlay serves the live browser overlay.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare the reading with a sports watch. Remove the strap and check that the live display clears.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "Datenformat",
+      "url": "https://github.com/MesmerPrism/PolarH10/blob/main/docs/protocol/hr-measurement.md"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32/comments/1dp7g2c/esp32_ble_connecting_to_a_heart_rate_monitor/"
+    }
+  ]
+}

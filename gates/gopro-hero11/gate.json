@@ -1,0 +1,22 @@
+{
+  "id": "gopro-hero11",
+  "name": "GoPro HERO11 Black",
+  "category": "Photography",
+  "summary": "Start and stop video recording over Open GoPro and query the camera’s encoding status.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- GoPro HERO11 Black",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Enable wireless connections, start app pairing and approve the board on the camera. Select video mode on the camera before using the shutter.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Select the peripheral from the nearby devices or enter its Bluetooth address. Hold BOOT while saving. The board restarts.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include recording, command_result. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. GET /nearby lists devices during setup. POST /record with on=1 or on=0. Check recording in subsequent status updates.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Record a short clip. Check recording status during capture and verify the saved file on the camera.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESP32-Referenz",
+      "url": "https://github.com/smillier/GoPro_ESP32C6_Remote"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32/comments/1lgqzwt/gocontrol_a_custom_gopro_remote_using_esp32_ble/"
+    }
+  ]
+}

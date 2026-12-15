@@ -1,0 +1,22 @@
+{
+  "id": "anova-precision-cooker",
+  "name": "Anova Precision Cooker Wi-Fi + Bluetooth",
+  "category": "Kitchen",
+  "summary": "Follow the water bath and target temperatures and receive a browser alert when the target is reached.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Anova Precision Cooker Wi-Fi + Bluetooth",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Use the original BLE serial model with FFE0 service. Nano uses a different protocol. Set the target on the cooker and keep the page open. The Gate only reads values.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Select the peripheral from the nearby devices or enter its Bluetooth address. Hold BOOT while saving. The board restarts.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include water_C, target_C, reached. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. GET /nearby lists devices during setup.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare Celsius and Fahrenheit modes and check the alert at a rising target crossing.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/climate/anova/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/sousvide/comments/1ekcw3o/this_was_a_ridiculous_situation/"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "hoymiles-hm-600",
+  "name": "Hoymiles HM-600",
+  "category": "Energy",
+  "summary": "Read AC output, individual panel power and today’s energy from an HM-600-2T using an external 2.4 GHz radio.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Hoymiles HM-600-2T (serial prefix 1141), nRF24L01+ and stable 3.3 V supply",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Connect the radio to 3.3 V and GND. Wire CE to `GPIO9`, CSN to `GPIO10`, MOSI to `GPIO11`, SCK to `GPIO12` and MISO to `GPIO13`. Enable NTP to pool.ntp.org. Enter the twelve-digit inverter serial and hold BOOT while saving. Only the HM radio protocol is supported.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include pv1_W, pv2_W, ac_W, today_Wh.\n\nAll POST requests require the `X-OpenGate: 1` header. Send parameters as `application/x-www-form-urlencoded`. Responses contain a JSON result string. A missing header returns 403.\n\nHold BOOT and send `POST /target` with `id=114112345678` (replace with the inverter serial). A valid address is saved and the board restarts. A malformed address returns 400.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. In daylight compare both inputs and total AC output with a separate meter. Check for a rising energy total across two readings.\n2. Restart the board and confirm that no previous sample is reported before new data arrives.",
+  "sources": [
+    {
+      "label": "OpenDTU",
+      "url": "https://www.opendtu.solar/hardware/inverter_overview/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Balkonkraftwerk/comments/1nonk0h"
+    },
+    {
+      "label": "nRF24L01+ specification",
+      "url": "https://www.sparkfun.com/datasheets/Wireless/Nordic/nRF24L01P_Product_Specification_1_0.pdf"
+    }
+  ]
+}

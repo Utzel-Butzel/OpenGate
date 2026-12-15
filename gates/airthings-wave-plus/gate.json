@@ -1,0 +1,22 @@
+{
+  "id": "airthings-wave-plus",
+  "name": "Airthings Wave Plus",
+  "category": "Environment",
+  "summary": "Read the short-term radon average, CO₂, humidity and temperature from a Wave Plus every five minutes.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Airthings Wave Plus 2930",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Disconnect the Airthings app or Hub. Allow time for the monitor to complete its own initial measurements.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n3. Select a nearby Bluetooth device or enter its address, for example `AA:BB:CC:DD:EE:FF`. Hold BOOT on the running board while saving. The board restarts and scans for that address.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include radon_Bq_m3, co2_ppm, temperature_C, humidity_percent. Unavailable radon and CO₂ values are null.\n\nAll POST requests require the `X-OpenGate: 1` header. Send parameters as `application/x-www-form-urlencoded`. Responses contain a JSON result string. A missing header returns 403.\n\nHold BOOT and send `POST /target` with `id=AA:BB:CC:DD:EE:FF`. A valid address is saved and the board restarts. A malformed address returns 400. Use `id=clear` to rescan. With no saved address, `GET /nearby` returns up to 20 [address, name] pairs as JSON.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare the same measurement period with the app after the sensor has settled. Confirm the sample number increases after five minutes.\n2. Turn off the peripheral. Check the state and age of the last result. Wake the device and confirm that the board reconnects.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/sensor/airthings_ble/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/1jflj12"
+    }
+  ]
+}

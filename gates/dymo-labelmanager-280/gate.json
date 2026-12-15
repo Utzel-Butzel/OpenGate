@@ -1,0 +1,26 @@
+{
+  "id": "dymo-labelmanager-280",
+  "name": "DYMO LabelManager 280",
+  "category": "Printing",
+  "summary": "Print text or short QR codes on 12 mm D1 tape over Wi-Fi. Send prepared LabelManager jobs through the RAW port.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- LabelManager 280, 12 mm D1 tape, USB data cable and powered host adapter",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Connect the charged printer to the native USB host port. Supported USB IDs are `0922:1005` and `0922:1006` with bulk OUT on interface zero. Load 12 mm tape. Use its manual cutter after printing.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser. Alternatively join `OpenGate-DYMO` with password `print-local` and open `http://192.168.4.1/`.\n\n> Local HTTP has no login. Keep the Gate on a private LAN. TCP port 9100 also accepts raw printer data.",
+  "restApi": "`GET /status` returns the Gate name, printer status, chip and free heap in bytes as JSON. Use `GET /printer-id` for the USB identification string as plain text.\n\nOn your LAN, replace `192.168.4.1` with the Gate’s address.\n\n```sh\ncurl 'http://192.168.4.1/status'\n```\n\nUse the X-OpenGate: 1 header and form-encoded fields for the web label endpoint. The JSON result describes the transfer.\n\n`POST /print` accepts `qr=OpenGate` (QR version 2 or smaller) or `hex` with 6144 hex characters representing 384 columns of eight bytes each, top dot first, MSB first. Returns 200 on USB transfer, 400 on invalid input, 503 if unavailable or 502 on transfer failure.\n\n#### Optional HTTP printing\n\nWith the printer connected, join the Gate’s setup Wi-Fi and open `http://192.168.4.1/network`. Under **HTTP printing**, enter the exact web app origin (for example `https://app.example.org`) or leave it blank for scripts only. Enable printing and copy the key. Access is off by default and saved per USB vendor/product ID on this board. Disable it there to revoke the key. Use a trusted network because HTTP is unencrypted.\n\nSend one printer-ready job (up to 16 MiB) to `POST /api/print/raw` on port `8080`. Set `OPENGATE_KEY` to the key and replace `job.bin` with data for your printer and media.\n\n```sh\ncurl -H \"X-OpenGate-Key: $OPENGATE_KEY\" -H 'Content-Type: application/octet-stream' --data-binary @job.bin 'http://192.168.4.1:8080/api/print/raw'\n```\n\nHTTP 200 with `{\"transferred\":true}` confirms USB transfer. Check the paper before retrying an interrupted job. HTTP 409 means busy. [Try the web print example](/examples/http-print.html).",
+  "testPlan": "> Physical verification pending.\n\n1. Print short text and check the margins. Print a short QR value and scan it. Confirm an unrelated USB printer is ignored.\n2. Restart the board and confirm that no previous sample is reported before new data arrives.",
+  "sources": [
+    {
+      "label": "Labelle",
+      "url": "https://github.com/labelle-org/labelle"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/selfhosted/comments/1r422p2/i_built_a_web_ui_for_my_old_dymo_labelmanager_so/"
+    },
+    {
+      "label": "LabelManager 280 discussion",
+      "url": "https://www.reddit.com/r/dymo/comments/1rlvcsd/labelmanager_280_wont_print_from_dymo_connect/"
+    }
+  ]
+}

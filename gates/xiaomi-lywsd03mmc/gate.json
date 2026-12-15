@@ -1,0 +1,22 @@
+{
+  "id": "xiaomi-lywsd03mmc",
+  "name": "Xiaomi Mijia LYWSD03MMC",
+  "category": "Environment",
+  "summary": "Read temperature, humidity and battery voltage from a Mi Temperature and Humidity Monitor 2 using its live Bluetooth characteristic.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- LYWSD03MMC with stock firmware and readable GATT notifications",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Close other apps using the sensor. This profile uses a direct connection and requires firmware that allows notifications without pairing.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n3. Select a nearby Bluetooth device or enter its address, for example `AA:BB:CC:DD:EE:FF`. Hold BOOT on the running board while saving. The board restarts and scans for that address.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include temperature_C, humidity_percent, battery_mV.\n\nAll POST requests require the `X-OpenGate: 1` header. Send parameters as `application/x-www-form-urlencoded`. Responses contain a JSON result string. A missing header returns 403.\n\nHold BOOT and send `POST /target` with `id=AA:BB:CC:DD:EE:FF`. A valid address is saved and the board restarts. A malformed address returns 400. Use `id=clear` to rescan. With no saved address, `GET /nearby` returns up to 20 [address, name] pairs as JSON.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare readings with the LCD, then warm the sensor in your hand. Check that temperature rises.\n2. Turn off the peripheral. Check the state and age of the last result. Wake the device and confirm that the board reconnects.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/sensor/xiaomi_ble/?highlight=miflora"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/1ycuzut/tutorial_how_to_read_data_from_xiaomi_mijia/"
+    }
+  ]
+}

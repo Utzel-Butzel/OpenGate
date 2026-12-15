@@ -329,3 +329,313 @@ Gate ID `ulanzi-d100h`
 Preserve the three top keys, narrow indicator on the center key, two visible left side buttons, partially hidden Ulanzi logo and the ribbed dial with a single fingertip recess on the left. Keep the opposite side hidden at this angle.
 
 [Reference photograph](https://www.ulanzi.com/cdn/shop/files/1_45d8fd3f-23cb-4e89-9e46-b762af1efdf7.webp?v=1770891170)
+
+## Xiaomi Mi Flora Flower Care HHCCJCY01
+
+Gate ID `xiaomi-mi-flora`
+
+Keep only the central white and black two-pronged sensor with the flower emblem. Remove packaging, logo overlay and icons.
+
+[Reference photograph](https://us1.discourse-cdn.com/flex025/uploads/athom/original/3X/f/c/fcc6b173c02acf4c31c16f8bfe775b5da4783f80.jpeg)
+
+## Aranet4 HOME
+
+Gate ID `aranet4`
+
+[Reference photograph](https://shop.buildwithrise.ca/cdn/shop/products/SAFAranet4HomeWirelessIndoorAirQualityMonitor.png?v=1646088269)
+
+## Hi-Link HLK-LD2410C radar module
+
+Gate ID `hilink-ld2410c`
+
+Keep just the front face of the blue square circuit board with the two copper antenna patches and exactly five connection holes. Remove labels outside the PCB.
+
+[Reference photograph](https://down-vn.img.susercontent.com/file/vn-11134201-23020-4tidgaxsnxnvd3)
+
+## Mopeka Pro Check LPG sensor
+
+Gate ID `mopeka-pro-check`
+
+Isolate one round sensor with its original printed face. Remove packaging.
+
+[Reference photograph](https://lpgwebshop.com/9088-large_default/sensor-de-nivel-bluetooth-do-depositogarrafa-de-gas-mopeka-pro-check-com-iman.jpg)
+
+## Xiaomi Mi Temperature and Humidity Monitor 2 LYWSD03MMC
+
+Gate ID `xiaomi-lywsd03mmc`
+
+[Reference photograph](https://static-data2.manualslib.com/product-images/e9c/3041995/mi-lywsd03mmc.jpg)
+
+## Airthings Wave Plus 2930
+
+Gate ID `airthings-wave-plus`
+
+[Reference photograph](https://www.westlab.com.au/media/catalog/product/9/3/936-img-02-front.jpg?bg-color=255%2C255%2C255&canvas=1000%3A1000&fit=bounds&height=1000&optimize=medium&width=1000)
+
+## SwitchBot Bot S1 white
+
+Gate ID `switchbot-bot`
+
+[Reference photograph](https://static.alaneesqatar.qa/2022/09/SWITCHBOT-BOT-white-1.png?tr=w-395%2Cq-80)
+
+## Acaia Lunar black
+
+Gate ID `acaia-lunar`
+
+[Reference photograph](https://comisocoffee.com/cdn/shop/products/acaia-lunar-scalecomiso-coffee-447199.jpg?v=1691372800)
+
+## NIIMBOT B1 green
+
+Gate ID `niimbot-b1`
+
+Keep just the green and white printer, remove the outer frame and poster headings.
+
+[Reference photograph](https://static-01.daraz.pk/p/6a0031317e6f7ce59721a56f9b9bc94b.jpg)
+
+## Concept2 PM5 Performance Monitor
+
+Gate ID `concept2-pm5`
+
+Isolate the monitor with all buttons and LCD exactly as photographed.
+
+[Reference photograph](https://zdn.nz/site/concept24/images/items/pm5.1.jpg)
+
+## Inkbird INT-12-BW
+
+Gate ID `inkbird-int-12-bw`
+
+Keep the white display case and both slim probes. Remove the phone.
+
+[Reference photograph](https://www.inkbird.com/cdn/shop/files/inkbird-wireless-meat-thermometer-int-12-bw-white-main-image.jpg?v=1772424200&width=400)
+
+## Etekcity ESF-551 scale
+
+Gate ID `etekcity-esf-551`
+
+Remove the phone, keep the scale and its four electrode pads.
+
+[Reference photograph](https://image.vesync.com/vmall/v1/ed5e3d52e3f3c596939e137606bd7d16.png)
+
+## BedJet 3
+
+Gate ID `bedjet-v3`
+
+Retain the visible hose segment and the side controls. Remove furnishings.
+
+[Reference photograph](https://bedjet.com/cdn/shop/products/BJ3-3-Side_1200x800_e21f30a7-0950-418f-b078-657ca3e6b385_x1080.jpg?v=1617298925)
+
+## Renogy Wanderer 10A charge controller
+
+Gate ID `renogy-wanderer-10a`
+
+Only the charge controller with its buttons, display and terminals. Remove the poster title and separate logo.
+
+[Reference photograph](https://www.bc-direct.net/images/item/rng-ctrl-wnd10.jpg)
+
+## Hoymiles HM-600 microinverter
+
+Gate ID `hoymiles-hm-600`
+
+Preserve all fixed cables and mounting plate.
+
+[Reference photograph](https://wirliebensolar.de/cdn/shop/products/HM-600-700-800_2048x.png?v=1608544345)
+
+## IKEA MITTZON desk sit stand electric white
+
+Gate ID `ikea-mittzon`
+
+Preserve the white height-adjustable desk with its full legs, feet and controls.
+
+[Reference photograph](https://www.ikea.com/jp/en/images/products/mittzon-desk-sit-stand-electric-white__1210944_pe909896_s5.jpg)
+
+## DYMO LabelManager 280
+
+Gate ID `dymo-labelmanager-280`
+
+Keep keyboard layout and display as shown.
+
+[Reference photograph](https://www.varle.lt/static/uploads/products/496/dym/dymo-labelmanager-280-etikeciu-spausdintuvas.webp)
+
+## Fujifilm instax SQUARE Link white
+
+Gate ID `instax-square-link`
+
+Keep front view and fine lines of the white casing.
+
+[Reference photograph](https://asset.fujifilm.com/www/jp/files/2022-10/3ef055444c4d77ff64f2ea9fac7ae613/ogp_squarelink_01_0.png)
+
+## Oral B iO Sense charger iO10
+
+Gate ID `oral-b-io-sense`
+
+Show the charging base only, with illuminated clock as photographed, remove the floating toothbrush and light effects.
+
+[Reference photograph](https://www.tonerpartner.hr/userdata/products/1425/32390001-65336333c17be.jpg)
+
+## Mitsubishi Electric MSZ-EF12NAB-U2 black indoor unit
+
+Gate ID `mitsubishi-msz-ef12`
+
+Keep the wide black wall unit. Remove the separate remote.
+
+[Reference photograph](https://source4air.com/cdn/shop/products/MitsubishiIndoorUnitWallMountedEFBLACK_grande.jpg?v=1687640048)
+
+## Shelly BLU Button1
+
+Gate ID `shelly-blu-button1`
+
+Keep the blue key fob only, including its recessed button, three small dots and keyring opening. Remove the box.
+
+[Reference 1](https://smartblu.eu/cdn/shop/files/Blu1blau.jpg?v=1728233605)
+
+## Polar H10
+
+Gate ID `polar-h10`
+
+Keep the black sensor pod and its folded red strap.
+
+[Reference 1](https://images.morex.lv/products_original/Di32Ybigp2f8sy7FKCIy.jpg)
+
+## Senseair S8
+
+Gate ID `senseair-s8`
+
+Keep the metal shield with its label, tiny number codes and both connector rows.
+
+[Reference 1](https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6555/MFG_004-0-0080.jpg)
+
+## DFRobot A02YYUW
+
+Gate ID `dfrobot-a02yyuw`
+
+Keep both transducers, mounting ears, attached cable and plug.
+
+[Reference 1](https://arduino-projekte.info/cdn/shop/files/A02YYUW-Waterproof-Ultrasonic-Sensor-front_1bbe7de3-e4db-4450-9866-75c7a6e9a8dd.webp?v=1734033686&width=1946)
+
+## Radon Eye RD200
+
+Gate ID `radon-eye-rd200`
+
+Retain only the white RadonEye monitor, omitting the phone.
+
+[Reference 1](https://www.radontestkit.org/uploads/1/3/9/8/139809615/radon-eye-rd200_orig.jpg)
+
+## BOOKOO Themis
+
+Gate ID `bookoo-themis`
+
+Keep only the black scale with the illuminated display. Remove the cup and tabletop.
+
+[Reference 1](https://cafune.ca/cdn/shop/files/bookoo-themis-scale-lifestyle-2_1400x.jpg?v=1728659817)
+
+## MeatMeet S Pro
+
+Gate ID `meatmeet-s-pro`
+
+Keep the black charging case and single metal probe. Remove the phone, advertising and icons.
+
+[Reference 1](https://www.emegastore.com/temp/JPG_24ada7defc514c9c5fa5d6787443a8f6.png)
+
+## Anova Precision Cooker Wi-Fi bluetooth original 900w
+
+Gate ID `anova-precision-cooker`
+
+Keep the black and stainless immersion circulator with cord. Exclude the phone.
+
+[Reference 1](https://images-na.ssl-images-amazon.com/images/I/61ufN4G1TeL.jpg)
+
+## Xiaomi Mi Smart Kettle Pro MJHWSH02YM
+
+Gate ID `xiaomi-kettle-pro`
+
+Keep only the white kettle, its handle and base. Exclude text and other graphics.
+
+[Reference 1](https://down-ph.img.susercontent.com/file/ph-11134207-7r991-lpajh0aljuxbe9)
+
+## SwitchBot Curtain 3 rod
+
+Gate ID `switchbot-curtain-3`
+
+Keep the white motor unit with its roller arms, excluding packaging.
+
+[Reference 1](https://uk.switch-bot.com/cdn/shop/files/switchbot-curtain-3-920938.jpg?v=1712547293)
+
+## Sony α6700
+
+Gate ID `sony-a6700`
+
+Show the camera body with the exposed sensor as in the photograph. Do not add a lens.
+
+[Reference 1](https://zshop.vn/images/thumbnails/1357/1000/detailed/166/Sony_A6700__9__4n6w-hq.jpg)
+
+## GoPro HERO11 Black
+
+Gate ID `gopro-hero11`
+
+Match the action camera body with the front screen, lens and blue markings.
+
+[Reference 1](https://www.kjell.com/cdn-cgi/image/quality%3D60%2Cwidth%3D1640%2Cformat%3Dauto/globalassets/productimages/893146_24981.jpg)
+
+## LEGO Education WeDo 2.0 Smart Hub
+
+Gate ID `lego-wedo-2`
+
+Keep the white and grey hub with its studs, twin ports and green button.
+
+[Reference 1](https://le-www-live-s.legocdn.com/images/423923/live/sc/Products/45301/45301_Prod_02/950656655854566e0491a5df982c5db1/05ce4f6d-7040-4aa8-8e5c-a56200c62d71/original/05ce4f6d-7040-4aa8-8e5c-a56200c62d71.jpg?fit=inside%7C855%3A640)
+
+## Phomemo M110
+
+Gate ID `phomemo-m110`
+
+Keep only the large central black printer with its protruding label. Remove the advertising, other printers and packaging.
+
+[Reference 1](https://i.ebayimg.com/images/g/5GAAAOSwHB1n9OWD/s-l400.jpg)
+
+## Yamaha Arius YDP-143
+
+Gate ID `yamaha-ydp-143`
+
+Preserve the complete piano, stand, pedals and raised music rest.
+
+[Reference 1](https://d1aeri3ty3izns.cloudfront.net/media/30/304431/1200/preview.jpg)
+
+## IKEA OBEGRÄNSAD LED wall lamp
+
+Gate ID `ikea-obegransad`
+
+Preserve the unlit, rectangular black panel with its thin frame and the cable as photographed.
+
+[Reference 1](https://ikeacyprus.akamaized.net/images/1860x1860/variantimages/00526253/0.JPG)
+
+## iRobot Roomba 650
+
+Gate ID `roomba-650`
+
+Keep the round black vacuum, yellow circle, grey bumper and top controls.
+
+[Reference 1](https://www.buyitdirect.ie/Images/ROOMBA650_3_supersize.jpg?v=3)
+
+## Marantz SR6004
+
+Gate ID `marantz-sr6004`
+
+Preserve the black receiver with the front door closed, knobs and display in the original view.
+
+[Reference 1](https://www.avac.co.jp/buy/html/upload/save_image/0403111613_69cf22ed14fd6.JPG)
+
+## Ecowitt WH51
+
+Gate ID `ecowitt-wh51`
+
+Keep just the green soil sensor with the black fork pointing down. Remove the box and text.
+
+[Reference 1](https://www.intercyprus.com/cdn/shop/files/Sd30b7c8a69734ae1b61afb414769dcac7.webp?v=1728593100)
+
+## Nintendo Game Boy Camera
+
+Gate ID `game-boy-camera`
+
+Keep only the yellow camera cartridge, including the silver dome and black lens facing forward.
+
+[Reference 1](https://retromtl.com/cdn/shop/files/GB-PocketCameraPALYellowLoose1_1024x1024%402x.jpg?v=1749223401)

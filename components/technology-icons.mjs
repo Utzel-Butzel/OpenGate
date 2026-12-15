@@ -3,6 +3,7 @@ const usb = "M12 21V3l-3 3m3-3 3 3m-3 10-6-4V9m6 5 6-4V8M5 8h2v2H5zM17 6h2v2h-2z
 const terminal = "M4 5l7 7-7 7m9 0h8";
 export const technologyIcons = {
   USB: usb,
+  SPI: "M5 5h14v14H5zM2 7h3m-3 5h3m-3 5h3M19 7h3m-3 5h3m-3 5h3M9 10h6v4H9z",
   GPIO: "M3 9h18v6H3zM6 4v5m6-5v5m6-5v5M6 15v5m6-5v5m6-5v5",
   UART: "M2 16h4V8h4v8h4V8h4v8h4",
   "RS-485": "M2 6h5l10 12h5M2 18h5L17 6h5",

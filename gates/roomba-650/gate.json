@@ -1,0 +1,22 @@
+{
+  "id": "roomba-650",
+  "name": "iRobot Roomba 650",
+  "category": "Automation",
+  "summary": "Check a Roomba’s battery and request a return to the charging dock over its serial port.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- iRobot Roomba 650\n- Open Interface cable, UART level translator",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Use a 600-series Open Interface port at 115200 baud. Connect TXD to GPIO4 and RXD to GPIO5 via a 5 V to 3.3 V UART translator with shared GND. Power the board separately. Wake the robot manually. Keep the dock area clear.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include charging_state, charge_mAh, capacity_mAh, battery_percent. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. POST /dock sends the Seek Dock command.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Read charge on the base, then request docking nearby and verify that charging resumes.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "iRobot-Spezifikation",
+      "url": "https://class.ece.iastate.edu/cpre288/resources/docs/iRobot_Roomba_600_Open_Interface_Spec.pdf#page=3"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32/comments/1vaj8og/djroomba_xiao_sense_esp32_controlled_roomba/"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "game-boy-camera",
+  "name": "Nintendo Game Boy Camera",
+  "category": "Photography",
+  "summary": "Capture Game Boy Camera prints via the link port and save them in a browser.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Nintendo Game Boy Camera\n- Game Boy, link cable and level translators",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Connect a Game Boy running the camera via a link breakout and suitable logic level conversion. Route console SO to GPIO4, SI to GPIO5, clock to GPIO6 and share ground. Select Print in the album and wait for completion before downloading.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include width, height. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. GET /photo.bmp downloads the last complete monochrome image until reset.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Print a known photo. Compare orientation and contrast, then verify that another print replaces it.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESP32-Druckeremulator",
+      "url": "https://github.com/tidklaas/esp32-gameboy-printer"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Gameboy/comments/1w70b0n/gameboy_camera_wifi_printer_help/"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "meatmeet-s-pro",
+  "name": "MeatMeet S Pro",
+  "category": "Kitchen",
+  "summary": "Track five probe zones, ambient temperature and battery readings from one MeatMeet station.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- MeatMeet S Pro",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Wake the S Pro by removing its probe. Use the station address. The Gate requests 54-byte reports every three seconds. Missing temperatures are shown as null.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Select the peripheral from the nearby devices or enter its Bluetooth address. Hold BOOT while saving. The board restarts.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include zones_C, ambient_C, station_percent, probe_percent. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. GET /nearby lists devices during setup.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare all six values against the app in turn and check the disconnected state after powering down.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESPHome-Projekt",
+      "url": "https://github.com/makerwolf/Meatmeet-S-Pro-ESPhome"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1qfcma8/not_an_ad_i_swear_if_anyone_has_been_looking_for/"
+    }
+  ]
+}

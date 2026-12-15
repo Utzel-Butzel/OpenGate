@@ -1,0 +1,22 @@
+{
+  "id": "radon-eye-rd200",
+  "name": "Radon Eye RD200",
+  "category": "Environment",
+  "summary": "Log Radon Eye RD200 readings in Bq/m³ and download recent samples as CSV.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Radon Eye RD200",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Close the phone app. The Gate supports RD200 V1 and V2 service layouts. The newest 144 ten-minute samples stay in RAM until reset. Use the monitor for the authoritative reading.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Select the peripheral from the nearby devices or enter its Bluetooth address. Hold BOOT while saving. The board restarts.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include current_Bq_m3, day_Bq_m3, month_Bq_m3. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. GET /nearby lists devices during setup. GET /history.csv exports uptime and the latest samples.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare the same time periods with the app and check for a second log entry after ten minutes.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/sensor/radon_eye_ble/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/1jflj12"
+    }
+  ]
+}

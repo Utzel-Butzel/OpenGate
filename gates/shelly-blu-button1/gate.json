@@ -1,0 +1,22 @@
+{
+  "id": "shelly-blu-button1",
+  "name": "Shelly BLU Button1",
+  "category": "Automation",
+  "summary": "Turn single and double presses into separate local HTTP webhooks and track the last button event.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Shelly BLU Button1",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Use unencrypted BTHome advertisements. Configure the button address and two optional destinations while holding BOOT. Use a private IPv4 address, port and path for each receiver. Never put secrets in these URLs.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n3. Enter the button’s Bluetooth address. Hold BOOT while saving. The board restarts.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include press, packet, delivery. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. Hold BOOT and send `POST /target` with id=AA:BB:CC:DD:EE:FF or id=clear to reset the address. POST /hooks with single and double as http://192.168.1.40:8080/path or blank to disable. Hold BOOT. GET /hooks lists configured destinations.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Press once, then twice. Verify one delivery per action and confirm that retransmissions are ignored.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "Shelly",
+      "url": "https://shelly-api-docs.shelly.cloud/docs-ble/Devices/BLU/button/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1rlqr7r/physical_button/"
+    }
+  ]
+}

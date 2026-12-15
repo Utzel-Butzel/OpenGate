@@ -1,0 +1,22 @@
+{
+  "id": "mopeka-pro-check",
+  "name": "Mopeka Pro Check",
+  "category": "Energy",
+  "summary": "Measure the liquid height in a propane cylinder and see the sensor temperature and signal quality. Low-quality echoes are excluded.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Mopeka Pro Check LPG, bottom-up type 0x03",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Fit the sensor as described in its manual. This profile reports liquid height, which depends on the tank geometry. It does not estimate remaining mass.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n3. To filter by sensor, enter its Bluetooth address and hold BOOT while saving or clearing the filter.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with name, scanning, requiresAddress, filter and up to eight sensors. Each has mac, age_s, rssi_dBm and available fields including quality (0–3), temperature_C and liquid_mm when quality is 2 or 3. Entries expire after 60 seconds.\n\nAll POST requests require the `X-OpenGate: 1` header. Send parameters as `application/x-www-form-urlencoded`. Hold BOOT while sending `POST /sensor` with `mac=AA:BB:CC:DD:EE:FF` or `forget=1`. Success returns plain text.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare the liquid height with the Mopeka app. Confirm weak echoes omit liquid_mm.\n2. Hold BOOT to save an address. Restart the board and confirm that only that sensor appears.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/sensor/mopeka_pro_check/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/Esphome/comments/1913mnf"
+    }
+  ]
+}

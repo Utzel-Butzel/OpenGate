@@ -1,0 +1,22 @@
+{
+  "id": "ikea-mittzon",
+  "name": "IKEA MITTZON",
+  "category": "Automation",
+  "summary": "Follow the estimated height of an electric MITTZON desk while using the original handset. The Gate listens to the desk bus without moving it.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Electric MITTZON with ROL controller and receive-only LIN interface with 3.3 V output",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Check for the ROL variant and the documented LIN signal on handset RJ45 pin 3. Connect the LIN receiver’s logic output to `GPIO4` and its logic ground to GND. Leave TX disconnected. The decoder reads PID `0x92` at `19200 8N1`. Height uses the reference desk’s calibration.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include ticks, estimated_cm, status (raw byte).\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Measure the desk at two heights and compare the change with the estimate. Adjust the conversion in the source if the desk has a different offset.\n2. Restart the board and confirm that no previous sample is reported before new data arrives.",
+  "sources": [
+    {
+      "label": "ESPHome project",
+      "url": "https://github.com/qbus00/mittzon-homeassistant"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1ua7jpw/ikea_mittzon_standing_desk_integrated_to_home/"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "yamaha-ydp-143",
+  "name": "Yamaha Arius YDP-143",
+  "category": "Music",
+  "summary": "Visualize active piano keys and their MIDI velocities in the browser.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Yamaha Arius YDP-143\n- Powered USB host adapter, USB-B data cable",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Connect USB TO HOST on the piano to a powered native USB host adapter. Use the piano’s own supply. Use standard USB MIDI mode. The monitor merges channels and shows physical key events.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include note, velocity, active. Check age_s before using a cached reading.\n\nSend POST requests as form data with `X-OpenGate: 1`. Responses use a JSON result field. GET /keys returns 128 MIDI velocities indexed by note number.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Play middle C softly and firmly, then a chord. Check that released notes and disconnected devices clear.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "Yamaha MIDI Reference",
+      "url": "https://data.yamaha.com/files/download/other_assets/6/795266/ydp163_143_en_mr_a0.pdf#page=2"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/esp32projects/comments/1mjnlp0"
+    }
+  ]
+}

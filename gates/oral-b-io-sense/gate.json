@@ -1,0 +1,22 @@
+{
+  "id": "oral-b-io-sense",
+  "name": "Oral-B iO Sense",
+  "category": "Personal care",
+  "summary": "Follow an iO Sense charger’s session state and estimate brushing time from observed active intervals. The toothbrush stays connected to its station.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Oral-B iO10 with paired iO Sense charger supporting protocol 2",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Use the charger address. Keep the brush paired to the base. This timer measures active intervals observed during the current connection and resets after the session.\n2. Flash through USB-to-UART. Use Improv to join a trusted 2.4 GHz network and open the board’s IP address in a browser.\n3. Select a nearby Bluetooth device or enter its address, for example `AA:BB:CC:DD:EE:FF`. Hold BOOT on the running board while saving. The board restarts and scans for that address.\n\n> Local HTTP has no login. Keep the Gate on a private LAN.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Before the first sample, age_s is null and last is empty. Last values persist in RAM after disconnect. Check age_s before use. Fields in last include session (0 inactive, 1 running, 2 paused), observed_brushing_s.\n\nAll POST requests require the `X-OpenGate: 1` header. Send parameters as `application/x-www-form-urlencoded`. Responses contain a JSON result string. A missing header returns 403.\n\nHold BOOT and send `POST /target` with `id=AA:BB:CC:DD:EE:FF`. A valid address is saved and the board restarts. A malformed address returns 400. Use `id=clear` to rescan. With no saved address, `GET /nearby` returns up to 20 [address, name] pairs as JSON.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Run the brush, pause and resume. Check that the observed timer pauses and that the station display remains active.\n2. Turn off the peripheral. Check the state and age of the last result. Wake the device and confirm that the board reconnects.",
+  "sources": [
+    {
+      "label": "Charger protocol",
+      "url": "https://github.com/thomasgregg/oralb-ha/blob/main/docs/protocol.md"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1vcr4eq/update_i_reverseengineered_the_oralb_io_sense/"
+    }
+  ]
+}

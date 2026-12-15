@@ -1,0 +1,22 @@
+{
+  "id": "senseair-s8",
+  "name": "Senseair S8",
+  "category": "Environment",
+  "summary": "See CO₂ levels in ppm and a simple ventilation indicator from a Senseair S8.",
+  "hardware": "- ESP32-S3-DevKitC-1\n- Senseair S8\n- 5 V supply",
+  "version": "0.1.0",
+  "improv": true,
+  "instructions": "1. Power the module from its specified 5 V supply. Connect sensor TX to GPIO4 and RX to GPIO5 with shared GND and 3.3 V logic. Wait for warm-up. The display bands change at 800 and 1200 ppm.\n2. Flash via USB-to-UART. Use Improv to join your private 2.4 GHz Wi-Fi network and open the board’s IP address in a browser.\n\n> Local HTTP has no login. Keep the Gate on a trusted network.",
+  "restApi": "`GET /status` returns JSON with state, target, sequence, age_s and last. Report fields include co2_ppm, sensor_status. Check age_s before using a cached reading.\n\n```sh\ncurl 'http://GATE-IP/status'\n```",
+  "testPlan": "> Physical verification pending.\n\n1. Compare steady readings before and after ventilation. Disconnect the data line to check timeout behavior.\n2. Restart the board and verify that the page reconnects and reports fresh state.",
+  "sources": [
+    {
+      "label": "ESPHome",
+      "url": "https://esphome.io/components/sensor/senseair/"
+    },
+    {
+      "label": "Community discussion",
+      "url": "https://www.reddit.com/r/homeassistant/comments/1vyxyxr/zigbee_co2_sensor_with_esphome/"
+    }
+  ]
+}
