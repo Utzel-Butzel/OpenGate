@@ -45,7 +45,7 @@ Use **Set up Wi-Fi** in the flasher to send your 2.4 GHz network credentials ove
   <a href="ESP32-S3-Gehaeuse/OpenGate/Renderings/02-Platine.png"><img src="ESP32-S3-Gehaeuse/OpenGate/Renderings/02-Platine.png" width="49%" alt="Top view of the ESP32-S3 inside the enclosure"></a>
 </p>
 
-The [enclosure files](ESP32-S3-Gehaeuse/OpenGate/) include a printable base, a drawing for a 2 mm acrylic lid and the CAD models. Check the board dimensions and pin length against the [assembly notes in German](ESP32-S3-Gehaeuse/OpenGate/Montage.txt) before printing.
+The [enclosure files](ESP32-S3-Gehaeuse/OpenGate/) include a printable base, a drawing for a 2 mm acrylic lid and the CAD models. Check the board dimensions and pin length against the [assembly guide](ESP32-S3-Gehaeuse/OpenGate/Assembly.md) before printing.
 
 ## Run the website locally
 
@@ -71,9 +71,18 @@ OpenGate’s own software, including its firmware, is licensed under the [GNU GP
 ## Powered by
 
 <p>
-  <a href="https://wirewire.de/"><img src="public/images/partners/wirewire.svg" width="148" alt="wirewire"></a>
+  <a href="https://wirewire.de/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/partners/wirewire-dark.svg">
+    <img src="public/images/partners/wirewire.svg" width="148" alt="wirewire">
+  </picture></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://polyxo.de/"><img src="public/images/partners/polyxo.svg" width="126" alt="Polyxo"></a>
+  <a href="https://polyxo.de/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/partners/polyxo-dark.svg">
+    <img src="public/images/partners/polyxo.svg" width="126" alt="Polyxo">
+  </picture></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://paperlesspaper.de/"><img src="public/images/partners/paperlesspaper.svg" width="101" alt="paperlesspaper"></a>
+  <a href="https://paperlesspaper.de/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/partners/paperlesspaper-dark.svg">
+    <img src="public/images/partners/paperlesspaper.svg" width="101" alt="paperlesspaper">
+  </picture></a>
 </p>
