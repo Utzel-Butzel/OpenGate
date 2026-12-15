@@ -225,6 +225,18 @@ small,
     transition: transform 150ms ease-out, opacity 150ms ease-out;
   }
 }
+.openpaper-promo {
+  max-width: 840px;
+  margin: clamp(32px, 4vw, 52px) auto 0;
+}
+.openpaper-promo a,
+.openpaper-promo img {
+  display: block;
+  width: 100%;
+}
+.openpaper-promo a:hover {
+  filter: brightness(0.97);
+}
 .connection-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

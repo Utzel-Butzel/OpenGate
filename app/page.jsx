@@ -108,6 +108,17 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <aside className="openpaper-promo" aria-label="Advertisement by paperlesspaper">
+        <a href="https://paperlesspaper.de/en/openpaper-l" rel="sponsored">
+          <Image
+            src="/images/partners/openpaper-l.svg"
+            width={840}
+            height={264}
+            unoptimized
+            alt="Get a frame. Support Open Source. Explore OpenPaper, the open-source e-paper frame by paperlesspaper."
+          />
+        </a>
+      </aside>
       <ul className="connection-strip" aria-label="Connection options">
         {connections.map(([from, to]) => (
           <li key={from + to}>
