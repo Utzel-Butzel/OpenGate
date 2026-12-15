@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Arrow from "../components/Arrow";
 import { Icon as TechnologyIcon } from "../components/GateTechnologies";
+import OpenPaperPromo from "../components/OpenPaperPromo";
 import LabelPrinter from "../components/LabelPrinter";
 import usbPrinter from "../public/images/usb-printer-cutout.webp";
 import qlPrinter from "../public/images/ql-printer-cutout.webp";
@@ -158,23 +159,13 @@ export default function Home() {
           </li>
         </ol>
       </section>
-      <aside className="openpaper-promo" aria-label="Advertisement by paperlesspaper">
-        <a href="https://paperlesspaper.de/en/openpaper-l" rel="sponsored">
-          <Image
-            src="/images/partners/openpaper-l.svg"
-            width={840}
-            height={264}
-            unoptimized
-            alt="Get a frame. Support Open Source. Explore OpenPaper, the open-source e-paper frame by paperlesspaper."
-          />
-        </a>
-      </aside>
       <Image
         className="printer-connection"
         src={wifiPrinting}
         alt="A laptop sends a print job over Wi-Fi to an ESP32-S3 connected by USB to a vintage printer (AI-generated illustration)"
         sizes="(max-width: 1280px) 90vw, 1152px"
       />
+      <OpenPaperPromo />
     </>
   );
 }

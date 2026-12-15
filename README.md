@@ -16,7 +16,7 @@ Look up your device, check the wiring and power requirements, then open the [bro
 
 Some builds still need testing on the physical device. Follow the test plan on the Gate’s page to check your model.
 
-<a href="https://paperlesspaper.de/en/openpaper-l"><img src="public/images/partners/openpaper-l.svg" width="100%" height="264" alt="Get a frame. Support Open Source. Meet OpenPaper, our open-source e-paper frame. Your purchase helps keep building and sharing. Explore OpenPaper at paperlesspaper."></a>
+<a href="https://paperlesspaper.de/en/openpaper-l?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=openpaper&amp;utm_content=opengate_readme"><img src="public/images/partners/openpaper-l.svg" width="100%" height="264" alt="Get a frame. Support Open Source. Meet OpenPaper, our open-source e-paper frame. Your purchase helps keep building and sharing. Explore OpenPaper at paperlesspaper."></a>
 
 ## Try it with just the board
 
