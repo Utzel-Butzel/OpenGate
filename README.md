@@ -16,6 +16,8 @@ Look up your device, check the wiring and power requirements, then open the [bro
 
 Some builds still need testing on the physical device. Follow the test plan on the Gate’s page to check your model.
 
+<a href="https://paperlesspaper.de/en/openpaper-l"><img src="docs/partners/openpaper-l.svg" width="100%" height="264" alt="Get a frame. Support Open Source. Meet OpenPaper, our open-source e-paper frame. Your purchase helps keep building and sharing. Explore OpenPaper at paperlesspaper."></a>
+
 ## Try it with just the board
 
 To check your ESP32-S3-DevKitC-1 before connecting a device, use a USB data cable and Chrome or Edge on a computer.
@@ -37,8 +39,6 @@ If the board is missing from the port picker, close any serial monitor and check
 Most USB peripherals need a powered host adapter on the native USB port. The [device guides](docs/devices.md) cover wiring, printer drivers and tests for individual models.
 
 Use **Set up Wi-Fi** in the flasher to send your 2.4 GHz network credentials over [USB or Bluetooth LE](docs/devices.md#set-up-wi-fi-with-improv). Some Gates keep a Wi-Fi access point open with a shared password. Use a trusted network and keep device services off the public internet.
-
-<a href="https://paperlesspaper.de/en/openpaper-l"><img src="docs/partners/openpaper-l.svg" width="100%" height="264" alt="Get a frame. Support Open Source. Meet OpenPaper, our open-source e-paper frame. Your purchase helps keep building and sharing. Explore OpenPaper at paperlesspaper."></a>
 
 ## Enclosure
 
