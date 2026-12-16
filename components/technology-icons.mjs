@@ -21,6 +21,7 @@ export const technologyIcons = {
   "LPR/LPD": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
   "Home Assistant": "M2 11l10-9 10 9M5 9v12h14V9M12 21V10m-4 3 4 4 4-4",
   "USB/IP": usb,
+  "RTL-TCP": "M2 12h3l2-7 4 14 3-17 3 14 2-4h3",
   NUT: "M2 6h18v12H2zM22 10v4M12 3l-5 10h7l-4 8",
   NibeGW: "M3 19V9l9-7 9 7v10M8 10v7m4-7v7m4-7v7",
   "BLE MIDI": bluetooth,

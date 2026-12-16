@@ -8,6 +8,7 @@ AUTO_LOAD = []
 
 CONF_VBUS_PIN = "vbus_pin"
 CONF_USB_AUDIO = "usb_audio"
+CONF_RTL_SDR = "rtl_sdr"
 
 usbip_ns = cg.esphome_ns.namespace("usbip")
 USBIPComponent = usbip_ns.class_("USBIPComponent", cg.Component)
@@ -24,6 +25,7 @@ CONFIG_SCHEMA = cv.Schema(
         # USB controller's periodic FIFO room for audio packets (up to 384 B).
         # Off by default: the FIFO split is then the stock one.
         cv.Optional(CONF_USB_AUDIO, default=False): cv.boolean,
+        cv.Optional(CONF_RTL_SDR, default=False): cv.boolean,
     }
 ).extend(cv.COMPONENT_SCHEMA)
 
@@ -38,3 +40,5 @@ async def to_code(config):
     cg.add(var.set_usb_audio(config[CONF_USB_AUDIO]))
 
     cg.add_build_flag("-DCONFIG_USB_OTG_SUPPORTED=1")
+    if config[CONF_RTL_SDR]:
+        cg.add_build_flag("-DOPENGATE_RTL_SDR")

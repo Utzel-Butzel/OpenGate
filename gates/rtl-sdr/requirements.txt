@@ -1,0 +1,4 @@
+esphome==2026.3.3
+# Imported by the ESP32 PlatformIO builder during startup.
+littlefs-python==0.19.0
+fatfs-ng==0.1.16

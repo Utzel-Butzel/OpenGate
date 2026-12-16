@@ -53,7 +53,16 @@ def build_esphome(folder):
     storage = json.loads((folder / ".esphome/storage/esphome.yaml.json").read_text())
     factory = Path(storage["firmware_bin_path"]).with_suffix(".factory.bin")
     sources = [folder / file for file in ("esphome.yaml", "requirements.txt", "LICENSE", "README.md")]
-    if "opengate_improv:" in (folder / "esphome.yaml").read_text():
+    sources.extend((folder / "licenses").glob("*"))
+    config = (folder / "esphome.yaml").read_text()
+    shared = root / "firmware/ESPHome"
+    if "airusb.yaml" in config:
+        sources.append(shared / "airusb.yaml")
+        sources.extend((shared / "usbip").glob("*.py"))
+        sources.extend((shared / "usbip").glob("*.h"))
+        sources.extend((shared / "usbip").glob("*.cpp"))
+        config += (shared / "airusb.yaml").read_text()
+    if "opengate_improv:" in config:
         sources.append(root / "firmware/Improv/src/ImprovProtocol.h")
         sources.extend((root / "firmware/ESPHome/opengate_improv").glob("*.py"))
         sources.extend((root / "firmware/ESPHome/opengate_improv").glob("*.h"))

@@ -959,3 +959,11 @@ Gate ID `nikon-d5100`
 Keep the front view, lens, flash housing, grip and camera branding.
 
 [Reference 1](https://cdn-4.nikon-cdn.com/e/Q5NM96RZZo-YRYNeYvAi9beHK4x3L-8n4P330EX1s_zDb1aedEk2gGup1dIrZ9nO/Views/25478_D5100_front.png)
+
+## RTL-SDR Blog V4
+
+Gate ID `rtl-sdr`
+
+Use only the lower three-quarter view. Preserve the threaded gold SMA socket at the left foreground, small hole above it, two diagonally opposed black screws and USB-A plug on the right. Use the upper view only to check the white printing on the black case.
+
+[Reference 1](https://www.rtl-sdr.com/wp-content/uploads/2023/08/V4_promo-1024x807.jpg)

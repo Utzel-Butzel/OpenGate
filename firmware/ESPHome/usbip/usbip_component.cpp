@@ -1,4 +1,10 @@
 #include "usbip_component.h"
+#ifdef OPENGATE_RTL_RADIO
+#include "esphome/components/rtl_radio/radio.h"
+#endif
+#ifdef OPENGATE_RTL_SDR
+#include "rtl_sdr.h"
+#endif
 #include "esphome/core/log.h"
 #include "esphome/core/hal.h"
 
@@ -669,7 +675,11 @@ static bool enum_filter_callback(const usb_device_desc_t *dev_desc, uint8_t *bCo
            dev_desc->idVendor, dev_desc->idProduct, dev_desc->bDeviceClass);
   // Use configuration value 1 (most common)
   *bConfigurationValue = 1;
+#ifdef OPENGATE_RTL_SDR
+  return rtl_sdr_device(dev_desc->idVendor, dev_desc->idProduct);
+#else
   return true;  // Allow all devices
+#endif
 }
 
 // Pending device actions (set by callback, processed by main loop)
@@ -1276,6 +1286,9 @@ float USBIPComponent::get_setup_priority() const {
 }
 
 void USBIPComponent::setup() {
+#ifdef OPENGATE_RTL_RADIO
+  if (!rtl_radio::usbip_mode()) return;
+#endif
   // Report where the main loop was stuck before a watchdog reset
   if (s_rtc_stall_magic == 0x5747A11u) {
     ESP_LOGE("stall", "PREVIOUS BOOT: main loop was stuck %lu ms at usbip_component.cpp:%lu",
@@ -1522,6 +1535,10 @@ void USBIPComponent::start_server_() {
 
 
 void USBIPComponent::loop() {
+#ifdef OPENGATE_RTL_RADIO
+  if (network_is_up()) rtl_radio::service(this->client_state_ == CLIENT_STATE_ATTACHED);
+  if (!rtl_radio::usbip_mode()) return;
+#endif
   LOOP_BC();
   // ── Deferred init — wait for the network before opening port 3240 ─────────
   // Queues, tasks and DMA buffers are already set up in setup(). The USB host
@@ -2723,6 +2740,12 @@ bool USBIPComponent::handle_urb_() {
   }
 
   // Control OUT transfers are small — use vector
+  if (ep == 0 && (transfer_buffer_length > 4096 ||
+                  transfer_buffer_length != static_cast<uint32_t>(setup[6] | (setup[7] << 8)))) {
+    this->send_urb_response_(seqnum, -22, nullptr, 0);
+    this->disconnect_client_();
+    return false;
+  }
   std::vector<uint8_t> buffer;
   if (direction == 0 && transfer_buffer_length > 0) {
     buffer.resize(transfer_buffer_length);
@@ -2951,6 +2974,9 @@ bool USBIPComponent::handle_control_transfer_(uint32_t seqnum, const uint8_t *se
     // Copy OUT data if present
     if (!(bmRequestType & 0x80) && out_data && wLength > 0) {
       memcpy(transfer->data_buffer + 8, out_data, wLength);
+#ifdef OPENGATE_RTL_SDR
+      rtl_sdr_full_speed(transfer->data_buffer, transfer->num_bytes);
+#endif
     }
 
     // Prepare transfer with unique sequence number
@@ -3050,7 +3076,11 @@ bool USBIPComponent::handle_control_transfer_(uint32_t seqnum, const uint8_t *se
     }
   }
 
-  this->send_urb_response_(seqnum, status, response_data.data(), response_data.size());
+  // A successful register write reports the consumed bytes without echoing them.
+  if (status == 0 && !(bmRequestType & 0x80))
+    this->send_urb_response_(seqnum, status, nullptr, wLength);
+  else
+    this->send_urb_response_(seqnum, status, response_data.data(), response_data.size());
   return true;
 }
 

@@ -1,0 +1,23 @@
+packages:
+  airusb: !include ../../firmware/ESPHome/airusb.yaml
+
+esphome:
+  name: rtl-sdr
+
+external_components:
+  - source: components
+    components: [rtl_radio]
+
+rtl_radio:
+
+wifi:
+  ap:
+    ssid: OpenGate-RTL-SDR
+    password: opengate-local
+captive_portal:
+
+usbip:
+  rtl_sdr: true
+substitutions:
+  gate_service: _http
+  gate_port: "8080"

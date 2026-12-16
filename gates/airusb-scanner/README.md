@@ -1,6 +1,6 @@
 # AirUSB Document Scanner
 
-This Gate packages the USB/IP component from [AirUSB by M-Abozaid](https://github.com/M-Abozaid/airusb/tree/38b671f3bf8bcd43736de23231143f23f6c4b233), based on [tiehfood/esphome-usbip-printer](https://github.com/tiehfood/esphome-usbip-printer). The component sources are in `components/usbip/`. AirUSB is distributed under the included GPL-3.0 license.
+This Gate packages the USB/IP component from [AirUSB by M-Abozaid](https://github.com/M-Abozaid/airusb/tree/38b671f3bf8bcd43736de23231143f23f6c4b233), based on [tiehfood/esphome-usbip-printer](https://github.com/tiehfood/esphome-usbip-printer). The component sources are in `../../firmware/ESPHome/usbip/`. AirUSB is distributed under the included GPL-3.0 license.
 
 The OpenGate ESPHome configuration targets the DevKitC-1 N16R8 with a powered native USB host port. It uses a setup hotspot to provision Wi-Fi and advertises the USB/IP service on the resulting LAN. VBUS comes from the powered connector. The upstream optional GPIO4 load switch is unused.
 

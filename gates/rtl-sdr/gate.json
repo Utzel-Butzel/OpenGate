@@ -1,0 +1,38 @@
+{
+  "id": "rtl-sdr",
+  "name": "RTL-SDR Stick to Wi-Fi",
+  "category": "Radio",
+  "summary": "Watch the live radio spectrum in a browser and listen in Gqrx on your Mac over Wi-Fi. Connect directly with rtl_tcp or switch to USB/IP to run the receiver driver on Linux.",
+  "hardware": "- ESP32-S3-DevKitC-1 N16R8 and powered 5 V USB OTG host adapter\n- RTL2832U stick (`0bda:2838` or `0bda:2832`) with R820T or R828D tuner, e.g. RTL-SDR Blog V4, and antenna\n- Browser, Mac with Gqrx or Linux PC with USB/IP",
+  "improv": true,
+  "version": "0.2.0",
+  "instructions": "> Experimental. Use a trusted network. Control, USB/IP and I/Q streams are unencrypted and have no login. Full-Speed USB and Wi-Fi can cause gaps.\n\n1. Flash via USB-to-UART. Connect the antenna and plug the stick into the powered native USB host port.\n2. Set up 2.4 GHz Wi-Fi with Improv or join `OpenGate-RTL-SDR` (password `opengate-local`) and open `http://192.168.4.1/`. Rejoin your LAN and find the Gate's IP in the router or serial log.\n3. Open `http://GATE-IP:8080/`. In direct mode, enter a local FM station in MHz and choose **Tune**. The browser shows the spectrum and waterfall. Audio plays in your SDR app.\n\n#### Mac · direct RTL-TCP (default)\n\n1. Install [Gqrx for macOS](https://github.com/gqrx-sdr/gqrx/releases). In **Configure I/O devices**, choose **Other** and paste the device string shown on the Gate, for example `rtl_tcp=192.168.1.50:1234`.\n2. Set **Input rate** to `250000` samples/s and start reception. Select **WFM (mono)** and tune your local station.\n3. One client at a time controls the tuner. The browser keeps showing the spectrum. Disconnect the client to tune in the browser again.\n\nDirect mode accepts 24–1766 MHz and 226–300 kS/s. Actual tuning depends on the receiver. Unsupported commands and rates are ignored. Leave bias power off.\n\n#### Linux · optional USB/IP\n\n1. Install `usbip`, `rtl-sdr` and a compatible driver. Select **Switch to Linux USB/IP** in the browser. Confirm the restart. The selection persists across reboots.\n2. Run `sudo modprobe vhci-hcd` and `usbip list -r GATE-IP`. Use the listed bus ID in `sudo usbip attach -r GATE-IP -b BUSID`.\n3. Test with `rtl_test -s 240000 -b 65536`. Stop with Ctrl+C. Run `usbip port` and `sudo usbip detach -p PORT` before switching back to direct mode.\n\nUSB/IP uses TCP `3240`. The browser spectrum and RTL-TCP are available in direct mode only.",
+  "restApi": "On port `8080`, `GET /status` returns JSON with `mode`, `state`, `connected`, `tuner`, `hz` and `rate`. In USB/IP mode only the mode and connection fields describe the active client. `GET /iq` returns the latest 512 unsigned I/Q pairs as 1024 binary bytes with an `X-Frame` sequence header or `503` if unavailable.\n\nSend POST requests with an empty body and `Content-Type: application/json`. `POST /tune?hz=99500000` queues a direct-mode tune and returns `202` with `{\"accepted\":true}`. `POST /mode?value=usbip` or `value=direct` returns JSON with a `restart` boolean. Changing mode reboots the board. Invalid requests return `400`. A busy receiver or unavailable tuning returns `409`.\n\n```sh\ncurl 'http://GATE-IP:8080/status'\ncurl -X POST -H 'Content-Type: application/json' 'http://GATE-IP:8080/tune?hz=99500000'\n```\n\nDuring Wi-Fi setup only, `GET http://192.168.4.1/config.json` returns the board name, MAC address and nearby networks as JSON.",
+  "testPlan": "> Physical receiver verification pending. The cover shows the RTL-SDR Blog V4.\n\n1. With the Gate empty check that the panel asks for a receiver. Connect the stick and expect a live spectrum at 99.5 MHz. Tune a known FM station and compare the peak to a direct USB capture.\n2. Connect Gqrx on macOS at 250 kS/s and select WFM (mono). Check audio for 30 seconds, retune in Gqrx and verify the browser follows. A second client should be refused. Disconnect and verify browser tuning resumes.\n3. Disconnect the stick while streaming. Check that the session closes, reconnect the stick and expect fresh samples.\n4. Switch to USB/IP, reboot and verify Linux can list and attach the receiver. Record losses during 30 seconds of rtl_test. Detach and switch back. Confirm the spectrum and Mac connection work again.",
+  "sources": [
+    {
+      "label": "RTL-SDR Blog V4 driver guide",
+      "url": "https://www.rtl-sdr.com/v4/"
+    },
+    {
+      "label": "AirUSB · M-Abozaid (GPL-3.0)",
+      "url": "https://github.com/M-Abozaid/airusb/tree/38b671f3bf8bcd43736de23231143f23f6c4b233"
+    },
+    {
+      "label": "xtrsdr · Full-Speed endpoint configuration",
+      "url": "https://github.com/XTR1984/xtrsdr/blob/8021113372df1be3d581a26bd53413b216342366/librtlsdr/src/librtlsdr.c#L634-L638"
+    },
+    {
+      "label": "Osmocom rtl-sdr utilities",
+      "url": "https://github.com/osmocom/rtl-sdr"
+    },
+    {
+      "label": "Gqrx downloads for macOS",
+      "url": "https://github.com/gqrx-sdr/gqrx/releases"
+    },
+    {
+      "label": "Osmocom R82xx tuner driver and RTL-TCP protocol",
+      "url": "https://github.com/osmocom/rtl-sdr/tree/797f8143266d983c56d8f35d2d442527529dd8a5"
+    }
+  ]
+}
