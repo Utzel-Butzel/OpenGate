@@ -21,7 +21,9 @@ static const size_t CTRL_SIZE = 1024 + 8;
 static const uint32_t XFER_TIMEOUT_MS = 300000;  // printer may hold data while warming up
 static const uint32_t IDLE_TIMEOUT_MS = 60000;
 static const char *AP_NAME = "OpenGate-ML1640-Setup";
-static const char *HOSTNAME = "opengate-ml1640";
+// DHCP/mDNS name = printer model. This firmware only accepts the ML-1640 (04e8:3292),
+// and DHCP runs before the printer reports its IEEE 1284 ID, so the model is fixed here.
+static const char *HOSTNAME = "ML-1640";
 
 WebServer web(80);
 WiFiServer rawServer(RAW_PORT);
@@ -427,12 +429,13 @@ static void startSetupAp() {
 void setup() {
   Serial.begin(115200);
   delay(200);
-  Serial.println("ML1640: OpenGate Samsung ML-1640 bridge 0.1.1");
+  Serial.println("ML1640: OpenGate Samsung ML-1640 bridge 0.1.2");
   pinMode(BOOT_PIN, INPUT_PULLUP);
   xferDone = xSemaphoreCreateBinary();
   xTaskCreatePinnedToCore(hostTask, "usbhost", 4096, nullptr, 6, nullptr, 0);
 
   // Reuse the network stored by the OpenGate flasher or by a previous setup.
+  WiFi.setHostname(HOSTNAME);  // must be set before the STA interface starts
   WiFi.mode(WIFI_STA);
   wifi_config_t stored = {};
   haveCreds = esp_wifi_get_config(WIFI_IF_STA, &stored) == ESP_OK && stored.sta.ssid[0] != 0;
@@ -447,7 +450,6 @@ void setup() {
   web.onNotFound([]() { web.send(404, "application/json", "{\"error\":\"not found\"}"); });
 
   if (haveCreds) {
-    WiFi.setHostname(HOSTNAME);
     WiFi.setAutoReconnect(true);
     WiFi.begin();
     Serial.println("ML1640: wifi connecting with stored network");
